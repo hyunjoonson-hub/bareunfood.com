@@ -1,0 +1,23 @@
+/* Guide pages (free notices). Uses the colors and spacing in site.css. */
+.guide-head { padding: 64px 0 24px; }
+.guide-head h1 { font-size: clamp(28px, 4.4vw, 44px); line-height: 1.25; letter-spacing: -0.025em; margin: 0 0 16px; font-weight: 800; max-width: 18em; }
+.guide-head .lede { font-size: clamp(17px, 2vw, 19px); color: var(--muted); max-width: 38em; margin: 0; }
+.guide-head .updated { font-size: 14px; color: var(--muted); margin: 18px 0 0; }
+.guide section { padding: 36px 0; }
+.guide .prose h2, .guide section > .wrap > h2 { font-size: clamp(22px, 2.8vw, 28px); letter-spacing: -0.02em; line-height: 1.35; margin: 0 0 14px; }
+.guide .prose > p, .guide .prose > ul, .guide .prose > ol { max-width: 44em; }
+.guide .prose p:not(.sources), .guide .prose li { color: var(--ink); }
+.guide .prose .sources li { color: var(--muted); margin-bottom: 6px; }
+.guide .prose ul, .guide .prose ol { padding-left: 22px; margin: 10px 0 0; }
+.guide .prose li { margin-bottom: 10px; }
+.facts { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin: 8px 0 0; }
+.facts div { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
+.facts dt { font-size: 13px; font-weight: 700; color: var(--muted); letter-spacing: 0.03em; margin-bottom: 4px; }
+.facts dd { margin: 0; font-size: 18px; font-weight: 700; line-height: 1.4; }
+@media (max-width: 860px) { .facts { grid-template-columns: 1fr 1fr; } .facts div:last-child { grid-column: 1 / -1; } }
+@media (max-width: 480px) { .facts { grid-template-columns: 1fr; } }
+.guide .cta-band a:not(.btn) { color: #fff; }
+.callout { border-left: 4px solid #e0a43a; background: #fff; border-radius: 0 var(--radius) var(--radius) 0; padding: 16px 20px; margin: 16px 0 0; max-width: 44em; }
+.callout p { margin: 0; }
+.sources { font-size: 15px; color: var(--muted); }
+.sources li { margin-bottom: 6px; }
