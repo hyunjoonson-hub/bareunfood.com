@@ -4,14 +4,13 @@
  * The score is worked out in the visitor's browser. Nothing is sent anywhere
  * unless the visitor fills in the optional request form, ticks consent and presses send.
  *
- * ===== 설정 (게시 전에 바꿀 두 곳) / SETTINGS (change before publishing) =====
- * 1. ENDPOINT: Google Apps Script 웹 앱 주소 (https://script.google.com/macros/s/.../exec)
- * 2. TURNSTILE_SITE_KEY: Cloudflare Turnstile 사이트 키 (공개용 키, 비밀 키 아님)
- * 둘 중 하나라도 비어 있으면 신청 양식은 닫혀 있고, 점수 보기는 그대로 됩니다.
+ * 설정은 assets/form-config.js 한 곳에서 합니다 (웹 앱 주소, 스팸 방지 사이트 키).
+ * Settings live in assets/form-config.js. If either value is missing,
+ * the request form stays closed and the score still works.
  */
 var BAREUN_SELF_CHECK_CONFIG = {
-  ENDPOINT: 'PASTE_APPS_SCRIPT_WEB_APP_URL_HERE',
-  TURNSTILE_SITE_KEY: 'PASTE_TURNSTILE_SITE_KEY_HERE',
+  ENDPOINT: (window.BAREUN_FORMS && window.BAREUN_FORMS.ENDPOINT) || 'PASTE_APPS_SCRIPT_WEB_APP_URL_HERE',
+  TURNSTILE_SITE_KEY: (window.BAREUN_FORMS && window.BAREUN_FORMS.TURNSTILE_SITE_KEY) || 'PASTE_TURNSTILE_SITE_KEY_HERE',
   CONSENT_VERSION: '2026-12-05'
 };
 

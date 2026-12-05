@@ -4,15 +4,11 @@
  *
  * This file sits next to Code.gs (online self-check) in the same Apps Script project and
  * uses its helpers: text_(), cell_(), json_(), plus its Turnstile check and hourly limit.
+ * Code.gs doPost() sends form_type "consultation" and "question" here, and Code.gs setup()
+ * also runs setupIntake(), so one setup run makes all three sheets.
  *
- * To turn it on, add one line in Code.gs doPost(), right after the Turnstile and hourly-limit checks
- * and before clean_(data):
- *
- *     if (data.form_type === 'consultation' || data.form_type === 'question') return json_(handleIntake_(data));
- *
- * Then run setupIntake() once from the editor. Rows go to two sheets, "상담 신청" and "고민 상담",
- * and an alert mail goes to ALERT_EMAIL with Reply-To set to the sender, so answering a question
- * is just replying to that mail.
+ * Rows go to two sheets, "상담 신청" and "고민 상담", and an alert mail goes to ALERT_EMAIL
+ * with Reply-To set to the sender, so answering a question is just replying to that mail.
  *
  * The "공개 허락" column records the optional box on /ask/. Nothing is posted automatically:
  * the owner picks rows marked 허락함, edits them by hand and adds them to qna/index.html.

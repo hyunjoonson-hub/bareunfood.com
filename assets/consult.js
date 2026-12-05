@@ -4,11 +4,26 @@
    Payload names match the self-check (contact, industry, region, consent, consentVersion, token)
    so every row lands in the Sheet the same way. form_type tells the kinds apart. */
 (function () {
-  // TODO: replace with the deployed Apps Script web app URL (https://script.google.com/macros/s/.../exec).
-  // While this placeholder is here, the forms do not send and ask visitors to call or email.
-  var ENDPOINT = "APPS_SCRIPT_WEB_APP_URL";
+  // Settings live in assets/form-config.js (web app address and Turnstile site key).
+  // Until both are filled in, the forms do not send and ask visitors to call or email.
+  var CFG = window.BAREUN_FORMS || {};
+  var ENDPOINT = String(CFG.ENDPOINT || "");
+  var SITE_KEY = String(CFG.TURNSTILE_SITE_KEY || "");
   var CONSENT_VERSION = "2026-12-05";
-  var READY = /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(ENDPOINT);
+  var READY = /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(ENDPOINT) &&
+    SITE_KEY !== "" && SITE_KEY.indexOf("PASTE_") !== 0;
+
+  // Turn on the spam check only when the forms are ready, so nothing contacts Cloudflare before that.
+  if (READY && document.querySelector("form.consult-form .cf-turnstile")) {
+    Array.prototype.forEach.call(document.querySelectorAll(".cf-turnstile"), function (el) {
+      el.setAttribute("data-sitekey", SITE_KEY);
+    });
+    var ts = document.createElement("script");
+    ts.src = "https://challenges.cloudflare.com/turnstile/v0/api.js";
+    ts.async = true;
+    ts.defer = true;
+    document.head.appendChild(ts);
+  }
 
   Array.prototype.forEach.call(document.querySelectorAll("form.consult-form"), setUp);
 

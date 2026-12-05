@@ -39,6 +39,6 @@ The box must start unticked.
 
 - Section 4 (where it is kept): assumes a business Google account with two-step sign-in. Change if the intake tool changes (for example Tally).
 - Section 5 (how long): two years after last contact is a proposed default.
-- Section 2: if Cloudflare Turnstile or cookie-free visit counting is added, add the one line kept in the HTML comment.
+- Section 2: the Cloudflare Turnstile line is on (the forms use it). If cookie-free visit counting is added, add the line kept in the HTML comment.
 - "Last updated" date: set to the day it goes live.
 - Spanish version: after a native speaker reviews it.

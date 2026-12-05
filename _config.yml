@@ -1,0 +1,7 @@
+# GitHub Pages: files that should not be published as web pages.
+# (Form code, notes and the news script stay in the repository but are not served.)
+exclude:
+  - apps-script/
+  - docs/
+  - scripts/
+  - README.md

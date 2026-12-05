@@ -4,7 +4,8 @@
  *
  * What it does
  *   - Checks the Cloudflare Turnstile token (spam check).
- *   - Adds one row to the sheet "자가진단 신청".
+ *   - Adds one row to the sheet "자가진단 신청" (online self-check), or hands consultation
+ *     requests and free questions to Consult.gs ("상담 신청", "고민 상담" sheets).
  *   - Sends an alert email.
  *
  * Settings live in Project Settings > Script properties, never in this file:
@@ -54,6 +55,8 @@ function setup() {
   // Keep phone numbers and names as typed (no number conversion, no lost leading zeros).
   sheet.getRange('D:H').setNumberFormat('@');
   sheet.getRange('L:M').setNumberFormat('@');
+  // The consultation and free question sheets (Consult.gs) are made in the same run.
+  if (typeof setupIntake === 'function') setupIntake();
   var props = PropertiesService.getScriptProperties();
   var missing = ['ALERT_EMAIL', 'TURNSTILE_SECRET'].filter(function (k) { return !props.getProperty(k); });
   if (missing.length) {
@@ -79,6 +82,9 @@ function doPost(e) {
 
     if (!verifyTurnstile_(String(data.token || ''))) return json_({ ok: false, error: 'verify' });
     if (!underHourlyLimit_()) return json_({ ok: false, error: 'busy' });
+
+    // Consultation request (/contact/) and free question (/ask/) are handled in Consult.gs.
+    if (data.form_type === 'consultation' || data.form_type === 'question') return json_(handleIntake_(data));
 
     var clean = clean_(data);
     if (clean.error) return json_({ ok: false, error: clean.error });
