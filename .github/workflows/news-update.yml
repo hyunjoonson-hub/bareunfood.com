@@ -1,0 +1,69 @@
+# Daily food safety news page (bareunfood.com/news/ and /en/news/).
+#
+# Safety lock: this workflow builds the pages every day but does NOT commit
+# anything until the repository variable NEWS_AUTOPUBLISH is set to "true"
+# (Settings > Secrets and variables > Actions > Variables). Until then each run
+# only uploads the built pages as a downloadable artifact for review.
+# Scheduled runs only start once this file is on the default branch.
+name: Food safety news
+
+on:
+  schedule:
+    - cron: "15 10 * * *"   # every day 10:15 UTC (5:15 AM New York winter time, 6:15 AM summer)
+  workflow_dispatch:
+
+concurrency:
+  group: news-update
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Offline tests
+        run: python3 -m unittest discover -s scripts/news
+      - name: Fetch sources and build pages
+        run: python3 scripts/news/build_news.py
+      - name: Upload built pages for review
+        uses: actions/upload-artifact@v4
+        with:
+          name: news-pages
+          path: |
+            news/
+            en/news/
+            assets/
+          retention-days: 14
+
+  publish:
+    needs: build
+    if: vars.NEWS_AUTOPUBLISH == 'true' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: news-pages
+          path: .
+      - name: Commit updated news pages
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add news en/news
+          if git diff --cached --quiet; then
+            echo "No changes."
+          else
+            git commit -m "news: daily update $(date -u +%Y-%m-%d)"
+            for i in 1 2 3; do
+              (git pull --rebase || { git rebase --abort; false; }) && git push && exit 0
+              sleep 10
+            done
+            exit 1
+          fi
