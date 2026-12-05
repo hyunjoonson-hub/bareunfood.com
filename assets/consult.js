@@ -10,7 +10,7 @@
   var ENDPOINT = String(CFG.ENDPOINT || "");
   var SITE_KEY = String(CFG.TURNSTILE_SITE_KEY || "");
   var CONSENT_VERSION = "2026-12-05";
-  var READY = /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(ENDPOINT) &&
+  var READY = /^https:\/\/script\.google\.com\/(?:macros|a\/macros\/[\w.-]+)\/s\/[\w-]+\/exec$/.test(ENDPOINT) &&
     SITE_KEY !== "" && SITE_KEY.indexOf("PASTE_") !== 0;
 
   // Turn on the spam check only when the forms are ready, so nothing contacts Cloudflare before that.

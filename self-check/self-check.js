@@ -184,7 +184,7 @@ var BAREUN_SELF_CHECK_CONFIG = {
   var reqForm = document.getElementById('sc-request-form');
   var reqClosed = document.getElementById('sc-request-closed');
   var status = document.getElementById('sc-status');
-  var isOpen = /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(CONFIG.ENDPOINT) &&
+  var isOpen = /^https:\/\/script\.google\.com\/(?:macros|a\/macros\/[\w.-]+)\/s\/[\w-]+\/exec$/.test(CONFIG.ENDPOINT) &&
     CONFIG.TURNSTILE_SITE_KEY.indexOf('PASTE_') !== 0;
 
   if (!reqForm) return;
