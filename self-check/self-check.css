@@ -69,7 +69,8 @@
 .sc-field label { display: block; font-size: 14px; font-weight: 700; margin: 0 0 5px; }
 .sc-field input, .sc-field select { width: 100%; font: inherit; font-size: 16px; padding: 10px 12px; border: 1.5px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); }
 .sc-field input:focus, .sc-field select:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 3px var(--accent-soft); }
-.sc-consent { display: flex; gap: 10px; align-items: flex-start; margin: 18px 0 0; font-size: 14px; color: var(--muted); }
+.sc-consent-note { margin: 18px 0 0; font-size: 14px; color: var(--muted); }
+.sc-consent { display: flex; gap: 10px; align-items: flex-start; margin: 8px 0 0; font-size: 14px; color: var(--muted); }
 .sc-consent input { width: 18px; height: 18px; margin-top: 3px; flex: none; accent-color: var(--accent); }
 .sc-hp { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; overflow: hidden; }
 .sc-turnstile { margin: 16px 0 0; min-height: 0; }
