@@ -22,7 +22,7 @@ var TOTAL = 12;
 
 var SHORT_KO = [
   'FDA 식품시설 등록과 갱신',
-  '뉴욕주 식품가공 허가(20-C)',
+  '뉴욕주 식품가공 허가(Article 20-C)',
   '서면 식품안전계획',
   '위해요소 분석',
   '알레르겐 파악과 라벨 표시',
@@ -51,6 +51,9 @@ function setup() {
   var sheet = ss.getSheetByName(SHEET_NAME) || ss.insertSheet(SHEET_NAME);
   sheet.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]).setFontWeight('bold');
   sheet.setFrozenRows(1);
+  // Keep phone numbers and names as typed (no number conversion, no lost leading zeros).
+  sheet.getRange('D:H').setNumberFormat('@');
+  sheet.getRange('L:M').setNumberFormat('@');
   var props = PropertiesService.getScriptProperties();
   var missing = ['ALERT_EMAIL', 'TURNSTILE_SECRET'].filter(function (k) { return !props.getProperty(k); });
   if (missing.length) {
@@ -72,7 +75,7 @@ function doPost(e) {
     var data = JSON.parse(e.postData.contents);
 
     // Honeypot: real visitors never fill this hidden field. Answer "ok" so bots learn nothing.
-    if (data.website) return json_({ ok: true });
+    if (data.website) { console.warn('honeypot field filled; request dropped'); return json_({ ok: true }); }
 
     if (!verifyTurnstile_(String(data.token || ''))) return json_({ ok: false, error: 'verify' });
     if (!underHourlyLimit_()) return json_({ ok: false, error: 'busy' });

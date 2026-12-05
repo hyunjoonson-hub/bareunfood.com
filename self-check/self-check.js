@@ -29,7 +29,7 @@ var BAREUN_SELF_CHECK_CONFIG = {
     ko: {
       missing: function (nums) { return '아직 답하지 않은 문항이 있어요: ' + nums.join(', ') + '번'; },
       bands: [
-        { min: 11, title: '준비가 잘 되어 있어요', body: '1년에 한 번 다시 점검해 유지하세요.' },
+        { min: 11, title: '준비가 잘 되어 있어요', body: '1년에 한 번 다시 확인해 유지하세요.' },
         { min: 7, title: '기본은 갖췄지만 점검 때 지적받을 수 있어요', body: '빠진 항목부터 채우세요.' },
         { min: 0, title: 'FDA 점검이나 납품처 심사 전에 정비가 시급해요', body: '아래 세 가지부터 시작하세요.' }
       ],
@@ -109,6 +109,7 @@ var BAREUN_SELF_CHECK_CONFIG = {
     document.getElementById('sc-band-body').textContent = band.body;
     document.getElementById('sc-bar-fill').style.width = Math.round(score / TOTAL * 100) + '%';
     document.getElementById('sc-bar').setAttribute('aria-valuenow', String(score));
+    document.getElementById('sc-bar').setAttribute('aria-valuetext', lang === 'en' ? score + ' of 12' : '12개 중 ' + score + '개');
 
     var topTitle = document.getElementById('sc-top-title');
     var topList = document.getElementById('sc-top-list');
@@ -147,9 +148,15 @@ var BAREUN_SELF_CHECK_CONFIG = {
     ev.preventDefault();
     var read = readAnswers();
     var all = form.querySelectorAll('.sc-q');
-    for (var i = 0; i < all.length; i++) all[i].classList.remove('is-missing');
+    for (var i = 0; i < all.length; i++) {
+      all[i].classList.remove('is-missing');
+      all[i].querySelector('fieldset').removeAttribute('aria-invalid');
+    }
     if (read.missing.length) {
-      read.missing.forEach(function (n) { questionEl(n).classList.add('is-missing'); });
+      read.missing.forEach(function (n) {
+        questionEl(n).classList.add('is-missing');
+        questionEl(n).querySelector('fieldset').setAttribute('aria-invalid', 'true');
+      });
       errorBox.textContent = T.missing(read.missing);
       errorBox.hidden = false;
       var first = questionEl(read.missing[0]).querySelector('input');
@@ -165,7 +172,7 @@ var BAREUN_SELF_CHECK_CONFIG = {
   // Once a result is showing, keep it in step with any changed answer.
   form.addEventListener('change', function (ev) {
     var q = ev.target.closest && ev.target.closest('.sc-q');
-    if (q) q.classList.remove('is-missing');
+    if (q) { q.classList.remove('is-missing'); q.querySelector('fieldset').removeAttribute('aria-invalid'); }
     if (result.hidden) return;
     var read = readAnswers();
     if (!read.missing.length) renderResult(read.answers);
@@ -190,24 +197,36 @@ var BAREUN_SELF_CHECK_CONFIG = {
   reqForm.hidden = false;
   if (reqClosed) reqClosed.hidden = true;
 
-  // Load Cloudflare Turnstile only when the form is open.
+  // Cloudflare Turnstile (spam check) loads only when a visitor starts filling in the
+  // request form, so visitors who only check their score never contact Cloudflare.
   var turnstileToken = '';
+  var turnstileFailed = false;
   var widgetId = null;
+  var turnstileLoading = false;
+  function turnstileError() { turnstileToken = ''; turnstileFailed = true; }
   window.bareunTurnstileReady = function () {
-    if (!window.turnstile) return;
+    if (!window.turnstile) { turnstileError(); return; }
     widgetId = window.turnstile.render('#sc-turnstile', {
       sitekey: CONFIG.TURNSTILE_SITE_KEY,
       language: lang,
-      callback: function (token) { turnstileToken = token; },
+      callback: function (token) { turnstileToken = token; turnstileFailed = false; },
       'expired-callback': function () { turnstileToken = ''; },
-      'error-callback': function () { turnstileToken = ''; }
+      'error-callback': turnstileError
     });
   };
-  var s = document.createElement('script');
-  s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?onload=bareunTurnstileReady&render=explicit';
-  s.async = true;
-  s.defer = true;
-  document.head.appendChild(s);
+  function loadTurnstile() {
+    if (turnstileLoading) return;
+    turnstileLoading = true;
+    var s = document.createElement('script');
+    s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?onload=bareunTurnstileReady&render=explicit';
+    s.async = true;
+    s.defer = true;
+    s.onerror = turnstileError;
+    document.head.appendChild(s);
+    // Blocked by an ad blocker or a network filter: give the phone and email instead of waiting forever.
+    setTimeout(function () { if (!turnstileToken && widgetId === null) turnstileError(); }, 15000);
+  }
+  reqForm.addEventListener('focusin', loadTurnstile);
 
   function val(name) {
     var el = reqForm.elements[name];
@@ -227,7 +246,11 @@ var BAREUN_SELF_CHECK_CONFIG = {
     if (!phone && !email) { setStatus(T.needContact, 'err'); return; }
     if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setStatus(T.badEmail, 'err'); return; }
     if (!reqForm.elements.consent.checked) { setStatus(T.needConsent, 'err'); return; }
-    if (!turnstileToken) { setStatus(T.needVerify, 'err'); return; }
+    if (!turnstileToken) {
+      loadTurnstile();
+      setStatus(turnstileFailed ? T.failed : T.needVerify, 'err');
+      return;
+    }
 
     var payload = {
       lang: lang,
@@ -242,7 +265,7 @@ var BAREUN_SELF_CHECK_CONFIG = {
       consent: true,
       consentVersion: CONFIG.CONSENT_VERSION,
       page: location.pathname,
-      website: val('website'),
+      website: val('hp_x9'),
       token: turnstileToken
     };
 
