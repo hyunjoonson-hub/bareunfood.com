@@ -1,0 +1,298 @@
+/*
+ * Bareun Food Compliance: online self-check (Korean and English pages share this file).
+ *
+ * The score is worked out in the visitor's browser. Nothing is sent anywhere
+ * unless the visitor fills in the optional request form, ticks consent and presses send.
+ *
+ * 설정은 assets/form-config.js 한 곳에서 합니다 (웹 앱 주소, 스팸 방지 사이트 키).
+ * Settings live in assets/form-config.js. If either value is missing,
+ * the request form stays closed and the score still works.
+ */
+var BAREUN_SELF_CHECK_CONFIG = {
+  ENDPOINT: (window.BAREUN_FORMS && window.BAREUN_FORMS.ENDPOINT) || 'PASTE_APPS_SCRIPT_WEB_APP_URL_HERE',
+  TURNSTILE_SITE_KEY: (window.BAREUN_FORMS && window.BAREUN_FORMS.TURNSTILE_SITE_KEY) || 'PASTE_TURNSTILE_SITE_KEY_HERE',
+  CONSENT_VERSION: '2026-12-05'
+};
+
+(function () {
+  'use strict';
+
+  var CONFIG = BAREUN_SELF_CHECK_CONFIG;
+  var TOTAL = 12;
+  // Which gap to fix first when several are open: registration and the food safety plan
+  // decide whether a plant can operate at all; allergens and temperature are the most
+  // common recall and citation causes; record-keeping items follow.
+  var PRIORITY = [1, 3, 5, 7, 6, 12, 4, 2, 9, 10, 8, 11];
+
+  var TEXT = {
+    ko: {
+      missing: function (nums) { return '아직 답하지 않은 문항이 있어요: ' + nums.join(', ') + '번'; },
+      bands: [
+        { min: 11, title: '준비가 잘 되어 있어요', body: '1년에 한 번 다시 확인해 유지하세요.' },
+        { min: 7, title: '기본은 갖췄지만 점검 때 지적받을 수 있어요', body: '빠진 항목부터 채우세요.' },
+        { min: 0, title: 'FDA 점검이나 납품처 심사 전에 정비가 시급해요', body: '아래 세 가지부터 시작하세요.' }
+      ],
+      topTitle: '먼저 챙길 3가지',
+      topTitleFew: function (n) { return '먼저 챙길 ' + n + '가지'; },
+      allGood: '12가지 모두 기록으로 보여 줄 수 있다고 답하셨어요. 기록이 실제로 최신인지 1년에 한 번 다시 확인하세요.',
+      needContact: '연락받을 전화번호나 이메일 중 하나는 적어 주세요.',
+      badEmail: '이메일 주소를 다시 확인해 주세요.',
+      needConsent: '개인정보 이용 동의에 체크해 주세요.',
+      needVerify: '스팸 방지 확인이 끝날 때까지 잠시 기다려 주세요.',
+      sending: '보내는 중입니다...',
+      sent: '신청이 접수되었어요. 확인하는 대로 연락드리겠습니다.',
+      failed: '전송이 되지 않았어요. 전화 (347) 932-3693 이나 이메일 info@bareunfood.com 으로 알려 주세요.'
+    },
+    en: {
+      missing: function (nums) { return 'Please answer ' + (nums.length === 1 ? 'question ' : 'questions ') + nums.join(', ') + '.'; },
+      bands: [
+        { min: 11, title: 'You are well prepared', body: 'Review it once a year to keep it that way.' },
+        { min: 7, title: 'The basics are in place, but an inspector may cite gaps', body: 'Fill the missing items first.' },
+        { min: 0, title: 'Urgent work is needed before an FDA inspection or a buyer audit', body: 'Start with the three items below.' }
+      ],
+      topTitle: 'Three things to fix first',
+      topTitleFew: function (n) { return n === 1 ? 'One thing to fix first' : 'Two things to fix first'; },
+      allGood: 'You answered that you can show records for all 12. Check once a year that those records are still current.',
+      needContact: 'Please give a phone number or an email address so we can reach you.',
+      badEmail: 'Please check the email address.',
+      needConsent: 'Please tick the box to agree to how we use your information.',
+      needVerify: 'Please wait for the spam check to finish.',
+      sending: 'Sending...',
+      sent: 'Thank you. We will be in touch soon.',
+      failed: 'Sending failed. Please call (347) 932-3693 or email info@bareunfood.com.'
+    }
+  };
+
+  var lang = (document.documentElement.lang || 'ko').slice(0, 2) === 'en' ? 'en' : 'ko';
+  var T = TEXT[lang];
+
+  var form = document.getElementById('sc-form');
+  if (!form) return;
+  var errorBox = document.getElementById('sc-error');
+  var result = document.getElementById('sc-result');
+  var lastAnswers = null;
+  var lastTop = [];
+
+  function questionEl(n) { return form.querySelector('.sc-q[data-q="' + n + '"]'); }
+
+  function readAnswers() {
+    var answers = {};
+    var missing = [];
+    for (var n = 1; n <= TOTAL; n++) {
+      var checked = form.querySelector('input[name="q' + n + '"]:checked');
+      answers['q' + n] = checked ? checked.value : '';
+      if (!checked) missing.push(n);
+    }
+    return { answers: answers, missing: missing };
+  }
+
+  function bandFor(score) {
+    for (var i = 0; i < T.bands.length; i++) {
+      if (score >= T.bands[i].min) return T.bands[i];
+    }
+    return T.bands[T.bands.length - 1];
+  }
+
+  function renderResult(answers) {
+    var score = 0;
+    for (var n = 1; n <= TOTAL; n++) if (answers['q' + n] === 'yes') score++;
+
+    var top = [];
+    for (var i = 0; i < PRIORITY.length && top.length < 3; i++) {
+      if (answers['q' + PRIORITY[i]] !== 'yes') top.push(PRIORITY[i]);
+    }
+
+    var band = bandFor(score);
+    document.getElementById('sc-score-num').textContent = String(score);
+    document.getElementById('sc-band-title').textContent = band.title;
+    document.getElementById('sc-band-body').textContent = band.body;
+    document.getElementById('sc-bar-fill').style.width = Math.round(score / TOTAL * 100) + '%';
+    document.getElementById('sc-bar').setAttribute('aria-valuenow', String(score));
+    document.getElementById('sc-bar').setAttribute('aria-valuetext', lang === 'en' ? score + ' of 12' : '12개 중 ' + score + '개');
+
+    var topTitle = document.getElementById('sc-top-title');
+    var topList = document.getElementById('sc-top-list');
+    var allGood = document.getElementById('sc-allgood');
+    topList.innerHTML = '';
+    if (top.length === 0) {
+      topTitle.hidden = true;
+      topList.hidden = true;
+      allGood.hidden = false;
+      allGood.textContent = T.allGood;
+    } else {
+      topTitle.hidden = false;
+      topList.hidden = false;
+      allGood.hidden = true;
+      topTitle.textContent = top.length === 3 ? T.topTitle : T.topTitleFew(top.length);
+      top.forEach(function (q) {
+        var el = questionEl(q);
+        var li = document.createElement('li');
+        var strong = document.createElement('strong');
+        strong.textContent = el.getAttribute('data-short');
+        var p = document.createElement('p');
+        p.textContent = el.querySelector('.sc-tip').textContent;
+        li.appendChild(strong);
+        li.appendChild(p);
+        topList.appendChild(li);
+      });
+    }
+
+    lastAnswers = answers;
+    lastTop = top;
+    result.hidden = false;
+    return score;
+  }
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var read = readAnswers();
+    var all = form.querySelectorAll('.sc-q');
+    for (var i = 0; i < all.length; i++) {
+      all[i].classList.remove('is-missing');
+      all[i].querySelector('fieldset').removeAttribute('aria-invalid');
+    }
+    if (read.missing.length) {
+      read.missing.forEach(function (n) {
+        questionEl(n).classList.add('is-missing');
+        questionEl(n).querySelector('fieldset').setAttribute('aria-invalid', 'true');
+      });
+      errorBox.textContent = T.missing(read.missing);
+      errorBox.hidden = false;
+      var first = questionEl(read.missing[0]).querySelector('input');
+      first.focus();
+      return;
+    }
+    errorBox.hidden = true;
+    renderResult(read.answers);
+    result.focus();
+    result.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  // Once a result is showing, keep it in step with any changed answer.
+  form.addEventListener('change', function (ev) {
+    var q = ev.target.closest && ev.target.closest('.sc-q');
+    if (q) { q.classList.remove('is-missing'); q.querySelector('fieldset').removeAttribute('aria-invalid'); }
+    if (result.hidden) return;
+    var read = readAnswers();
+    if (!read.missing.length) renderResult(read.answers);
+  });
+
+  var printBtn = document.getElementById('sc-print');
+  if (printBtn) printBtn.addEventListener('click', function () { window.print(); });
+
+  // ===== Optional request for a free explanation of the result =====
+  var reqForm = document.getElementById('sc-request-form');
+  var reqClosed = document.getElementById('sc-request-closed');
+  var status = document.getElementById('sc-status');
+  var isOpen = /^https:\/\/script\.google\.com\/(?:macros|a\/macros\/[\w.-]+)\/s\/[\w-]+\/exec$/.test(CONFIG.ENDPOINT) &&
+    CONFIG.TURNSTILE_SITE_KEY.indexOf('PASTE_') !== 0;
+
+  if (!reqForm) return;
+  if (!isOpen) {
+    reqForm.hidden = true;
+    if (reqClosed) reqClosed.hidden = false;
+    return;
+  }
+  reqForm.hidden = false;
+  if (reqClosed) reqClosed.hidden = true;
+
+  // Cloudflare Turnstile (spam check) loads only when a visitor starts filling in the
+  // request form, so visitors who only check their score never contact Cloudflare.
+  var turnstileToken = '';
+  var turnstileFailed = false;
+  var widgetId = null;
+  var turnstileLoading = false;
+  function turnstileError() { turnstileToken = ''; turnstileFailed = true; }
+  window.bareunTurnstileReady = function () {
+    if (!window.turnstile) { turnstileError(); return; }
+    widgetId = window.turnstile.render('#sc-turnstile', {
+      sitekey: CONFIG.TURNSTILE_SITE_KEY,
+      language: lang,
+      callback: function (token) { turnstileToken = token; turnstileFailed = false; },
+      'expired-callback': function () { turnstileToken = ''; },
+      'error-callback': turnstileError
+    });
+  };
+  function loadTurnstile() {
+    if (turnstileLoading) return;
+    turnstileLoading = true;
+    var s = document.createElement('script');
+    s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?onload=bareunTurnstileReady&render=explicit';
+    s.async = true;
+    s.defer = true;
+    s.onerror = turnstileError;
+    document.head.appendChild(s);
+    // Blocked by an ad blocker or a network filter: give the phone and email instead of waiting forever.
+    setTimeout(function () { if (!turnstileToken && widgetId === null) turnstileError(); }, 15000);
+  }
+  reqForm.addEventListener('focusin', loadTurnstile);
+
+  function val(name) {
+    var el = reqForm.elements[name];
+    return el ? String(el.value || '').trim() : '';
+  }
+
+  function setStatus(text, kind) {
+    status.textContent = text;
+    status.className = 'sc-status' + (kind ? ' ' + kind : '');
+  }
+
+  reqForm.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    if (!lastAnswers) return;
+    var phone = val('phone');
+    var email = val('email');
+    if (!phone && !email) { setStatus(T.needContact, 'err'); return; }
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setStatus(T.badEmail, 'err'); return; }
+    if (!reqForm.elements.consent.checked) { setStatus(T.needConsent, 'err'); return; }
+    if (!turnstileToken) {
+      loadTurnstile();
+      setStatus(turnstileFailed ? T.failed : T.needVerify, 'err');
+      return;
+    }
+
+    var payload = {
+      lang: lang,
+      answers: lastAnswers,
+      top: lastTop,
+      business: val('business'),
+      contact: val('contact'),
+      phone: phone,
+      email: email,
+      industry: val('industry'),
+      region: val('region'),
+      consent: true,
+      consentVersion: CONFIG.CONSENT_VERSION,
+      page: location.pathname,
+      website: val('hp_x9'),
+      token: turnstileToken
+    };
+
+    var btn = reqForm.querySelector('button[type="submit"]');
+    btn.disabled = true;
+    setStatus(T.sending, '');
+
+    // text/plain keeps this a "simple" request, so the browser sends no preflight
+    // that Apps Script cannot answer.
+    fetch(CONFIG.ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    })
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        if (data && data.ok) {
+          setStatus(T.sent, 'ok');
+          reqForm.querySelectorAll('input, select, button').forEach(function (el) { el.disabled = true; });
+        } else {
+          throw new Error('rejected');
+        }
+      })
+      .catch(function () {
+        setStatus(T.failed, 'err');
+        btn.disabled = false;
+        turnstileToken = '';
+        if (window.turnstile && widgetId !== null) window.turnstile.reset(widgetId);
+      });
+  });
+})();

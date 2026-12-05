@@ -1,0 +1,4 @@
+{
+  "_readme": "Items a person adds by hand each week from sources without a feed (New York State food safety alerts, FDA Import Alerts). Only entries with approved: true are shown. source is 'ny' or 'import_alert'. date is YYYY-MM-DD. title is the English title as published. related: true puts it in the related section. Write true and false without quotes.",
+  "items": []
+}
