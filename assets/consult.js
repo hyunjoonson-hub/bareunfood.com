@@ -1,93 +1,114 @@
-/* Consultation request form for /contact/ and /en/contact/.
-   Sends the form to the same Google Apps Script web app as the online self-check.
-   Messages shown to visitors come from data-msg-* attributes on the <form>, so this
-   file holds no page text. */
+/* Forms on /contact/ (consultation request) and /ask/ (free question), Korean and English.
+   Both send to the same Google Apps Script web app as the online self-check.
+   Visitor messages come from data-msg-* attributes on each <form>, so this file holds no page text.
+   Payload names match the self-check (contact, industry, region, consent, consentVersion, token)
+   so every row lands in the Sheet the same way. form_type tells the kinds apart. */
 (function () {
-  // TODO: replace with the deployed Apps Script web app URL (ends in /exec).
-  // While this placeholder is here, the form does not send and asks visitors to call or email.
+  // TODO: replace with the deployed Apps Script web app URL (https://script.google.com/macros/s/.../exec).
+  // While this placeholder is here, the forms do not send and ask visitors to call or email.
   var ENDPOINT = "APPS_SCRIPT_WEB_APP_URL";
+  var CONSENT_VERSION = "2026-12-05";
+  var READY = /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(ENDPOINT);
 
-  var form = document.getElementById("consult-form");
-  if (!form) return;
-  var status = document.getElementById("form-status");
-  var button = form.querySelector('button[type="submit"]');
-  var busy = false;
+  Array.prototype.forEach.call(document.querySelectorAll("form.consult-form"), setUp);
 
-  // Clear the phone-or-email message as soon as they type in either field.
-  ["phone", "email"].forEach(function (name) {
-    form.elements[name].addEventListener("input", function () {
-      form.elements.phone.setCustomValidity("");
-      form.elements.email.setCustomValidity("");
-    });
-  });
+  function setUp(form) {
+    var status = form.querySelector(".form-status");
+    var button = form.querySelector('button[type="submit"]');
+    var phoneEl = form.elements.phone;
+    var emailEl = form.elements.email;
+    var busy = false;
+    var waited = false;
 
-  function msg(key) { return form.getAttribute("data-msg-" + key) || ""; }
-  function show(kind, text) {
-    status.className = "form-status show " + kind;
-    status.textContent = text;
-    status.focus();
-  }
-
-  form.addEventListener("submit", function (event) {
-    event.preventDefault();
-
-    // Spam trap: people never see this field, so anything in it means a bot.
-    if (form.elements.website && form.elements.website.value) {
-      show("ok", msg("ok"));
-      form.reset();
-      return;
+    function msg(key) { return form.getAttribute("data-msg-" + key) || ""; }
+    function show(kind, text) {
+      status.className = "form-status show " + kind;
+      status.textContent = text;
+      status.focus();
     }
-
-    // Phone or email is needed, and it has to match the way they want to be reached.
-    var phoneEl = form.elements.phone, emailEl = form.elements.email;
-    phoneEl.setCustomValidity(""); emailEl.setCustomValidity("");
-    var phone = phoneEl.value.trim(), email = emailEl.value.trim();
-    var by = (form.querySelector('input[name="contact_by"]:checked') || {}).value;
-    if (!phone && !email) phoneEl.setCustomValidity(msg("need-contact"));
-    else if (by === "email" && !email) emailEl.setCustomValidity(msg("need-email"));
-    else if (by && by !== "email" && !phone) phoneEl.setCustomValidity(msg("need-phone"));
-
-    if (!form.reportValidity()) return;
-
-    if (ENDPOINT.indexOf("https://script.google.com/") !== 0) {
-      show("err", msg("not-ready"));
-      return;
+    function clearContactCheck() {
+      if (phoneEl) phoneEl.setCustomValidity("");
+      if (emailEl) emailEl.setCustomValidity("");
     }
+    if (phoneEl) phoneEl.addEventListener("input", clearContactCheck);
+    if (emailEl) emailEl.addEventListener("input", clearContactCheck);
 
-    var data = {};
-    new FormData(form).forEach(function (value, key) {
-      if (key === "website") return;
-      data[key] = typeof value === "string" ? value.trim() : value;
-    });
-    data.page = location.pathname;
-    data.sent_at = new Date().toISOString();
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      if (busy) return;
 
-    if (busy) return;
-    busy = true;
-    button.disabled = true;
-    show("ok", msg("sending"));
+      // Spam trap: people never see this field, so anything in it means a bot.
+      if (form.elements.website && form.elements.website.value) {
+        show("ok", msg("ok"));
+        form.reset();
+        return;
+      }
 
-    // text/plain keeps this a simple request, which Apps Script accepts without a CORS preflight.
-    fetch(ENDPOINT, {
-      method: "POST",
-      headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify(data)
-    })
-      .then(function (res) { return res.json(); })
-      .then(function (result) {
-        if (result && result.ok) {
-          show("ok", msg("ok"));
-          form.reset();
-        } else {
-          show("err", msg("fail"));
-        }
-      })
-      .catch(function () { show("err", msg("fail")); })
-      .then(function () {
-        // A Turnstile token works once, so get a fresh one after every try.
-        if (window.turnstile) window.turnstile.reset();
-        busy = false;
-        button.disabled = false;
+      // Where a form has both phone and email, one is needed, and it must fit how they want to be reached.
+      clearContactCheck();
+      if (phoneEl && emailEl) {
+        var phone = phoneEl.value.trim(), email = emailEl.value.trim();
+        var picked = form.querySelector('input[name="contact_by"]:checked');
+        var by = picked ? picked.value : "";
+        if (!phone && !email) phoneEl.setCustomValidity(msg("need-contact"));
+        else if (by === "email" && !email) emailEl.setCustomValidity(msg("need-email"));
+        else if (by && by !== "email" && !phone) phoneEl.setCustomValidity(msg("need-phone"));
+      }
+
+      if (!form.reportValidity()) return;
+
+      if (!READY) {
+        show("err", msg("not-ready"));
+        return;
+      }
+
+      // If the spam check is on the page but has not given a token yet, ask them to wait.
+      var tokenEl = form.querySelector('[name="cf-turnstile-response"]');
+      // Ask only once: if the check never loads, the next press goes through and the fail message
+      // gives them the phone number and email instead of leaving them stuck.
+      if (!waited && window.turnstile && form.querySelector(".cf-turnstile") && !(tokenEl && tokenEl.value)) {
+        waited = true;
+        show("err", msg("wait"));
+        return;
+      }
+
+      var data = {};
+      new FormData(form).forEach(function (value, key) {
+        if (key === "website" || key === "cf-turnstile-response") return;
+        data[key] = typeof value === "string" ? value.trim() : value;
       });
-  });
+      data.consent = !!(form.elements.consent && form.elements.consent.checked);
+      data.consentVersion = CONSENT_VERSION;
+      if (form.elements.publish_ok) data.publish_ok = form.elements.publish_ok.checked;
+      data.token = tokenEl ? tokenEl.value : "";
+      data.page = location.pathname;
+
+      busy = true;
+      button.disabled = true;
+      show("ok", msg("sending"));
+
+      // text/plain keeps this a simple request, which Apps Script accepts without a CORS preflight.
+      fetch(ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(data)
+      })
+        .then(function (res) { return res.json(); })
+        .then(function (result) {
+          if (result && result.ok) {
+            show("ok", msg("ok"));
+            form.reset();
+          } else {
+            show("err", msg("fail"));
+          }
+        })
+        .catch(function () { show("err", msg("fail")); })
+        .then(function () {
+          // A Turnstile token works once, so get a fresh one after every try.
+          if (window.turnstile) window.turnstile.reset();
+          busy = false;
+          button.disabled = false;
+        });
+    });
+  }
 })();

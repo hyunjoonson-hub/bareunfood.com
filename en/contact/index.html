@@ -68,7 +68,10 @@
         </div>
       </div>
 
+      <p class="note-line" style="margin:0 0 24px">Just one question, not a consultation? <a href="../ask/">Ask us a question</a> for free and we will answer by email.</p>
+
       <form id="consult-form" class="consult-form" novalidate
+            data-msg-wait="Please wait a moment and press again. The spam check has not finished yet."
             data-msg-sending="Sending…"
             data-msg-ok="Thank you, we have it. We will reach out within two business days."
             data-msg-fail="That did not go through. Please try again in a moment, or call or text (347) 932-3693, or email info@bareunfood.com."
@@ -97,8 +100,8 @@
             <input type="text" id="business" name="business" autocomplete="organization" required>
           </div>
           <div class="field">
-            <label for="name">Your name<span class="req" aria-hidden="true">*</span></label>
-            <input type="text" id="name" name="name" autocomplete="name" required>
+            <label for="contact">Your name<span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="contact" name="contact" autocomplete="name" required>
           </div>
         </div>
 
@@ -115,20 +118,28 @@
 
         <div class="field-row">
           <div class="field">
-            <label for="business_type">Type of business</label>
-            <select id="business_type" name="business_type">
-              <option value="">Choose one</option>
-              <option value="manufacturer">Food manufacturing or processing</option>
+            <label for="industry">Type of business</label>
+            <select id="industry" name="industry">
+              <option value="">Prefer not to say</option>
+              <option value="rte">Prepared foods (side dishes, kimchi, rice cakes)</option>
               <option value="seafood">Seafood processing</option>
-              <option value="wholesale_import">Wholesale or import</option>
+              <option value="bakery">Bakery</option>
+              <option value="sauce">Sauces, seasonings, beverages</option>
+              <option value="import">Food import or distribution</option>
               <option value="restaurant">Restaurant or catering</option>
-              <option value="retail">Grocery or retail</option>
               <option value="other">Other</option>
             </select>
           </div>
           <div class="field">
-            <label for="location">Location<span class="hint">For example: Queens, Long Island, New Jersey</span></label>
-            <input type="text" id="location" name="location" autocomplete="address-level2">
+            <label for="region">Location</label>
+            <select id="region" name="region">
+              <option value="">Prefer not to say</option>
+              <option value="nyc">New York City</option>
+              <option value="li">Long Island</option>
+              <option value="nys">Elsewhere in New York State</option>
+              <option value="nj">New Jersey</option>
+              <option value="other">Other</option>
+            </select>
           </div>
         </div>
 
@@ -152,7 +163,7 @@
 
         <div class="field">
           <label for="message">Anything else<span class="hint">Telling us the product and any inspection or delivery date helps us help you sooner.</span></label>
-          <textarea id="message" name="message"></textarea>
+          <textarea id="message" name="message" maxlength="4000"></textarea>
         </div>
 
         <div class="hp" aria-hidden="true">
@@ -161,16 +172,11 @@
         </div>
 
         <div class="field">
+          <p class="consent-note">We use what you send only to reply and to contact you about a consultation. We do not sell or share it with other companies. <a href="../privacy/">Privacy Notice</a></p>
           <label class="consent">
             <input type="checkbox" name="consent" value="yes" required>
-            <span>I agree that you may use this information only to contact me about this request.<span class="req" aria-hidden="true">*</span></span>
+            <span>I have read the Privacy Notice and agree to send my information so you can contact me.<span class="req" aria-hidden="true">*</span></span>
           </label>
-          <div class="privacy-note">
-            <p>What we collect: the business details, contact information and message you enter above.</p>
-            <p>Where it goes: only to Bareun Food Compliance's business account. We do not sell or share it.</p>
-            <p>Removal: email info@bareunfood.com and we will delete it.</p>
-            <!-- TODO: link the full privacy notice once that page is published, e.g. <p><a href="../privacy/">Read the full privacy notice</a></p> -->
-          </div>
         </div>
 
         <!-- TODO: Cloudflare Turnstile. Put the real site key here when the script tag in <head> is turned on. -->
@@ -180,7 +186,7 @@
           <button type="submit" class="btn btn-primary">Send request</button>
           <small>We reach out within two business days.</small>
         </div>
-        <div id="form-status" class="form-status" role="status" aria-live="polite" tabindex="-1"></div>
+        <div class="form-status" role="status" aria-live="polite" tabindex="-1"></div>
       </form>
     </div>
   </section>

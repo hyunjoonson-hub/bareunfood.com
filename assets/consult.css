@@ -50,8 +50,7 @@
 /* Consent */
 .consult-form .consent { display: flex; font-weight: 400; margin-bottom: 0; gap: 10px; align-items: flex-start; font-size: 15px; }
 .consent input { margin-top: 5px; width: 18px; height: 18px; flex: none; accent-color: var(--accent); }
-.privacy-note { margin: 10px 0 0 28px; font-size: 14px; color: var(--muted); }
-.privacy-note p { margin: 0 0 4px; }
+.consent-note { margin: 0 0 10px; font-size: 14px; color: var(--muted); }
 
 /* Spam trap: kept out of sight and out of the tab order */
 .hp { position: absolute !important; left: -10000px !important; width: 1px; height: 1px; overflow: hidden; }
@@ -75,3 +74,25 @@
 @media (max-width: 860px) { .after-steps { grid-template-columns: 1fr; } }
 
 nav.main a[aria-current="page"] { color: var(--accent); font-weight: 700; }
+
+/* Free question page */
+.ask-notes { max-width: 760px; margin: 0 0 28px; padding: 18px 22px; background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: var(--radius); font-size: 15px; }
+.ask-notes p { margin: 0 0 6px; color: var(--muted); }
+.ask-notes p:last-child { margin-bottom: 0; }
+.ask-notes strong { color: var(--ink); margin-right: 4px; }
+.consult-form textarea.tall { min-height: 200px; }
+.consult-form legend .hint { display: inline; margin-left: 8px; }
+.consult-form .publish-ok { margin-top: 14px; }
+
+/* Q&A page */
+.qna-list { max-width: 820px; }
+.qna-item { border-bottom: 1px solid var(--line); }
+.qna-item:first-child { border-top: 1px solid var(--line); }
+.qna-item summary { cursor: pointer; padding: 18px 4px; font-weight: 700; font-size: 17px; list-style-position: outside; }
+.qna-item summary:hover { color: var(--accent); }
+.qna-topic { display: inline-block; font-size: 12px; font-weight: 700; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 1px 9px; margin-right: 8px; vertical-align: 2px; }
+.qna-answer { padding: 0 4px 20px; color: var(--muted); }
+.qna-answer p { margin: 0 0 10px; }
+.qna-answer .qna-date { font-size: 13px; }
+.qna-empty { max-width: 820px; padding: 28px; border: 1px dashed var(--line); border-radius: var(--radius); color: var(--muted); background: #fff; }
+.qna-list:has(.qna-item) ~ .qna-empty { display: none; }
