@@ -1,0 +1,55 @@
+{
+ "count": 6,
+ "description": "Documents from Food and Drug Administration",
+ "total_pages": 1,
+ "results": [
+  {
+   "title": "Sanjay Sample: Final Debarment Order",
+   "type": "Notice",
+   "abstract": "The Food and Drug Administration is issuing an order debarring an individual.",
+   "document_number": "2026-19419",
+   "html_url": "https://www.federalregister.gov/documents/2026/11/23/2026-19419/sample-debarment",
+   "publication_date": "2026-11-23"
+  },
+  {
+   "title": "Requirements for Additional Traceability Records for Certain Foods; Compliance Date",
+   "type": "Rule",
+   "abstract": "FDA is amending the food traceability rule compliance date.",
+   "document_number": "2026-20001",
+   "html_url": "https://www.federalregister.gov/documents/2026/11/20/2026-20001/sample-traceability",
+   "publication_date": "2026-11-20"
+  },
+  {
+   "title": "Nonclinical Testing Terminology",
+   "type": "Proposed Rule",
+   "abstract": "Terminology for drug and biologics testing.",
+   "document_number": "2026-19349",
+   "html_url": "https://www.federalregister.gov/documents/2026/11/22/2026-19349/nonclinical-testing-terminology",
+   "publication_date": "2026-11-22"
+  },
+  {
+   "title": "Pediatric Advisory Committee; Notice of Meeting",
+   "type": "Notice",
+   "abstract": "The Food and Drug Administration (FDA) announces a forthcoming public advisory committee meeting of the Pediatric Advisory Committee.",
+   "document_number": "2026-20002",
+   "html_url": "https://www.federalregister.gov/documents/2026/11/21/2026-20002/sample-advisory",
+   "publication_date": "2026-11-21"
+  },
+  {
+   "title": "Sample Drug Not Withdrawn From Sale for Reasons of Safety or Effectiveness",
+   "type": "Notice",
+   "abstract": "The Food and Drug Administration has determined that a drug product was not withdrawn from sale under the Federal Food, Drug, and Cosmetic Act.",
+   "document_number": "2026-20003",
+   "html_url": "https://www.federalregister.gov/documents/2026/11/21/2026-20003/sample-drug",
+   "publication_date": "2026-11-21"
+  },
+  {
+   "title": "Bad link test",
+   "type": "Rule",
+   "abstract": "Food labeling.",
+   "document_number": "2026-20004",
+   "html_url": "javascript:alert(1)",
+   "publication_date": "2026-11-21"
+  }
+ ]
+}

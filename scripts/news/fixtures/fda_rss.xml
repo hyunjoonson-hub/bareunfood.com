@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss xmlns:dc="http://purl.org/dc/elements/1.1/" version="2.0" xml:base="http://www.fda.gov/">
+<channel>
+<title>FDA Food Safety Recalls RSS Feed</title>
+<link>http://www.fda.gov/</link>
+<description/>
+<language>en</language>
+<item>
+<title>SAMPLE PANTRY CO. ISSUES ALLERGY ALERT ON UNDECLARED WHEAT IN  AF VEGETABLE MEDLEY</title>
+<link>http://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/sample-pantry-co-issues-allergy-alert-undeclared-wheat-af-vegetable-medley</link>
+<description>Sample Pantry Co. is recalling 2091 cans of Vegetable Medley, because it may contain undeclared wheat allergen.</description>
+<pubDate>Fri, 04 Dec 2026 00:00:00 EST</pubDate>
+<guid isPermaLink="true">http://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/sample-pantry-co-issues-allergy-alert-undeclared-wheat-af-vegetable-medley</guid>
+</item>
+<item>
+<title>Sample Foods Recalls Enoki Mushrooms Because of Possible Health Risk</title>
+<link>http://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/sample-enoki</link>
+<description>Sample Foods is recalling 200g packages of Enoki Mushroom, Product of Korea, because it has the potential to be contaminated with &lt;i&gt;Listeria monocytogenes&lt;/i&gt;.<br>Test fixture.</description>
+<pubDate>Thu, 03 Dec 2026 16:04:00 EST</pubDate>
+<guid isPermaLink="true">http://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/sample-enoki</guid>
+</item>
+<item>
+<title>Sample Snacks Issues Allergy Alert on Undeclared Fish in Crackers</title>
+<link>http://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/sample-crackers</link>
+<description>Crackers may contain undeclared fish. Test fixture.</description>
+<pubDate>Wed, 02 Dec 2026 10:00:00 EST</pubDate>
+<guid isPermaLink="true">http://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/sample-crackers</guid>
+</item>
+<item>
+<title>Sample Bakery Issues Allergy Alert on Undeclared Milk, Wheat and Fish in Cookies</title>
+<link>http://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/sample-cookies</link>
+<description>People who have an allergy or severe sensitivity to milk, wheat or fish run the risk of serious reaction. Test fixture.</description>
+<pubDate>Tue, 01 Dec 2026 10:00:00 EST</pubDate>
+</item>
+<item>
+<title>Sample Candy Recalls Swedish Fish Style Gummies</title>
+<link>http://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/sample-gummies</link>
+<description>Test fixture.</description>
+<pubDate>Tue, 01 Dec 2026 23:30:00 GMT</pubDate>
+</item>
+<item>
+<title>Sample Foods Issues Allergy Alert on Undeclared Egg in Kimchi Dumplings</title>
+<link>http://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/sample-mandu</link>
+<description>Contains: egg. Test fixture.</description>
+<pubDate>Mon, 30 Nov 2026 10:00:00 EST</pubDate>
+</item>
+</channel>
+</rss>
