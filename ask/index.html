@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>무료 고민 상담 | 바른 푸드 컴플라이언스</title>
+<meta name="description" content="식품 안전 일로 막히는 것을 적어 보내 주세요. 대표가 직접 읽고 이메일로 답해 드립니다. 비용은 들지 않습니다.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://bareunfood.com/ask/">
+<link rel="alternate" hreflang="ko" href="https://bareunfood.com/ask/">
+<link rel="alternate" hreflang="en" href="https://bareunfood.com/en/ask/">
+<link rel="alternate" hreflang="x-default" href="https://bareunfood.com/ask/">
+<meta property="og:title" content="무료 고민 상담 | 바른 푸드 컴플라이언스">
+<meta property="og:description" content="고민을 적어 보내 주시면 대표가 직접 이메일로 답해 드립니다.">
+<meta property="og:url" content="https://bareunfood.com/ask/">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/consult.css">
+<!-- TODO: Cloudflare Turnstile. Uncomment once the site key exists and HTTPS is on.
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+-->
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../" aria-label="바른 푸드 컴플라이언스 처음으로">
+      <span class="brand-mark" aria-hidden="true">바</span>
+      <span>바른 푸드 컴플라이언스<small>Bareun Food Compliance</small></span>
+    </a>
+    <nav class="main" aria-label="주요 메뉴">
+      <a href="../services/">서비스</a>
+      <a href="../#process">진행 방식</a>
+      <a href="../#about">소개</a>
+      <a href="../contact/">상담 신청</a>
+      <a class="lang" href="../en/ask/" lang="en" hreflang="en">EN</a>
+      <a class="nav-cta" href="../#checklist">무료 자가진단</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">무료 고민 상담</p>
+      <h1>고민을 적어 보내 주세요</h1>
+      <p class="lede">점검, 납품 서류, 라벨, 직원 교육처럼 식품 안전 일로 막히는 것이면 무엇이든 괜찮습니다. 대표가 직접 읽고 이메일로 답해 드립니다. 비용은 들지 않습니다.</p>
+    </div>
+  </section>
+
+  <section aria-label="고민 보내기">
+    <div class="wrap">
+      <div class="ask-notes">
+        <p><strong>답변:</strong> 받은 순서대로 이메일로 드립니다. 알아봐야 하는 내용이면 조금 더 걸릴 수 있습니다.</p>
+        <p><strong>급한 일:</strong> 점검관이 와 있거나 점검이 바로 내일이면 전화·문자 <a href="tel:+13479323693">(347) 932-3693</a> 으로 바로 연락 주세요.</p>
+        <p><strong>공개:</strong> 보내 주신 고민은 다른 사람에게 보이지 않습니다. 아래에서 허락해 주신 경우에만, 업체 이름과 알아볼 수 있는 내용을 빼고 대표가 다듬어 <a href="../qna/">Q&amp;A</a>에 올릴 수 있습니다.</p>
+      </div>
+
+      <form class="consult-form" novalidate
+            data-msg-wait="잠시 후 다시 눌러 주세요. 스팸 확인이 아직 끝나지 않았습니다."
+            data-msg-sending="보내는 중입니다…"
+            data-msg-ok="잘 받았습니다. 대표가 읽고 이메일로 답해 드리겠습니다."
+            data-msg-fail="보내지 못했습니다. 잠시 후 다시 시도하시거나 이메일 info@bareunfood.com 으로 보내 주세요."
+            data-msg-not-ready="온라인 고민 상담은 곧 열립니다. 지금은 이메일 info@bareunfood.com 이나 전화·문자 (347) 932-3693 으로 보내 주세요.">
+        <input type="hidden" name="form_type" value="question">
+        <input type="hidden" name="lang" value="ko">
+
+        <div class="field">
+          <label for="question">고민<span class="req" aria-hidden="true">*</span><span class="hint">어떤 제품인지, 언제까지 해결해야 하는지 적어 주시면 더 정확히 답해 드릴 수 있습니다.</span></label>
+          <textarea id="question" name="question" required maxlength="4000" class="tall"></textarea>
+        </div>
+
+        <fieldset>
+          <legend>어느 쪽 고민인가요?<span class="hint">모르시면 그냥 두셔도 됩니다</span></legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="concern" value="inspection"><span>점검 대비<small>FDA·주 점검</small></span></label>
+            <label class="choice"><input type="radio" name="concern" value="supplier_docs"><span>납품 서류<small>마트·유통사 요구</small></span></label>
+            <label class="choice"><input type="radio" name="concern" value="label"><span>라벨<small>알레르겐·영양성분표</small></span></label>
+            <label class="choice"><input type="radio" name="concern" value="training"><span>직원 교육<small>위생·교육 기록</small></span></label>
+            <label class="choice"><input type="radio" name="concern" value="certification"><span>인증 준비<small>SQF 같은 식품안전 인증</small></span></label>
+            <label class="choice"><input type="radio" name="concern" value="other"><span>기타</span></label>
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <label for="email">답을 받을 이메일<span class="req" aria-hidden="true">*</span></label>
+          <input type="email" id="email" name="email" autocomplete="email" required>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="contact">성함<span class="hint">적지 않으셔도 됩니다</span></label>
+            <input type="text" id="contact" name="contact" autocomplete="name">
+          </div>
+          <div class="field">
+            <label for="business">업체 이름<span class="hint">적지 않으셔도 됩니다</span></label>
+            <input type="text" id="business" name="business" autocomplete="organization">
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="industry">업종</label>
+            <select id="industry" name="industry">
+              <option value="">선택 안 함</option>
+              <option value="rte">반찬·김치·떡 등 조리식품 제조</option>
+              <option value="seafood">수산물 가공</option>
+              <option value="bakery">제과·제빵</option>
+              <option value="sauce">소스·양념·음료</option>
+              <option value="import">식품 수입·유통</option>
+              <option value="restaurant">식당·케이터링</option>
+              <option value="other">기타</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="region">지역</label>
+            <select id="region" name="region">
+              <option value="">선택 안 함</option>
+              <option value="nyc">뉴욕시</option>
+              <option value="li">롱아일랜드</option>
+              <option value="nys">뉴욕주 다른 지역</option>
+              <option value="nj">뉴저지</option>
+              <option value="other">기타</option>
+            </select>
+          </div>
+        </div>
+
+        <fieldset>
+          <legend>답변 언어</legend>
+          <div class="choices small">
+            <label class="choice"><input type="radio" name="consult_lang" value="ko" checked><span>한국어</span></label>
+            <label class="choice"><input type="radio" name="consult_lang" value="en"><span lang="en">English</span></label>
+          </div>
+        </fieldset>
+
+        <div class="hp" aria-hidden="true">
+          <label for="website">이 칸은 비워 두세요</label>
+          <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+        </div>
+
+        <div class="field">
+          <p class="consent-note">보내 주신 정보는 답변과 상담 연락에만 쓰고, 다른 회사에 팔거나 넘기지 않습니다. 아래에서 허락하신 경우에만 업체 이름 없이 Q&amp;A에 올립니다. <a href="../privacy/">개인정보 안내</a></p>
+          <label class="consent">
+            <input type="checkbox" name="consent" value="yes" required>
+            <span>개인정보 안내를 읽었고, 연락을 받기 위해 제 정보를 보내는 데 동의합니다.<span class="req" aria-hidden="true">*</span></span>
+          </label>
+          <label class="consent publish-ok">
+            <input type="checkbox" name="publish_ok" value="yes">
+            <span>(선택) 제 고민과 답변을 업체 이름 없이 사이트 Q&amp;A에 올려도 괜찮습니다.</span>
+          </label>
+        </div>
+
+        <!-- TODO: Cloudflare Turnstile. Put the real site key here when the script tag in <head> is turned on. -->
+        <div class="turnstile-slot"><div class="cf-turnstile" data-sitekey="TURNSTILE_SITE_KEY" data-language="ko"></div></div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">고민 보내기</button>
+        </div>
+        <div class="form-status" role="status" aria-live="polite" tabindex="-1"></div>
+      </form>
+
+      <p class="note-line">답변은 일반적인 안내이며 법률 자문이 아닙니다. 작업장을 직접 봐야 알 수 있는 일이면 <a href="../contact/">상담</a>을 권해 드릴 수 있습니다.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p><strong>바른 푸드 컴플라이언스</strong> (Bareun Food Compliance) · New York</p>
+    <p>이 웹사이트의 내용은 일반적인 안내이며 법률 자문이 아닙니다. 저희는 FDA나 인증기관과 관련이 없으며, 인증 통과나 점검 결과를 보장하지 않습니다.</p>
+    <p>© 2026 Bareun Food Compliance</p>
+  </div>
+</footer>
+<script src="../assets/consult.js"></script>
+</body>
+</html>
