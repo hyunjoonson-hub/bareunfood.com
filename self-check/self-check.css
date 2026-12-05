@@ -1,0 +1,97 @@
+/* Online self-check. Loaded after ../assets/site.css; uses its colors and spacing. */
+
+.sc-main [hidden] { display: none !important; }
+
+.sc-hero { padding: 64px 0 24px; }
+.sc-hero h1 { font-size: clamp(28px, 4.4vw, 44px); line-height: 1.25; letter-spacing: -0.025em; margin: 0 0 16px; font-weight: 800; max-width: 18em; }
+.sc-hero .lede { font-size: clamp(16px, 1.9vw, 19px); color: var(--muted); max-width: 38em; margin: 0 0 18px; }
+.sc-note { background: var(--accent-soft); border-radius: var(--radius); padding: 14px 18px; font-size: 15px; max-width: 46em; margin: 0; }
+.sc-note strong { color: var(--accent-dark); }
+
+.sc-main { padding: 24px 0 72px; }
+.sc-col { max-width: 760px; }
+
+.sc-group { margin: 36px 0 0; }
+.sc-group h2 { font-size: 20px; letter-spacing: -0.01em; margin: 0 0 12px; color: var(--accent-dark); }
+.sc-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+
+.sc-q { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
+.sc-q.is-missing { border-color: #c0392b; box-shadow: 0 0 0 2px rgba(192, 57, 43, 0.15); }
+.sc-q fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.sc-q legend { padding: 0; display: flex; gap: 12px; font-weight: 600; font-size: 17px; line-height: 1.55; }
+.sc-num { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--accent-soft); color: var(--accent-dark); font-weight: 800; font-size: 14px; display: grid; place-items: center; margin-top: 1px; }
+.sc-hint { display: block; margin: 4px 0 0 40px; font-size: 13px; color: var(--muted); }
+
+.sc-choices { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 0 40px; }
+.sc-choices label { position: relative; cursor: pointer; }
+.sc-choices input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.sc-choices span { display: inline-block; padding: 9px 18px; border: 1.5px solid var(--line); border-radius: 999px; font-size: 15px; font-weight: 600; color: var(--muted); background: var(--paper); }
+.sc-choices label:hover span { border-color: var(--accent); }
+.sc-choices input:checked + span { background: var(--accent); border-color: var(--accent); color: #fff; }
+.sc-choices input:focus-visible + span { outline: 3px solid #e0a43a; outline-offset: 2px; }
+.sc-choices input[value="no"]:checked + span { background: var(--ink); border-color: var(--ink); }
+
+.sc-tip { display: none; }
+
+.sc-actions { margin: 32px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+.sc-actions button.btn { cursor: pointer; font-family: inherit; }
+.sc-error { color: #a93226; font-weight: 600; margin: 12px 0 0; }
+
+/* Result */
+.sc-result { margin: 48px 0 0; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 32px; }
+.sc-result:focus { outline: none; }
+.sc-result h2 { margin: 0 0 4px; font-size: 22px; }
+.sc-score { display: flex; align-items: baseline; gap: 8px; margin: 10px 0 6px; }
+.sc-score b { font-size: 56px; line-height: 1; color: var(--accent); font-weight: 800; letter-spacing: -0.03em; }
+.sc-score span { font-size: 20px; color: var(--muted); font-weight: 700; }
+.sc-band { font-size: 18px; font-weight: 700; margin: 0 0 4px; }
+.sc-bar { height: 10px; border-radius: 999px; background: var(--accent-soft); overflow: hidden; margin: 12px 0 24px; }
+.sc-bar i { display: block; height: 100%; background: var(--accent); border-radius: 999px; width: 0; transition: width 0.4s ease; }
+
+.sc-top h3 { font-size: 18px; margin: 0 0 10px; }
+.sc-top ol { margin: 0; padding: 0; list-style: none; counter-reset: t; display: grid; gap: 12px; }
+.sc-top li { counter-increment: t; border-left: 3px solid var(--accent); padding: 4px 0 4px 16px; }
+.sc-top li strong { display: block; font-size: 16px; }
+.sc-top li strong::before { content: counter(t) ". "; color: var(--accent); }
+.sc-top li p { margin: 4px 0 0; color: var(--muted); font-size: 15px; }
+.sc-top .sc-allgood { color: var(--muted); margin: 0; }
+
+.sc-disclaimer { margin: 24px 0 0; padding: 14px 16px; border-radius: var(--radius); background: var(--paper); border: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+.sc-result-actions { margin: 20px 0 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.sc-result-actions button { cursor: pointer; font-family: inherit; }
+
+/* Request (optional) */
+.sc-request { margin: 32px 0 0; padding: 28px 0 0; border-top: 1px solid var(--line); }
+.sc-request h3 { font-size: 19px; margin: 0 0 6px; }
+.sc-request > p { color: var(--muted); margin: 0 0 18px; font-size: 15px; }
+.sc-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; }
+@media (max-width: 640px) { .sc-fields { grid-template-columns: 1fr; } }
+.sc-field label { display: block; font-size: 14px; font-weight: 700; margin: 0 0 5px; }
+.sc-field input, .sc-field select { width: 100%; font: inherit; font-size: 16px; padding: 10px 12px; border: 1.5px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); }
+.sc-field input:focus, .sc-field select:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 3px var(--accent-soft); }
+.sc-consent { display: flex; gap: 10px; align-items: flex-start; margin: 18px 0 0; font-size: 14px; color: var(--muted); }
+.sc-consent input { width: 18px; height: 18px; margin-top: 3px; flex: none; accent-color: var(--accent); }
+.sc-hp { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; overflow: hidden; }
+.sc-turnstile { margin: 16px 0 0; min-height: 0; }
+.sc-status { margin: 14px 0 0; font-weight: 600; }
+.sc-status.ok { color: var(--accent-dark); }
+.sc-status.err { color: #a93226; }
+.sc-closed { background: var(--paper); border: 1px dashed var(--line); border-radius: var(--radius); padding: 16px 18px; font-size: 15px; margin: 0; }
+
+@media (max-width: 480px) {
+  .sc-hero { padding: 40px 0 16px; }
+  .sc-q { padding: 16px; }
+  .sc-hint, .sc-choices { margin-left: 0; }
+  .sc-result { padding: 22px; }
+  .sc-actions .btn { width: 100%; text-align: center; }
+}
+
+@media print {
+  header.site, footer.site, .sc-hero .sc-note, .sc-actions, .sc-request, .sc-result-actions, .skip { display: none !important; }
+  body { background: #fff; font-size: 12pt; }
+  .sc-hero { padding: 0 0 8px; }
+  .sc-main { padding: 0; }
+  .sc-q { padding: 8px 10px; break-inside: avoid; }
+  .sc-choices span { border-width: 1px; padding: 2px 10px; }
+  .sc-result { break-before: page; border: 0; padding: 0; }
+}
