@@ -5,3 +5,4 @@ exclude:
   - docs/
   - scripts/
   - README.md
+  - DESIGN.md
