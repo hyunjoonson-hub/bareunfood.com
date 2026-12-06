@@ -11,11 +11,13 @@
     var closeBtn = nav.querySelector('.menu-close');
     var open = function () {
       nav.classList.add('is-open'); if (scrim) scrim.classList.add('is-open');
+      doc.body.classList.add('menu-open');
       btn.setAttribute('aria-expanded', 'true');
       var first = nav.querySelector('a'); if (first) first.focus();
     };
     var close = function (back) {
       nav.classList.remove('is-open'); if (scrim) scrim.classList.remove('is-open');
+      doc.body.classList.remove('menu-open');
       btn.setAttribute('aria-expanded', 'false');
       if (back) btn.focus();
     };
@@ -23,18 +25,33 @@
     if (closeBtn) closeBtn.addEventListener('click', function () { close(true); });
     if (scrim) scrim.addEventListener('click', function () { close(true); });
     doc.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && nav.classList.contains('is-open')) close(true);
+      if (!nav.classList.contains('is-open')) return;
+      if (e.key === 'Escape') { close(true); return; }
+      if (e.key === 'Tab') {
+        // Keep Tab inside the open panel.
+        var items = nav.querySelectorAll('a[href], button');
+        if (!items.length) return;
+        var first = items[0], last = items[items.length - 1];
+        if (e.shiftKey && doc.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && doc.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
     });
+    // Widening the window past the phone layout closes the panel.
+    if (window.matchMedia) {
+      var wide = window.matchMedia('(min-width: 900px)');
+      var onWide = function () { if (wide.matches && nav.classList.contains('is-open')) close(false); };
+      if (wide.addEventListener) wide.addEventListener('change', onWide); else if (wide.addListener) wide.addListener(onWide);
+    }
     nav.addEventListener('click', function (e) {
       if (e.target.closest('a') && nav.classList.contains('is-open')) close(false);
     });
   }
 
-  // 2. Deadline line: hide it once its date has passed, even before the site is rebuilt.
-  var dl = doc.querySelector('.topbar .deadline[data-until]');
-  if (dl) {
-    var until = Date.parse(dl.getAttribute('data-until') + 'T00:00:00-05:00');
-    if (!isNaN(until) && Date.now() >= until) dl.hidden = true;
+  // 2. Deadline notices: hide each one once its date has passed (New York time), even before the site is rebuilt.
+  var dls = doc.querySelectorAll('[data-until]');
+  for (var i = 0; i < dls.length; i++) {
+    var until = Date.parse(dls[i].getAttribute('data-until') + 'T00:00:00-05:00');
+    if (!isNaN(until) && Date.now() >= until) dls[i].hidden = true;
   }
 
   // 3. Home checklist: tick the boxes once on first view.

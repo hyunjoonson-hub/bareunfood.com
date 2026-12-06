@@ -1,14 +1,14 @@
 /* Food safety news pages (/news/, /en/news/). Loaded after site.css. */
 nav.main a[aria-current="page"] { color: var(--accent); font-weight: 700; }
 .news-hero { padding: 56px 0 28px; }
-.news-hero h1 { font-size: clamp(30px, 4.4vw, 44px); line-height: 1.25; letter-spacing: -0.02em; margin: 0 0 14px; }
-.news-hero .lede { font-size: clamp(17px, 2vw, 19px); color: var(--muted); max-width: 40em; margin: 0 0 12px; }
+.news-hero h1 { font-size: var(--size-1); line-height: 1.25; letter-spacing: -0.02em; margin: 0 0 var(--s2); }
+.news-hero .lede { color: var(--muted); max-width: 40em; margin: 0 0 12px; }
 .news-hero .auto-note { font-size: 15px; color: var(--muted); max-width: 44em; margin: 0 0 8px; }
 .news-hero .updated { font-size: 14px; color: var(--muted); margin: 0; }
 .news-hero .status { font-size: 14px; color: var(--on-orange); background: var(--orange-soft); border: 1px solid var(--orange); border-radius: var(--radius); padding: 6px 12px; margin: 10px 0 0; display: inline-block; }
 .news-body { padding-bottom: 64px; }
 .news-sec { padding: 28px 0; border-top: 1px solid var(--line); }
-.news-head h2 { font-size: clamp(21px, 2.6vw, 26px); letter-spacing: -0.015em; margin: 0 0 6px; }
+.news-head h2 { font-size: var(--size-2); letter-spacing: -0.015em; margin: 0 0 6px; }
 .news-head p { color: var(--muted); margin: 0 0 12px; font-size: 15px; }
 #weekly { background: var(--accent-soft); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px; margin-bottom: 12px; }
 #related .news-head h2 { color: var(--accent); }

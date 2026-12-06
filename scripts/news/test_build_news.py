@@ -53,6 +53,13 @@ class BuildTests(unittest.TestCase):
         self.assertIn("sauces", m.tags("Undeclared fish sauce in noodle soup"))
         self.assertEqual(m.tags("Oyster Crackers"), [])
 
+    def test_braces_never_reach_liquid(self):
+        # Pages are built by Jekyll, so feed text must not carry Liquid tags.
+        out = bn.e("Recall {% include x %} {{ site.time }}")
+        self.assertNotIn("{", out)
+        self.assertNotIn("}", out)
+        self.assertIn("&#123;", out)
+
     def test_safe_url(self):
         self.assertEqual(bn.safe_url("https://evil.com\\.fda.gov/x"), "")
         self.assertEqual(bn.safe_url("javascript:alert(1)"), "")

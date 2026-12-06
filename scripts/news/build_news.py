@@ -506,7 +506,8 @@ TEXT = {
 
 
 def e(s) -> str:
-    return html.escape(str(s or ""), quote=True)
+    # Pages carry front matter, so Jekyll runs them through Liquid: braces in feed text must not reach it.
+    return html.escape(str(s or ""), quote=True).replace("{", "&#123;").replace("}", "&#125;")
 
 
 def render_item(it, t, labels, notes, lang):

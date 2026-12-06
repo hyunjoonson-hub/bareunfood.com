@@ -27,7 +27,7 @@
     {%- else %}
     <span></span>
     {%- endif %}
-    <span class="meta">{% if en %}Consultations in Korean and English{% else %}상담은 한국어 · 서류는 영어{% endif %} &nbsp;|&nbsp; <a href="{{ other_url }}" lang="{{ other_lang }}" hreflang="{{ other_lang }}">{{ other_label }}</a></span>
+    <span class="meta"><span class="meta-text">{% if en %}Consultations in Korean and English{% else %}상담은 한국어 · 서류는 영어{% endif %} &nbsp;|&nbsp; </span><a href="{{ other_url }}" lang="{{ other_lang }}" hreflang="{{ other_lang }}">{{ other_label }}</a></span>
   </div>
 </div>
 <header class="site">
@@ -48,7 +48,9 @@
       {%- endfor %}
       <a class="tel" href="tel:{{ site.data.site.phone_tel }}">{{ site.data.site.phone_display }}</a>
       {%- assign contact_url = base | append: 'contact/' %}
-      <a class="btn btn-primary" href="{{ contact_url }}"{% if page.url == contact_url %} aria-current="page"{% endif %}>{% if en %}Request a consultation{% else %}상담 신청{% endif %}</a>
+      {%- comment -%} One orange button per screen: home and contact have their own, so the header button stays quiet there. {%- endcomment -%}
+      {%- if page.url == base or page.url == contact_url -%}{%- assign head_btn = 'btn' -%}{%- else -%}{%- assign head_btn = 'btn btn-primary' -%}{%- endif %}
+      <a class="{{ head_btn }}" href="{{ contact_url }}"{% if page.url == contact_url %} aria-current="page"{% endif %}>{% if en %}Request a consultation{% else %}상담 신청{% endif %}</a>
       <a class="lang" href="{{ other_url }}" lang="{{ other_lang }}" hreflang="{{ other_lang }}">{{ other_label }}</a>
     </nav>
     <div class="scrim"></div>

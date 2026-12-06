@@ -21,7 +21,6 @@
   <section class="page-head">
     <div class="wrap">
       <span class="pict" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#i-messages-square"/></svg></span>
-      <p class="eyebrow">Request a consultation</p>
       <h1>What are you worried about?</h1>
       <p class="lede">You can pick just one. Our founder will contact you personally within two business days. The first 30-minute call is free, and we send a quote only when there is work to do.</p>
     </div>
@@ -32,7 +31,7 @@
       <div class="doors">
         <div class="card">
           <span class="label"><svg class="ico" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#i-phone"/></svg>Phone and text</span>
-          <a class="big" href="tel:+13479323693">(347) 932-3693</a>
+          <a class="big" href="tel:{{ site.data.site.phone_tel }}">{{ site.data.site.phone_display }}</a>
         </div>
         <!-- TODO: KakaoTalk channel. Replace this card with the line below once the company channel exists:
         <div class="card"><span class="label"><svg class="ico" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#i-message-circle"/></svg>KakaoTalk</span><a class="big" href="KAKAO_CHANNEL_URL">Message us on KakaoTalk</a></div>
@@ -43,7 +42,7 @@
         </div>
         <div class="card">
           <span class="label"><svg class="ico" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#i-mail"/></svg>Email</span>
-          <a class="big" href="mailto:info@bareunfood.com">info@bareunfood.com</a>
+          <a class="big" href="mailto:{{ site.data.site.email }}">{{ site.data.site.email }}</a>
         </div>
       </div>
 
@@ -53,11 +52,11 @@
             data-msg-wait="Please wait a moment and press again. The spam check has not finished yet."
             data-msg-sending="Sending…"
             data-msg-ok="Thank you, we have it. We will reach out within two business days."
-            data-msg-fail="That did not go through. Please try again in a moment, or call or text (347) 932-3693, or email info@bareunfood.com."
+            data-msg-fail="That did not go through. Please try again in a moment, or call or text {{ site.data.site.phone_display }}, or email {{ site.data.site.email }}."
             data-msg-need-contact="Please leave a phone number or an email so we can reach you."
             data-msg-need-phone="To hear from us by call, text or KakaoTalk, please leave a phone number."
             data-msg-need-email="To hear from us by email, please leave an email address."
-            data-msg-not-ready="Online requests open soon. For now, please call or text (347) 932-3693, or email info@bareunfood.com.">
+            data-msg-not-ready="Online requests open soon. For now, please call or text {{ site.data.site.phone_display }}, or email {{ site.data.site.email }}.">
         <input type="hidden" name="form_type" value="consultation">
         <input type="hidden" name="lang" value="en">
 

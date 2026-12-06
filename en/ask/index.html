@@ -21,7 +21,6 @@
   <section class="page-head">
     <div class="wrap">
       <span class="pict" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#i-circle-help"/></svg></span>
-      <p class="eyebrow">Ask us a question, free</p>
       <h1>Tell us what you are stuck on</h1>
       <p class="lede">Inspections, supplier documents, labels, staff training: any food safety question is fine. Our founder reads every one and answers by email. There is no charge.</p>
     </div>
@@ -31,7 +30,7 @@
     <div class="wrap">
       <div class="ask-notes">
         <p><strong>Answers:</strong> by email, in the order we receive them. Questions that need some looking into can take a little longer.</p>
-        <p><strong>Urgent:</strong> if an inspector is on site or your inspection is tomorrow, call or text <a href="tel:+13479323693">(347) 932-3693</a> right away.</p>
+        <p><strong>Urgent:</strong> if an inspector is on site or your inspection is tomorrow, call or text <a href="tel:{{ site.data.site.phone_tel }}">{{ site.data.site.phone_display }}</a> right away.</p>
         <p><strong>Privacy:</strong> your question is not shown to anyone else. Only if you allow it below, our founder may edit it, remove your business name and anything that could identify you, and post it with the answer in our <a href="../qna/">Q&amp;A</a>.</p>
       </div>
 
@@ -39,8 +38,8 @@
             data-msg-wait="Please wait a moment and press again. The spam check has not finished yet."
             data-msg-sending="Sending…"
             data-msg-ok="Thank you, we have it. Our founder will read it and answer by email."
-            data-msg-fail="That did not go through. Please try again in a moment, or email info@bareunfood.com."
-            data-msg-not-ready="Online questions open soon. For now, please email info@bareunfood.com or call or text (347) 932-3693.">
+            data-msg-fail="That did not go through. Please try again in a moment, or email {{ site.data.site.email }}."
+            data-msg-not-ready="Online questions open soon. For now, please email {{ site.data.site.email }} or call or text {{ site.data.site.phone_display }}.">
         <input type="hidden" name="form_type" value="question">
         <input type="hidden" name="lang" value="en">
 

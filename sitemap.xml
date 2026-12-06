@@ -10,7 +10,8 @@ layout: null
 {%- assign pages = site.pages | sort: 'url' -%}
 {%- assign lastmod = site.time | date_to_xmlschema -%}
 {%- for p in pages -%}
-  {%- if p.url == '/404.html' or p.sitemap == false -%}{%- continue -%}{%- endif -%}
+  {%- assign head8 = p.url | slice: 0, 8 -%}
+  {%- if p.url == '/404.html' or p.sitemap == false or head8 == '/assets/' -%}{%- continue -%}{%- endif -%}
   {%- assign last1 = p.url | slice: -1, 1 -%}
   {%- assign last5 = p.url | slice: -5, 5 -%}
   {%- if last1 == '/' or last5 == '.html' %}

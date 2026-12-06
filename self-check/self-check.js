@@ -8,6 +8,15 @@
  * Settings live in assets/form-config.js. If either value is missing,
  * the request form stays closed and the score still works.
  */
+// Phone and email come from the page (the site's _data/site.yml), so they are changed in one place.
+var BAREUN_CONTACT = (function () {
+  var el = document.currentScript;
+  return {
+    phone: (el && el.getAttribute('data-phone')) || '(347) 932-3693',
+    email: (el && el.getAttribute('data-email')) || 'info@bareunfood.com'
+  };
+})();
+
 var BAREUN_SELF_CHECK_CONFIG = {
   ENDPOINT: (window.BAREUN_FORMS && window.BAREUN_FORMS.ENDPOINT) || 'PASTE_APPS_SCRIPT_WEB_APP_URL_HERE',
   TURNSTILE_SITE_KEY: (window.BAREUN_FORMS && window.BAREUN_FORMS.TURNSTILE_SITE_KEY) || 'PASTE_TURNSTILE_SITE_KEY_HERE',
@@ -41,7 +50,7 @@ var BAREUN_SELF_CHECK_CONFIG = {
       needVerify: '스팸 방지 확인이 끝날 때까지 잠시 기다려 주세요.',
       sending: '보내는 중입니다...',
       sent: '신청이 접수되었어요. 확인하는 대로 연락드리겠습니다.',
-      failed: '전송이 되지 않았어요. 전화 (347) 932-3693 이나 이메일 info@bareunfood.com 으로 알려 주세요.'
+      failed: '전송이 되지 않았어요. 전화 ' + BAREUN_CONTACT.phone + ' 이나 이메일 ' + BAREUN_CONTACT.email + ' 으로 알려 주세요.'
     },
     en: {
       missing: function (nums) { return 'Please answer ' + (nums.length === 1 ? 'question ' : 'questions ') + nums.join(', ') + '.'; },
@@ -59,7 +68,7 @@ var BAREUN_SELF_CHECK_CONFIG = {
       needVerify: 'Please wait for the spam check to finish.',
       sending: 'Sending...',
       sent: 'Thank you. We will be in touch soon.',
-      failed: 'Sending failed. Please call (347) 932-3693 or email info@bareunfood.com.'
+      failed: 'Sending failed. Please call ' + BAREUN_CONTACT.phone + ' or email ' + BAREUN_CONTACT.email + '.'
     }
   };
 

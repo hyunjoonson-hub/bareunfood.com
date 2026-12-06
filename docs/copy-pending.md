@@ -29,3 +29,9 @@
 - 본문: "이 주소에는 페이지가 없습니다. 주소가 바뀌었거나 잘못 입력되었을 수 있습니다. 아래에서 가실 곳을 고르세요."
 - 링크: 첫 화면, 서비스, 상담 신청
 - 영어 한 줄: "This page does not exist. The address may have changed or been typed incorrectly. Go to the home page, services or consultation request." (링크: home page, services, consultation request)
+
+## 검토 뒤 바꾼 것 (9번)
+
+- 첫 화면 제목 위 꼬리표 "식품 안전 점검표" / "Food safety checklist"를 지우고, 누구를 위한 곳인지 첫 줄에 넣었습니다: "바른 푸드 컴플라이언스는 뉴욕의 한인 식품 공장과 가게가 점검과 납품 서류를 준비하도록 돕습니다. 해당하는 줄을 고르세요." / "Bareun Food Compliance helps Korean food plants and shops in New York get ready for inspections and buyer paperwork. Pick the line that fits." 초안입니다.
+- 상담 신청, 자가진단, 고민 상담, 질문과 답 화면의 제목 위 작은 꼬리표를 지웠습니다. 질문과 답 화면은 무료라는 말이 이제 첫 줄에만 남으니 문구 작업 때 확인합니다.
+

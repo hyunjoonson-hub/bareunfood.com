@@ -1,10 +1,9 @@
 /* Guide pages (free notices). Uses the colors and spacing in site.css. */
 .guide-head { padding: 64px 0 24px; }
-.guide-head h1 { font-size: clamp(28px, 4.4vw, 44px); line-height: 1.25; letter-spacing: -0.025em; margin: 0 0 16px; font-weight: 800; max-width: 18em; }
-.guide-head .lede { font-size: clamp(17px, 2vw, 19px); color: var(--muted); max-width: 38em; margin: 0; }
+.guide-head .lede { color: var(--muted); max-width: 38em; margin: 0; }
 .guide-head .updated { font-size: 14px; color: var(--muted); margin: 18px 0 0; }
 .guide section { padding: 36px 0; }
-.guide .prose h2, .guide section > .wrap > h2 { font-size: clamp(22px, 2.8vw, 28px); letter-spacing: -0.02em; line-height: 1.35; margin: 0 0 14px; }
+.guide .prose h2, .guide section > .wrap > h2 { font-size: var(--size-2); letter-spacing: -0.02em; line-height: 1.35; margin: 0 0 14px; }
 .guide .prose > p, .guide .prose > ul, .guide .prose > ol { max-width: 44em; }
 .guide .prose p:not(.sources), .guide .prose li { color: var(--ink); }
 .guide .prose .sources li { color: var(--muted); margin-bottom: 6px; }

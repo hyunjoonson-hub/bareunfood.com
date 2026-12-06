@@ -21,7 +21,6 @@
   <section class="sc-hero">
     <div class="wrap">
       <span class="pict" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#i-clipboard-check"/></svg></span>
-      <p class="eyebrow">Free online self-check</p>
       <h1>Is your plant ready for an FDA inspection?</h1>
       <p class="lede">We picked the 12 things inspectors check first. It takes about five minutes, and you get your score and the three things to fix first right away.</p>
       <p class="sc-note"><strong>How to answer:</strong> choose “Yes” only if you can show it right now in a document or record. In an inspection, “we have records” matters more than “we do it.” Your score is worked out on this page only and is not sent to us unless you send the optional request below.</p>
@@ -215,7 +214,7 @@
         <div class="sc-request">
           <h3>Want a free explanation of your result? (optional)</h3>
           <p>Only if you wish. We will go over your result with you and set priorities in a free 30-minute consultation. A phone number or an email address is enough.</p>
-          <p class="sc-closed" id="sc-request-closed">Online requests are not open yet. To get your result explained, call or text <a href="tel:+13479323693">(347) 932-3693</a> or email <a href="mailto:info@bareunfood.com">info@bareunfood.com</a> with your score.</p>
+          <p class="sc-closed" id="sc-request-closed">Online requests are not open yet. To get your result explained, call or text <a href="tel:{{ site.data.site.phone_tel }}">{{ site.data.site.phone_display }}</a> or email <a href="mailto:{{ site.data.site.email }}">{{ site.data.site.email }}</a> with your score.</p>
           <form id="sc-request-form" novalidate hidden>
             <div class="sc-fields">
               <div class="sc-field"><label for="sc-business">Business name</label><input id="sc-business" name="business" type="text" maxlength="100" autocomplete="organization"></div>
@@ -258,6 +257,6 @@
 
 {% include footer.html %}
 <script src="../../assets/form-config.js"></script>
-<script src="../../self-check/self-check.js"></script>
+<script data-phone="{{ site.data.site.phone_display }}" data-email="{{ site.data.site.email }}" src="../../self-check/self-check.js"></script>
 </body>
 </html>

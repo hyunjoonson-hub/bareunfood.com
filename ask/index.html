@@ -21,7 +21,6 @@
   <section class="page-head">
     <div class="wrap">
       <span class="pict" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#i-circle-help"/></svg></span>
-      <p class="eyebrow">무료 고민 상담</p>
       <h1>고민을 적어 보내 주세요</h1>
       <p class="lede">점검, 납품 서류, 라벨, 직원 교육처럼 식품 안전 일로 막히는 것이면 무엇이든 괜찮습니다. 대표가 직접 읽고 이메일로 답해 드립니다. 비용은 들지 않습니다.</p>
     </div>
@@ -31,7 +30,7 @@
     <div class="wrap">
       <div class="ask-notes">
         <p><strong>답변:</strong> 받은 순서대로 이메일로 드립니다. 알아봐야 하는 내용이면 조금 더 걸릴 수 있습니다.</p>
-        <p><strong>급한 일:</strong> 점검관이 와 있거나 점검이 바로 내일이면 전화·문자 <a href="tel:+13479323693">(347) 932-3693</a> 으로 바로 연락 주세요.</p>
+        <p><strong>급한 일:</strong> 점검관이 와 있거나 점검이 바로 내일이면 전화·문자 <a href="tel:{{ site.data.site.phone_tel }}">{{ site.data.site.phone_display }}</a> 으로 바로 연락 주세요.</p>
         <p><strong>공개:</strong> 보내 주신 고민은 다른 사람에게 보이지 않습니다. 아래에서 허락해 주신 경우에만, 업체 이름과 알아볼 수 있는 내용을 빼고 대표가 다듬어 <a href="../qna/">Q&amp;A</a>에 올릴 수 있습니다.</p>
       </div>
 
@@ -39,8 +38,8 @@
             data-msg-wait="잠시 후 다시 눌러 주세요. 스팸 확인이 아직 끝나지 않았습니다."
             data-msg-sending="보내는 중입니다…"
             data-msg-ok="잘 받았습니다. 대표가 읽고 이메일로 답해 드리겠습니다."
-            data-msg-fail="보내지 못했습니다. 잠시 후 다시 시도하시거나 이메일 info@bareunfood.com 으로 보내 주세요."
-            data-msg-not-ready="온라인 고민 상담은 곧 열립니다. 지금은 이메일 info@bareunfood.com 이나 전화·문자 (347) 932-3693 으로 보내 주세요.">
+            data-msg-fail="보내지 못했습니다. 잠시 후 다시 시도하시거나 이메일 {{ site.data.site.email }} 으로 보내 주세요."
+            data-msg-not-ready="온라인 고민 상담은 곧 열립니다. 지금은 이메일 {{ site.data.site.email }} 이나 전화·문자 {{ site.data.site.phone_display }} 으로 보내 주세요.">
         <input type="hidden" name="form_type" value="question">
         <input type="hidden" name="lang" value="ko">
 

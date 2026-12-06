@@ -7,7 +7,7 @@
 <symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M12 2.5 4.5 5.5V11c0 5 3.3 9 7.5 10.5 4.2-1.5 7.5-5.5 7.5-10.5V5.5z"/><path d="m8.5 11.5 2.5 2.5 4.5-4.5"/></symbol>
 <symbol id="i-fish" viewBox="0 0 24 24"><path d="M21 12c-1.6-3.5-4.5-5.5-7.5-5.5S8.6 8.6 7 12c1.6 3.4 3.5 5.5 6.5 5.5S19.4 15.5 21 12z"/><path d="M7 12 3 8.5v7z"/><path d="M17 10.5v.01"/><path d="M12 9.5c-.7 1.7-.7 3.3 0 5"/></symbol>
 <symbol id="i-badge-check" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6.5"/><path d="M8.5 14.5 7 21.5l5-2.5 5 2.5-1.5-7"/><path d="m9.5 9 1.8 1.8 3.2-3.2"/></symbol>
-<symbol id="i-scan-barcode" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="1.5"/><path d="M6.5 9v6"/><path d="M9.5 9v6"/><path d="M14.5 9v6"/><path d="M17.5 9v6"/></symbol>
+<symbol id="i-scan-barcode" viewBox="0 0 24 24"><path d="M9 4.5h11a1.5 1.5 0 0 1 1.5 1.5v12a1.5 1.5 0 0 1-1.5 1.5H9L2.5 12z"/><circle cx="7.5" cy="12" r="1"/><path d="M11.5 8.5v7"/><path d="M15 8.5v7"/><path d="M18.5 8.5v7"/></symbol>
 <symbol id="i-messages-square" viewBox="0 0 24 24"><path d="M14 7V3H3v8h2v3l3-3"/><path d="M8 7h13v9h-2v3.5L15.5 16H8z"/></symbol>
 <symbol id="i-file-text" viewBox="0 0 24 24"><path d="M5 2h9.5L19 6.5V21a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><path d="M14 2v5h5"/><path d="M8.5 12h7"/><path d="M8.5 15.5h7"/><path d="M8.5 19h4"/></symbol>
 <symbol id="i-refresh-ccw" viewBox="0 0 24 24"><path d="M4.5 10A8 8 0 0 1 18.5 7.5"/><path d="M19 3.5v4.5h-4.5"/><path d="M19.5 14A8 8 0 0 1 5.5 16.5"/><path d="M5 20.5V16h4.5"/></symbol>
@@ -15,7 +15,7 @@
 <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="1.5"/><path d="m3.5 6.5 8.5 7 8.5-7"/></symbol>
 <symbol id="i-thermometer" viewBox="0 0 24 24"><path d="M7 13.5V5a2 2 0 0 1 4 0v8.5a4.2 4.2 0 1 1-4 0z"/><path d="M9 16.5V9.5"/><path d="M14.5 5.5h3"/><path d="M14.5 9.5h2"/><path d="M14.5 13.5h3"/></symbol>
 <symbol id="i-brush-cleaning" viewBox="0 0 24 24"><rect x="3.5" y="10" width="17" height="4" rx="1"/><path d="M6.5 14v7"/><path d="M10 14v7"/><path d="M14 14v7"/><path d="M17.5 14v7"/><path d="m12 10 4-7.5"/></symbol>
-<symbol id="i-wheat" viewBox="0 0 24 24"><path d="M12 22V9"/><path d="M6.5 14.5c2.6 0 4.5 1.3 5.5 4 1-2.7 2.9-4 5.5-4"/><path d="M6.5 10c2.6 0 4.5 1.3 5.5 4 1-2.7 2.9-4 5.5-4"/><path d="M12 9.5C10.3 7.8 10.3 5 12 2.5c1.7 2.5 1.7 5.3 0 7"/></symbol>
+<symbol id="i-wheat" viewBox="0 0 24 24"><path d="M12 22V11"/><ellipse cx="12" cy="4.8" rx="1.5" ry="2.3"/><ellipse cx="8" cy="9.5" rx="1.5" ry="2.6" transform="rotate(-40 8 9.5)"/><ellipse cx="16" cy="9.5" rx="1.5" ry="2.6" transform="rotate(40 16 9.5)"/><ellipse cx="8" cy="16" rx="1.5" ry="2.6" transform="rotate(-40 8 16)"/><ellipse cx="16" cy="16" rx="1.5" ry="2.6" transform="rotate(40 16 16)"/></symbol>
 <symbol id="i-soap-dispenser-droplet" viewBox="0 0 24 24"><rect x="4.5" y="11" width="11" height="11" rx="2"/><path d="M8 11V8h4v3"/><path d="M10 8V4"/><path d="M6.5 4H14l1.5 1.5"/><path d="M19.5 9.5c1.2 1.6 1.8 2.7 1.8 3.5a1.8 1.8 0 0 1-3.6 0c0-.8.6-1.9 1.8-3.5z"/></symbol>
 <symbol id="i-clipboard-check" viewBox="0 0 24 24"><path d="M5 5h14v16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><path d="M9 5V2.5h6V5"/><path d="M5 9h14"/><path d="m8.5 15 2.5 2.5 4.5-4.5"/></symbol>
 <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v11"/><path d="m7.5 9.5 4.5 4.5 4.5-4.5"/><path d="M3.5 15.5v5h17v-5"/></symbol>
@@ -25,7 +25,7 @@
 <symbol id="i-bug" viewBox="0 0 24 24"><ellipse cx="12" cy="14" rx="4.5" ry="6"/><path d="M9.5 8.5a2.5 2.5 0 0 1 5 0"/><path d="M7.5 12 4 10"/><path d="M7.5 15.5h-4"/><path d="m8.5 18.5-3 2.5"/><path d="m16.5 12 3.5-2"/><path d="M16.5 15.5h4"/><path d="m15.5 18.5 3 2.5"/><path d="M10.5 6.5 9 3"/><path d="M13.5 6.5 15 3"/></symbol>
 <symbol id="i-stamp" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5"/><path d="M10.5 7.5 10 12m3.5-4.5.5 4.5"/><path d="M4 12h16v4.5H4z"/><path d="M5 21h14"/></symbol>
 <symbol id="i-triangle-alert" viewBox="0 0 24 24"><path d="M12 3 2.5 20.5h19z"/><path d="M12 9.5V14"/><path d="M12 17.5h.01"/></symbol>
-<symbol id="i-clipboard-list" viewBox="0 0 24 24"><path d="M5 5h14v16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><path d="M9 5V2.5h6V5"/><path d="M5 9h14"/><path d="m8 13 1 1 2-2"/><path d="M13.5 13H16"/><path d="M8.5 18h1"/><path d="M13.5 18H16"/></symbol>
+<symbol id="i-clipboard-list" viewBox="0 0 24 24"><path d="M5 5h14v16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><path d="M9 5V2.5h6V5"/><path d="M5 9h14"/><path d="M8.5 13.5h.01"/><path d="M12 13.5h3.5"/><path d="M8.5 18h.01"/><path d="M12 18h3.5"/></symbol>
 <symbol id="i-calendar-check" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16.5" rx="1"/><path d="M8 2.5v4"/><path d="M16 2.5v4"/><path d="M3 10h18"/><path d="m8.5 15.5 2.5 2.5 4.5-4.5"/></symbol>
 <symbol id="i-message-circle" viewBox="0 0 24 24"><path d="M12 3.5c5 0 9 3.2 9 7.2s-4 7.2-9 7.2c-1 0-1.9-.1-2.8-.4L4.5 20.5l1.3-4.2C4 15 3 13 3 10.7c0-4 4-7.2 9-7.2z"/></symbol>
 </svg>

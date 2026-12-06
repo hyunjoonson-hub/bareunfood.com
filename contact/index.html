@@ -21,7 +21,6 @@
   <section class="page-head">
     <div class="wrap">
       <span class="pict" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#i-messages-square"/></svg></span>
-      <p class="eyebrow">상담 신청</p>
       <h1>무엇이 걱정되시나요?</h1>
       <p class="lede">하나만 골라 보내 주셔도 됩니다. 영업일 기준 이틀 안에 대표가 직접 연락드립니다. 첫 30분 상담은 무료이고, 일이 필요할 때만 견적을 드립니다.</p>
     </div>
@@ -32,7 +31,7 @@
       <div class="doors">
         <div class="card">
           <span class="label"><svg class="ico" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#i-phone"/></svg>전화·문자</span>
-          <a class="big" href="tel:+13479323693">(347) 932-3693</a>
+          <a class="big" href="tel:{{ site.data.site.phone_tel }}">{{ site.data.site.phone_display }}</a>
         </div>
         <!-- TODO: KakaoTalk channel. Replace this card with the line below once the company channel exists:
         <div class="card"><span class="label"><svg class="ico" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#i-message-circle"/></svg>카카오톡</span><a class="big" href="KAKAO_CHANNEL_URL">카카오톡 채널로 문의</a></div>
@@ -43,7 +42,7 @@
         </div>
         <div class="card">
           <span class="label"><svg class="ico" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#i-mail"/></svg>이메일</span>
-          <a class="big" href="mailto:info@bareunfood.com">info@bareunfood.com</a>
+          <a class="big" href="mailto:{{ site.data.site.email }}">{{ site.data.site.email }}</a>
         </div>
       </div>
 
@@ -53,11 +52,11 @@
             data-msg-wait="잠시 후 다시 눌러 주세요. 스팸 확인이 아직 끝나지 않았습니다."
             data-msg-sending="보내는 중입니다…"
             data-msg-ok="잘 받았습니다. 영업일 기준 이틀 안에 연락드리겠습니다."
-            data-msg-fail="보내지 못했습니다. 잠시 후 다시 시도하시거나 전화·문자 (347) 932-3693, 이메일 info@bareunfood.com 으로 연락 주세요."
+            data-msg-fail="보내지 못했습니다. 잠시 후 다시 시도하시거나 전화·문자 {{ site.data.site.phone_display }}, 이메일 {{ site.data.site.email }} 으로 연락 주세요."
             data-msg-need-contact="전화번호나 이메일 중 하나는 적어 주세요. 연락드릴 곳이 필요합니다."
             data-msg-need-phone="전화·문자·카카오톡으로 연락받으시려면 전화번호를 적어 주세요."
             data-msg-need-email="이메일로 연락받으시려면 이메일 주소를 적어 주세요."
-            data-msg-not-ready="온라인 신청은 곧 열립니다. 지금은 전화·문자 (347) 932-3693 이나 이메일 info@bareunfood.com 으로 연락 주세요.">
+            data-msg-not-ready="온라인 신청은 곧 열립니다. 지금은 전화·문자 {{ site.data.site.phone_display }} 이나 이메일 {{ site.data.site.email }} 으로 연락 주세요.">
         <input type="hidden" name="form_type" value="consultation">
         <input type="hidden" name="lang" value="ko">
 

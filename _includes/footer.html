@@ -25,8 +25,13 @@
     <p>© {{ site.time | date: '%Y' }} Bareun Food Compliance</p>
   </div>
 </footer>
-<div class="callbar" aria-label="{% if en %}Contact{% else %}연락{% endif %}">
+<nav class="callbar" aria-label="{% if en %}Contact{% else %}연락{% endif %}">
   <a class="btn" href="tel:{{ site.data.site.phone_tel }}">{% if en %}Call{% else %}전화하기{% endif %}</a>
-  <a class="btn btn-primary" href="{{ base }}contact/">{% if en %}Consultation{% else %}상담 신청{% endif %}</a>
-</div>
+  {%- assign contact_url = base | append: 'contact/' -%}
+  {%- if page.url == contact_url %}
+  <a class="btn" href="mailto:{{ site.data.site.email }}">{% if en %}Email{% else %}이메일{% endif %}</a>
+  {%- else %}
+  <a class="btn btn-primary" href="{{ contact_url }}">{% if en %}Consultation{% else %}상담 신청{% endif %}</a>
+  {%- endif %}
+</nav>
 <script src="/assets/site.js" defer></script>
