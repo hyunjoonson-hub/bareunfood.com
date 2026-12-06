@@ -27,19 +27,19 @@
     {%- else %}
     <span></span>
     {%- endif %}
-    <span class="meta"><span class="meta-text">{% if en %}Consultations in Korean and English{% else %}상담은 한국어 · 서류는 영어{% endif %} &nbsp;|&nbsp; </span><a href="{{ other_url }}" lang="{{ other_lang }}" hreflang="{{ other_lang }}">{{ other_label }}</a></span>
+    <span class="meta"><span class="meta-text">{% if en %}Talk with us in Korean or English · Documents in English{% else %}상담은 한국어 · 서류는 영어{% endif %} &nbsp;|&nbsp; </span><a href="{{ other_url }}" lang="{{ other_lang }}" hreflang="{{ other_lang }}">{{ other_label }}</a></span>
   </div>
 </div>
 <header class="site">
   <div class="wrap">
     <a class="brand" href="{{ base }}">{% if en %}Bareun Food Compliance<small>New York</small>{% else %}바른 푸드 컴플라이언스<small>Bareun Food Compliance · 뉴욕</small>{% endif %}</a>
     <button class="menu-btn" type="button" aria-controls="site-menu" aria-expanded="false"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>{% if en %}Menu{% else %}메뉴{% endif %}</button>
-    <nav class="main" id="site-menu" aria-label="{% if en %}Main{% else %}주요 메뉴{% endif %}">
+    <nav class="main" id="site-menu" aria-label="{% if en %}Main menu{% else %}주요 메뉴{% endif %}">
       <button class="menu-close" type="button">{% if en %}Close{% else %}닫기{% endif %}</button>
       {%- if en -%}
-        {%- assign items = "services/|Services;self-check/|Self-check;qna/|Questions;news/|News;#about|About" | split: ';' -%}
+        {%- assign items = "services/|Services;self-check/|Self-check;faq/|Common questions;guide/|Guides;#about|About" | split: ';' -%}
       {%- else -%}
-        {%- assign items = "services/|서비스;self-check/|자가진단;qna/|질문과 답변;news/|소식;#about|소개" | split: ';' -%}
+        {%- assign items = "services/|서비스;self-check/|자가진단;faq/|자주 묻는 질문;guide/|자료실;#about|소개" | split: ';' -%}
       {%- endif -%}
       {%- for it in items -%}
         {%- assign parts = it | split: '|' -%}

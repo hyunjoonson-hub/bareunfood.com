@@ -6,9 +6,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>상담 신청 | 바른 푸드 컴플라이언스</title>
-<meta name="description" content="걱정되는 것을 골라 상담을 신청하세요. 영업일 기준 이틀 안에 연락드리고, 첫 30분 상담은 무료입니다. 상담은 한국어와 영어로 합니다.">
-<meta property="og:title" content="상담 신청 | 바른 푸드 컴플라이언스">
-<meta property="og:description" content="걱정되는 것을 골라 보내 주세요. 영업일 기준 이틀 안에 연락드립니다.">
+<meta name="description" content="걱정되는 것을 하나 골라 보내 주세요. 영업일 기준 이틀 안에 대표가 직접 연락드리고, 첫 30분 상담은 무료입니다. 상담은 한국어나 영어로 합니다.">
+<meta property="og:title" content="상담 신청: 첫 30분은 무료">
+<meta property="og:description" content="영업일 기준 이틀 안에 대표가 직접 연락드립니다. 견적은 일이 필요할 때만 드립니다.">
 {% include head-common.html %}
 <link rel="stylesheet" href="../assets/consult.css">
 </head>
@@ -21,14 +21,14 @@
   <section class="page-head">
     <div class="wrap">
       <span class="pict" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#i-messages-square"/></svg></span>
-      <h1>무엇이 걱정되시나요?</h1>
-      <p class="lede">하나만 골라 보내 주셔도 됩니다. 영업일 기준 이틀 안에 대표가 직접 연락드립니다. 첫 30분 상담은 무료이고, 일이 필요할 때만 견적을 드립니다.</p>
+      <h1>상담 신청</h1>
+      <p class="lede">걱정되는 것 하나만 골라 보내셔도 됩니다. 영업일 기준 이틀 안에 대표가 직접 연락드립니다. 첫 30분 상담은 무료이고, 견적은 일이 필요할 때만 드려요.</p>
     </div>
   </section>
 
   <section aria-label="연락 방법과 신청 양식">
     <div class="wrap">
-      <div class="doors">
+      <div class="doors doors-2">
         <div class="card">
           <span class="label"><svg class="ico" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#i-phone"/></svg>전화·문자</span>
           <a class="big" href="tel:{{ site.data.site.phone_tel }}">{{ site.data.site.phone_display }}</a>
@@ -36,10 +36,6 @@
         <!-- TODO: KakaoTalk channel. Replace this card with the line below once the company channel exists:
         <div class="card"><span class="label"><svg class="ico" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#i-message-circle"/></svg>카카오톡</span><a class="big" href="KAKAO_CHANNEL_URL">카카오톡 채널로 문의</a></div>
         -->
-        <div class="card soon">
-          <span class="label"><svg class="ico" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#i-message-circle"/></svg>카카오톡</span>
-          <p>회사 카카오톡 채널을 준비하고 있습니다. 그동안은 전화·문자나 아래 양식으로 연락 주세요.</p>
-        </div>
         <div class="card">
           <span class="label"><svg class="ico" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#i-mail"/></svg>이메일</span>
           <a class="big" href="mailto:{{ site.data.site.email }}">{{ site.data.site.email }}</a>
@@ -49,25 +45,25 @@
       <p class="note-line" style="margin:0 0 24px">상담까지는 아니고 하나만 물어보고 싶으시면 <a href="../ask/">무료 고민 상담</a>에 적어 보내 주세요. 이메일로 답해 드립니다.</p>
 
       <form id="consult-form" class="consult-form" novalidate
-            data-msg-wait="잠시 후 다시 눌러 주세요. 스팸 확인이 아직 끝나지 않았습니다."
-            data-msg-sending="보내는 중입니다…"
-            data-msg-ok="잘 받았습니다. 영업일 기준 이틀 안에 연락드리겠습니다."
-            data-msg-fail="보내지 못했습니다. 잠시 후 다시 시도하시거나 전화·문자 {{ site.data.site.phone_display }}, 이메일 {{ site.data.site.email }} 으로 연락 주세요."
-            data-msg-need-contact="전화번호나 이메일 중 하나는 적어 주세요. 연락드릴 곳이 필요합니다."
+            data-msg-wait="스팸 확인이 아직 끝나지 않았습니다. 잠시 뒤 다시 눌러 주세요."
+            data-msg-sending="보내는 중…"
+            data-msg-ok="잘 받았습니다. 영업일 기준 이틀 안에 대표가 직접 연락드리겠습니다."
+            data-msg-fail="보내지 못했습니다. 잠시 뒤 다시 보내 보시거나, 전화·문자({{ site.data.site.phone_display }})나 이메일({{ site.data.site.email }})로 연락 주세요."
+            data-msg-need-contact="전화번호나 이메일 중 하나를 적어 주세요."
             data-msg-need-phone="전화·문자·카카오톡으로 연락받으시려면 전화번호를 적어 주세요."
             data-msg-need-email="이메일로 연락받으시려면 이메일 주소를 적어 주세요."
-            data-msg-not-ready="온라인 신청은 곧 열립니다. 지금은 전화·문자 {{ site.data.site.phone_display }} 이나 이메일 {{ site.data.site.email }} 으로 연락 주세요.">
+            data-msg-not-ready="온라인 신청은 아직 열지 않았습니다. 지금은 전화·문자({{ site.data.site.phone_display }})나 이메일({{ site.data.site.email }})로 연락 주세요.">
         <input type="hidden" name="form_type" value="consultation">
         <input type="hidden" name="lang" value="ko">
 
         <fieldset>
           <legend>걱정되는 것<span class="req" aria-hidden="true">*</span></legend>
           <div class="choices">
-            <label class="choice"><input type="radio" name="concern" value="inspection" required><span>점검 대비<small>FDA·주 점검</small></span></label>
-            <label class="choice"><input type="radio" name="concern" value="supplier_docs"><span>납품 서류<small>마트·유통사 요구</small></span></label>
-            <label class="choice"><input type="radio" name="concern" value="label"><span>라벨<small>알레르겐·영양성분표</small></span></label>
-            <label class="choice"><input type="radio" name="concern" value="training"><span>직원 교육<small>위생·교육 기록</small></span></label>
-            <label class="choice"><input type="radio" name="concern" value="certification"><span>인증 준비<small>SQF 같은 식품안전 인증</small></span></label>
+            <label class="choice"><input type="radio" name="concern" value="inspection" required><span>점검 대비<small>FDA·주 정부 점검</small></span></label>
+            <label class="choice"><input type="radio" name="concern" value="supplier_docs"><span>납품 서류<small>마트·유통사가 요구하는 서류</small></span></label>
+            <label class="choice"><input type="radio" name="concern" value="label"><span>라벨<small>알레르기 유발 성분·영양성분표</small></span></label>
+            <label class="choice"><input type="radio" name="concern" value="training"><span>직원 교육<small>위생 교육과 교육 기록</small></span></label>
+            <label class="choice"><input type="radio" name="concern" value="certification"><span>인증 준비<small>SQF 같은 식품 안전 인증</small></span></label>
             <label class="choice"><input type="radio" name="concern" value="other"><span>기타<small>아래에 적어 주세요</small></span></label>
           </div>
         </fieldset>
@@ -85,7 +81,7 @@
 
         <div class="field-row">
           <div class="field">
-            <label for="phone">전화번호<span class="hint">전화나 이메일 중 하나는 꼭 적어 주세요</span></label>
+            <label for="phone">전화번호<span class="hint">전화번호나 이메일 중 하나는 꼭 적어 주세요</span></label>
             <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel">
           </div>
           <div class="field">
@@ -98,8 +94,8 @@
           <div class="field">
             <label for="industry">업종</label>
             <select id="industry" name="industry">
-              <option value="">선택 안 함</option>
-              <option value="rte">반찬·김치·떡 등 조리식품 제조</option>
+              <option value="">고르지 않음</option>
+              <option value="rte">김치·반찬·떡 같은 조리 식품 제조</option>
               <option value="seafood">수산물 가공</option>
               <option value="bakery">제과·제빵</option>
               <option value="sauce">소스·양념·음료</option>
@@ -111,7 +107,7 @@
           <div class="field">
             <label for="region">지역</label>
             <select id="region" name="region">
-              <option value="">선택 안 함</option>
+              <option value="">고르지 않음</option>
               <option value="nyc">뉴욕시</option>
               <option value="li">롱아일랜드</option>
               <option value="nys">뉴욕주 다른 지역</option>
@@ -121,6 +117,7 @@
           </div>
         </div>
 
+        <!-- 대표 확인: 회사 카카오톡 채널이 없는 동안에도 "카카오톡"으로 연락받기를 고를 수 있게 둘지. 빼면 아래 data-msg-need-phone 문구의 "카카오톡"도 함께 뺌 -->
         <fieldset>
           <legend>편한 연락 방법</legend>
           <div class="choices small">
@@ -140,7 +137,7 @@
         </fieldset>
 
         <div class="field">
-          <label for="message">하실 말씀<span class="hint">어떤 제품인지, 점검이나 납품 날짜가 정해졌는지 적어 주시면 더 빨리 도와드릴 수 있습니다.</span></label>
+          <label for="message">하실 말씀<span class="hint">어떤 제품인지, 점검이나 납품 날짜가 정해져 있다면 그 날짜도 적어 주세요. 미리 준비해서 연락드릴 수 있습니다.</span></label>
           <textarea id="message" name="message" maxlength="4000"></textarea>
         </div>
 
@@ -153,7 +150,7 @@
           <p class="consent-note">보내 주신 정보는 답변과 상담 연락에만 쓰고, 다른 회사에 팔거나 넘기지 않습니다. <a href="../privacy/">개인정보 안내</a></p>
           <label class="consent">
             <input type="checkbox" name="consent" value="yes" required>
-            <span>개인정보 안내를 읽었고, 연락을 받기 위해 제 정보를 보내는 데 동의합니다.<span class="req" aria-hidden="true">*</span></span>
+            <span>개인정보 안내를 읽었고, 연락받을 수 있도록 제 정보를 보내는 데 동의합니다.<span class="req" aria-hidden="true">*</span></span>
           </label>
         </div>
 
@@ -176,11 +173,11 @@
       </div>
       <ol class="after-steps">
         <li><strong>연락</strong>영업일 기준 이틀 안에 대표가 직접 연락드립니다.</li>
-        <li><strong>30분 무료 상담</strong>자가진단 결과를 같이 보고 무엇이 급한지 정리합니다.</li>
-        <li><strong>견적</strong>일이 필요하면 견적을 보내 드립니다.</li>
+        <li><strong>30분 무료 상담</strong>지금 상황을 듣고, 자가진단을 하셨다면 그 결과도 같이 보면서 급한 것부터 정합니다.</li>
+        <li><strong>견적</strong>일이 필요하면 견적을 보내 드립니다. 상담만으로 끝나도 괜찮습니다.</li>
         <li><strong>시작</strong>견적을 보시고 정하시면 그때 시작합니다.</li>
       </ol>
-      <p class="note-line">아직 자가진단을 안 해 보셨다면 <a href="../assets/fda-self-check.pdf" download>체크리스트(PDF)</a>로 5분이면 됩니다. 어떤 일을 하는지는 <a href="../services/">서비스</a>에서 보실 수 있습니다.</p>
+      <p class="note-line">아직 자가진단을 안 해 보셨다면 <a href="../self-check/">5분 자가진단</a>부터 해 보셔도 좋습니다. 종이가 편하시면 <a href="../assets/fda-self-check.pdf" download>인쇄용 자가진단표(PDF)</a>도 있어요. 어떤 일을 하는지는 <a href="../services/">서비스</a>에서 보실 수 있습니다.</p>
     </div>
   </section>
 </main>

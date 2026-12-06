@@ -35,40 +35,42 @@ var BAREUN_SELF_CHECK_CONFIG = {
 
   var TEXT = {
     ko: {
-      missing: function (nums) { return '아직 답하지 않은 문항이 있어요: ' + nums.join(', ') + '번'; },
+      missing: function (nums) { return nums.join(', ') + '번에 답해 주세요.'; },
       bands: [
-        { min: 11, title: '준비가 잘 되어 있어요', body: '1년에 한 번 다시 확인해 유지하세요.' },
-        { min: 7, title: '기본은 갖췄지만 점검 때 지적받을 수 있어요', body: '빠진 항목부터 채우세요.' },
-        { min: 0, title: 'FDA 점검이나 납품처 심사 전에 정비가 시급해요', body: '아래 세 가지부터 시작하세요.' }
+        { min: 11, title: '준비가 잘 되어 있습니다', body: '이제 남은 일은 이 상태를 지키는 것이에요. 1년에 한 번, 기록이 최신인지 이 12가지로 다시 확인해 보세요.' },
+        { min: 7, title: '기본은 갖췄고, 빈 곳이 몇 군데 있습니다', body: '점검에서는 그 빈 곳이 지적 사항이 될 수 있습니다. 아래 항목부터 채우세요.' },
+        { min: 0, title: '점검이나 납품처 심사 전에 손볼 곳이 많습니다', body: '한꺼번에 다 하려고 하지 않으셔도 됩니다. 아래 세 가지부터 시작하세요.' }
       ],
-      topTitle: '먼저 챙길 3가지',
-      topTitleFew: function (n) { return '먼저 챙길 ' + n + '가지'; },
-      allGood: '12가지 모두 기록으로 보여 줄 수 있다고 답하셨어요. 기록이 실제로 최신인지 1년에 한 번 다시 확인하세요.',
-      needContact: '연락받을 전화번호나 이메일 중 하나는 적어 주세요.',
+      topTitle: '먼저 챙길 세 가지',
+      topTitleFew: function (n) { return n === 1 ? '먼저 챙길 한 가지' : '먼저 챙길 두 가지'; },
+      allGood: '12가지 모두 "예"로 답하셨습니다. 1년에 한 번은 그 기록들이 정말 최신인지 다시 확인해 보세요.',
+      valuetext: function (score) { return '12가지 중 ' + score + '가지'; },
+      needContact: '전화번호나 이메일 중 하나를 적어 주세요.',
       badEmail: '이메일 주소를 다시 확인해 주세요.',
-      needConsent: '개인정보 이용 동의에 체크해 주세요.',
-      needVerify: '스팸 방지 확인이 끝날 때까지 잠시 기다려 주세요.',
-      sending: '보내는 중입니다...',
-      sent: '신청이 접수되었어요. 확인하는 대로 연락드리겠습니다.',
-      failed: '전송이 되지 않았어요. 전화 ' + BAREUN_CONTACT.phone + ' 이나 이메일 ' + BAREUN_CONTACT.email + ' 으로 알려 주세요.'
+      needConsent: '개인정보 안내 동의 칸에 표시해 주세요.',
+      needVerify: '스팸 확인이 아직 끝나지 않았습니다. 잠시 뒤 다시 눌러 주세요.',
+      sending: '보내는 중…',
+      sent: '잘 받았습니다. 영업일 기준 이틀 안에 대표가 직접 연락드리겠습니다.',
+      failed: '보내지 못했습니다. 전화·문자(' + BAREUN_CONTACT.phone + ')나 이메일(' + BAREUN_CONTACT.email + ')로 점수를 알려 주세요.'
     },
     en: {
-      missing: function (nums) { return 'Please answer ' + (nums.length === 1 ? 'question ' : 'questions ') + nums.join(', ') + '.'; },
+      missing: function (nums) { return nums.length === 1 ? 'Please answer question ' + nums[0] + '.' : 'Please answer questions ' + nums.join(', ') + '.'; },
       bands: [
-        { min: 11, title: 'You are well prepared', body: 'Review it once a year to keep it that way.' },
-        { min: 7, title: 'The basics are in place, but an inspector may cite gaps', body: 'Fill the missing items first.' },
-        { min: 0, title: 'Urgent work is needed before an FDA inspection or a buyer audit', body: 'Start with the three items below.' }
+        { min: 11, title: 'You are well prepared', body: 'What is left is keeping it that way. Once a year, run these 12 questions again to make sure your records are current.' },
+        { min: 7, title: 'The basics are in place, with a few gaps', body: 'In an inspection, those gaps can become findings. Start with the items below.' },
+        { min: 0, title: 'There is a lot to fix before an inspection or a buyer audit', body: 'You do not have to do it all at once. Start with the three items below.' }
       ],
       topTitle: 'Three things to fix first',
       topTitleFew: function (n) { return n === 1 ? 'One thing to fix first' : 'Two things to fix first'; },
-      allGood: 'You answered that you can show records for all 12. Check once a year that those records are still current.',
-      needContact: 'Please give a phone number or an email address so we can reach you.',
+      allGood: 'You answered "Yes" to all 12. Once a year, check that those records really are current.',
+      valuetext: function (score) { return score + ' of 12'; },
+      needContact: 'Please enter a phone number or an email address.',
       badEmail: 'Please check the email address.',
-      needConsent: 'Please tick the box to agree to how we use your information.',
-      needVerify: 'Please wait for the spam check to finish.',
-      sending: 'Sending...',
-      sent: 'Thank you. We will be in touch soon.',
-      failed: 'Sending failed. Please call ' + BAREUN_CONTACT.phone + ' or email ' + BAREUN_CONTACT.email + '.'
+      needConsent: 'Please tick the box to agree to the privacy notice.',
+      needVerify: 'The spam check is still running. Press again in a moment.',
+      sending: 'Sending…',
+      sent: 'Received. Our founder will contact you personally within two business days.',
+      failed: 'Your request was not sent. Call or text ' + BAREUN_CONTACT.phone + ', or email ' + BAREUN_CONTACT.email + ', with your score.'
     }
   };
 
@@ -117,7 +119,7 @@ var BAREUN_SELF_CHECK_CONFIG = {
     document.getElementById('sc-band-body').textContent = band.body;
     document.getElementById('sc-bar-fill').style.width = Math.round(score / TOTAL * 100) + '%';
     document.getElementById('sc-bar').setAttribute('aria-valuenow', String(score));
-    document.getElementById('sc-bar').setAttribute('aria-valuetext', lang === 'en' ? score + ' of 12' : '12개 중 ' + score + '개');
+    document.getElementById('sc-bar').setAttribute('aria-valuetext', T.valuetext(score));
 
     var topTitle = document.getElementById('sc-top-title');
     var topList = document.getElementById('sc-top-list');

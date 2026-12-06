@@ -311,7 +311,62 @@ section.alt .card .pict { background: var(--white); border: 1px solid var(--line
 }
 
 /* ==========================================================================
-   10. Small phones
+   10. Lists with a ruled top: services, home service list, questions, guides, change log
+   ========================================================================== */
+/* A short row of links to the parts of a long page */
+.jump { list-style: none; margin: 0 0 var(--s5); padding: 0; display: flex; flex-wrap: wrap; gap: var(--s1) var(--s3); font-size: var(--size-4); }
+.jump a { font-weight: 500; }
+
+/* Label and text pairs inside one item */
+.facts { display: grid; grid-template-columns: 9em minmax(0, 1fr); gap: var(--s1) var(--s3); margin: var(--s3) 0 0; max-width: 52em; }
+.facts dt { font-size: var(--size-4); font-weight: 700; color: var(--gray); }
+.facts dd { margin: 0; }
+@media (max-width: 640px) {
+  .facts { grid-template-columns: 1fr; gap: 0; }
+  .facts dd { margin-bottom: var(--s2); }
+}
+
+/* One service per block: a ruled top and a label list, not a tile */
+.svc { border-top: var(--rule); padding: var(--s4) var(--s2) var(--s5); scroll-margin-top: var(--s2); }
+.svc h2 { font-size: var(--size-2); line-height: 1.35; letter-spacing: -0.01em; margin: 0 0 var(--s1); }
+.svc > p { max-width: var(--measure); margin: 0; }
+.svc .topics { max-width: 28em; }
+.svc .urgent { max-width: var(--measure); margin: var(--s3) 0 0; padding: var(--s1) var(--s2); background: var(--orange-soft); border-radius: var(--radius); }
+.svc .go { margin: var(--s3) 0 0; }
+.svc:target { background: var(--steel); }
+.card:target { background: var(--steel); border-color: var(--green); scroll-margin-top: var(--s2); }
+.svc-extra { border-top: var(--rule); padding: var(--s4) var(--s2) 0; }
+.svc-extra p { max-width: var(--measure); margin: 0 0 var(--s2); }
+.svc-extra p:last-child { margin-bottom: 0; color: var(--gray); }
+
+/* Home: service names with one line each */
+.svc-index { list-style: none; margin: 0; padding: 0; border-top: var(--rule); }
+.svc-index li { display: grid; grid-template-columns: 16em minmax(0, 1fr); gap: var(--s1) var(--s3); padding: var(--s2) 0; border-bottom: 1px solid var(--line); }
+.svc-index a { font-weight: 700; }
+.svc-index span { color: var(--gray); }
+.svc-more { margin: var(--s3) 0 0; max-width: var(--measure); }
+.svc-more + p { margin: var(--s1) 0 0; }
+@media (max-width: 640px) { .svc-index li { grid-template-columns: 1fr; gap: 0; } }
+
+/* Plain lists: common questions, guides, change log */
+.rlist { list-style: none; margin: 0; padding: 0; border-top: var(--rule); max-width: 52em; }
+.rlist > li { padding: var(--s3) 0; border-bottom: 1px solid var(--line); scroll-margin-top: var(--s2); }
+.rlist h2 { font-size: var(--size-3); line-height: 1.45; margin: 0 0 var(--s1); }
+.rlist p { margin: 0; }
+.rlist p + p { margin-top: var(--s1); }
+.rlist .facts { margin-top: var(--s1); }
+.log > li { display: grid; grid-template-columns: 11em minmax(0, 1fr); gap: var(--s1) var(--s3); }
+.log time { font-size: var(--size-4); font-weight: 700; color: var(--gray); }
+@media (max-width: 640px) { .log > li { grid-template-columns: 1fr; gap: 0; } }
+.list-more { margin: var(--s4) 0 0; max-width: var(--measure); }
+.list-more + p { margin: var(--s2) 0 0; }
+
+/* Contact page: two ways to reach us once the KakaoTalk card is gone */
+.doors.doors-2 { grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 860px) { .doors.doors-2 { grid-template-columns: 1fr; } }
+
+/* ==========================================================================
+   11. Small phones
    ========================================================================== */
 @media (max-width: 640px) {
   :root { --size-1: 32px; --size-2: 23px; }

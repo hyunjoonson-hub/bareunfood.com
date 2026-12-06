@@ -71,7 +71,7 @@ class BuildTests(unittest.TestCase):
         with open(os.path.join(self.out, "news", "index.html"), encoding="utf-8") as f:
             page = f.read()
         self.assertIn("규정 · <span", page.replace("</span>", "</span>"))
-        self.assertIn("2등급 리콜 (중간 위험)", page)
+        self.assertIn("2등급 리콜 (중간)", page)
         self.assertNotIn(" · Rule · ", page)
 
     def test_link_note_does_not_spread_to_weekly_list(self):
