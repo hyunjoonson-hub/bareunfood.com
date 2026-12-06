@@ -601,7 +601,8 @@ def render_page(lang, items, manual_items, notes, labels, status, built_at, toda
     man = section("manual", t["manual"], t["manual_sub"], r(manual_rest), manual_empty)
     sections.append(man.replace("</div>", "</div>" + manual_links, 1))
 
-    other_alt = "https://bareunfood.com/en/news/" if lang == "ko" else "https://bareunfood.com/news/"
+    # Canonical, hreflang and the other sharing tags come from _includes/head-meta.html.
+    og_title = t["title"].rsplit(" | ", 1)[0]
     return f"""---
 ---
 <!DOCTYPE html>
@@ -611,9 +612,8 @@ def render_page(lang, items, manual_items, notes, labels, status, built_at, toda
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(t['title'])}</title>
 <meta name="description" content="{e(t['desc'])}">
-<link rel="canonical" href="{t['canonical']}">
-<link rel="alternate" hreflang="{t['lang']}" href="{t['canonical']}">
-<link rel="alternate" hreflang="{ol_lang}" href="{other_alt}">
+<meta property="og:title" content="{e(og_title)}">
+<meta property="og:description" content="{e(t['desc'])}">
 {{% include head-common.html %}}
 <link rel="stylesheet" href="{t['css']}news.css">
 </head>

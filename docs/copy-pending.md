@@ -22,3 +22,10 @@
 
 ## 그대로 둔 기존 문구 중 10번에서 다시 볼 것
 - 화면마다 제목 위에 있는 작은 꼬리표("서비스", "무료 안내" 등): 모양은 조용하게 바꿨고, 남길지는 문구 에이전트가 정합니다.
+
+## 404 화면 (404.html)
+- 창 제목: "페이지를 찾을 수 없습니다 | 바른 푸드 컴플라이언스" (공유용 제목은 앞부분만)
+- 제목: "페이지를 찾을 수 없습니다"
+- 본문: "이 주소에는 페이지가 없습니다. 주소가 바뀌었거나 잘못 입력되었을 수 있습니다. 아래에서 가실 곳을 고르세요."
+- 링크: 첫 화면, 서비스, 상담 신청
+- 영어 한 줄: "This page does not exist. The address may have changed or been typed incorrectly. Go to the home page, services or consultation request." (링크: home page, services, consultation request)
