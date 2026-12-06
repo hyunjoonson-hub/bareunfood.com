@@ -1,0 +1,4 @@
+{
+  "_readme": "Weekly one-line notes. One entry per item. 'match' is the item's link, recall number or Federal Register document number (shown in small grey text on the page). Only entries with approved: true are shown. 'week' is the Monday of the week (YYYY-MM-DD). 'en' is optional. For 'FDA weekly recall list' items always use the grey recall number (for example H-0300-2027), because they all share one link. Write true and false without quotes.",
+  "notes": []
+}

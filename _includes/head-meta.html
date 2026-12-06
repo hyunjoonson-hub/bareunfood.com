@@ -1,0 +1,87 @@
+{%- comment -%}
+  Search and sharing tags for every page. Included from head-common.html.
+  Outputs: canonical, hreflang alternates (only when both the Korean and English page exist),
+  og:type, og:site_name, og:locale, og:url, og:image, twitter:card, and JSON-LD on a few pages.
+  og:title / og:description come from front matter `title` / `description` only when set;
+  otherwise each page keeps its own og:title / og:description tags in its <head>.
+  Do not also write canonical, hreflang, og:url, og:type, og:locale, og:site_name, og:image
+  or twitter:card in a page's own <head>: they would be duplicated.
+  Language comes from the address, the same way header.html decides it: /en/... is English.
+{%- endcomment -%}
+{%- assign root = 'https://bareunfood.com' -%}
+{%- assign en = false -%}
+{%- assign head4 = page.url | slice: 0, 4 -%}
+{%- if head4 == '/en/' -%}{%- assign en = true -%}{%- endif -%}
+{%- if en -%}
+  {%- assign ko_url = page.url | remove_first: '/en' -%}
+  {%- assign en_url = page.url -%}
+  {%- assign other_url = ko_url -%}
+{%- else -%}
+  {%- assign ko_url = page.url -%}
+  {%- assign en_url = '/en' | append: page.url -%}
+  {%- assign other_url = en_url -%}
+{%- endif -%}
+{%- assign other_found = site.pages | where: 'url', other_url | size -%}
+{%- assign org_name = '바른 푸드 컴플라이언스' -%}{%- assign org_alt = 'Bareun Food Compliance' -%}
+{%- if en -%}{%- assign org_name = 'Bareun Food Compliance' -%}{%- assign org_alt = '바른 푸드 컴플라이언스' -%}{%- endif -%}
+{%- if en -%}{%- assign og_image = root | append: '/assets/og-en.png' -%}{%- else -%}{%- assign og_image = root | append: '/assets/og-ko.png' -%}{%- endif -%}
+{%- assign og_type = 'website' -%}
+{%- if page.url == '/guide/fda-registration-renewal/' -%}{%- assign og_type = 'article' -%}{%- endif %}
+<link rel="canonical" href="{{ root }}{{ page.url }}">
+{%- if other_found > 0 %}
+<link rel="alternate" hreflang="ko" href="{{ root }}{{ ko_url }}">
+<link rel="alternate" hreflang="en" href="{{ root }}{{ en_url }}">
+<link rel="alternate" hreflang="x-default" href="{{ root }}{{ ko_url }}">
+{%- endif %}
+{%- if page.title %}
+<meta property="og:title" content="{{ page.title | escape }}">
+{%- endif %}
+{%- if page.description %}
+<meta property="og:description" content="{{ page.description | escape }}">
+{%- endif %}
+<meta property="og:type" content="{{ og_type }}">
+<meta property="og:site_name" content="{{ org_name }}">
+<meta property="og:locale" content="{% if en %}en_US{% else %}ko_KR{% endif %}">
+{%- if other_found > 0 %}
+<meta property="og:locale:alternate" content="{% if en %}ko_KR{% else %}en_US{% endif %}">
+{%- endif %}
+<meta property="og:url" content="{{ root }}{{ page.url }}">
+<meta property="og:image" content="{{ og_image }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{ org_name }}">
+<meta name="twitter:card" content="summary_large_image">
+{%- comment -%} Structured data: the business on the two home pages, the article on the renewal guide. {%- endcomment -%}
+{%- if page.url == '/' or page.url == '/en/' %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "@id": {{ root | append: '/#organization' | jsonify }},
+  "name": {{ org_name | jsonify }},
+  "alternateName": {{ org_alt | jsonify }},
+  "url": {{ root | append: page.url | jsonify }},
+  "telephone": {{ site.data.site.phone_tel | jsonify }},
+  "email": {{ site.data.site.email | jsonify }},
+  "areaServed": "New York",
+  "availableLanguage": ["ko", "en"],
+  "image": {{ og_image | jsonify }}
+}
+</script>
+{%- elsif page.url == '/guide/fda-registration-renewal/' %}
+{%- comment -%} Keep the headline the same as this page's <title> without " | 바른 푸드 컴플라이언스". {%- endcomment %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "FDA 식품 시설 등록 갱신, 올해는 12월 31일까지",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-06",
+  "dateModified": "2026-12-06",
+  "mainEntityOfPage": {{ root | append: page.url | jsonify }},
+  "image": {{ root | append: '/assets/og-ko.png' | jsonify }},
+  "author": {"@type": "Organization", "@id": {{ root | append: '/#organization' | jsonify }}, "name": "바른 푸드 컴플라이언스", "url": {{ root | append: '/' | jsonify }}},
+  "publisher": {"@type": "Organization", "@id": {{ root | append: '/#organization' | jsonify }}, "name": "바른 푸드 컴플라이언스", "url": {{ root | append: '/' | jsonify }}}
+}
+</script>
+{%- endif -%}
