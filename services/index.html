@@ -38,7 +38,7 @@
         <li><a href="#s-training">직원 교육 자료와 영상</a></li>
         <li><a href="#s-monthly">월간 관리</a></li>
       </ul>
-      <!-- 대표 확인: 서비스별 "사장님이 할 일"과 "준비할 자료" (사이트에 없던 내용, 일반적인 현장 순서로 쓴 초안) -->
+      {% comment %}대표 확인: 서비스별 "사장님이 할 일"과 "준비할 자료" (사이트에 없던 내용, 일반적인 현장 순서로 쓴 초안){% endcomment %}
       <article class="svc" id="s-review" aria-labelledby="s-review-name">
         <h2 id="s-review-name">자가진단 결과 해설 (무료)</h2>
         <p>30분 무료 상담에서 자가진단 점수를 같이 보고, 지금 가장 급한 일 세 가지를 정합니다.</p>
@@ -52,7 +52,7 @@
           <dt>사장님이 할 일</dt>
           <dd>자가진단 결과 화면에서 상담을 신청하시거나, 상담할 때 점수를 알려 주세요.</dd>
           <dt>준비할 자료</dt>
-          <dd>자가진단 점수. 있으면 FDA 등록번호와 뉴욕주 식품가공 허가증(식품 창고라면 창고 면허)도 옆에 두세요.</dd>
+          <dd>자가진단 점수. 있으면 FDA(미국 식품의약국) 등록번호와 뉴욕주 식품 가공 허가증(식품 창고라면 창고 면허)도 옆에 두세요.</dd>
         </dl>
         <p class="go"><a class="btn" href="../self-check/">자가진단부터 하기</a></p>
       </article>
@@ -86,9 +86,9 @@
           <dt>사장님이 할 일</dt>
           <dd>서류를 한곳에 모아 두시고, 작업장을 돌아볼 때 안내해 주실 분을 정해 주세요.</dd>
           <dt>준비할 자료</dt>
-          <dd>FDA 등록 정보, 뉴욕주 식품가공 허가증(식품 창고라면 창고 면허), 지금 쓰는 기록지(온도, 세척, 원재료 입고), 납품처가 보낸 요구 목록, 식품안전계획(있으면)</dd>
+          <dd>FDA 등록 정보, 뉴욕주 식품 가공 허가증(식품 창고라면 창고 면허), 지금 쓰는 기록지(온도, 세척, 원재료 입고), 납품처가 보낸 요구 목록, 식품안전계획(있으면)</dd>
         </dl>
-        <p class="go"><a class="btn" href="../contact/">이 일로 상담 신청</a></p>
+        <p class="go"><a class="link-strong" href="../contact/">이 일로 상담 신청</a></p>
       </article>
       <article class="svc" id="s-plan" aria-labelledby="s-plan-name">
         <h2 id="s-plan-name">식품안전계획 작성</h2>
@@ -105,11 +105,11 @@
           <dt>준비할 자료</dt>
           <dd>제품 목록과 레시피, 원재료와 공급업체 목록, 만드는 순서, 지금 쓰는 기록지</dd>
         </dl>
-        <p class="go"><a class="btn" href="../contact/">이 일로 상담 신청</a></p>
+        <p class="go"><a class="link-strong" href="../contact/">이 일로 상담 신청</a></p>
       </article>
       <article class="svc" id="s-label" aria-labelledby="s-label-name">
         <h2 id="s-label-name">라벨 점검</h2>
-        <!-- 대표 확인: 영양성분표를 새로 계산해 드리는지, 있는 표를 점검만 하는지 -->
+        {% comment %}대표 확인: 영양성분표를 새로 계산해 드리는지, 있는 표를 점검만 하는지{% endcomment %}
         <p>알레르기 유발 성분 표시와 원재료 순서, 영양성분표, 영어 표기가 미국 라벨 규정에 맞는지 봅니다. 김치에 들어가는 젓갈이나 떡에 들어가는 견과류처럼 빠뜨리기 쉬운 알레르기 표시부터 봅니다.</p>
         <dl class="facts">
           <dt>이런 분께</dt>
@@ -119,11 +119,11 @@
           <dt>대표가 할 일</dt>
           <dd>레시피와 지금 라벨을 견주어 보고 빠진 알레르기 표시, 순서가 틀린 원재료, 규정에 맞지 않는 표기를 찾습니다.</dd>
           <dt>사장님이 할 일</dt>
-          <dd><!-- 대표 확인: 고친 라벨 다시 보기가 포함되는지 -->실제로 쓰는 레시피(원재료와 무게)를 알려 주시고, 고친 라벨은 인쇄하기 전에 한 번 더 보여 주세요.</dd>
+          <dd>{% comment %}대표 확인: 고친 라벨 다시 보기가 포함되는지{% endcomment %}실제로 쓰는 레시피(원재료와 무게)를 알려 주세요.{% comment %}대표 확인 뒤 넣을 문장: 고친 라벨은 인쇄하기 전에 한 번 더 보여 주세요.{% endcomment %}</dd>
           <dt>준비할 자료</dt>
           <dd>지금 라벨 사진이나 파일, 원재료별 무게를 적은 레시피, 원재료 포장에 적힌 성분표</dd>
         </dl>
-        <p class="go"><a class="btn" href="../contact/">이 일로 상담 신청</a></p>
+        <p class="go"><a class="link-strong" href="../contact/">이 일로 상담 신청</a></p>
       </article>
       <article class="svc" id="s-mock" aria-labelledby="s-mock-name">
         <h2 id="s-mock-name">모의 점검</h2>
@@ -134,23 +134,23 @@
           <dt>받게 되는 것</dt>
           <dd>고칠 것 목록(급한 것부터 순서대로)</dd>
           <dt>대표가 할 일</dt>
-          <dd><!-- 대표 확인: 모의 점검 때 직원에게 질문하는지 -->점검관이 보는 순서대로 작업장과 세척 상태, 냉장·냉동 온도, 기록을 확인합니다. 직원에게도 점검관이 물을 만한 질문을 해 봅니다.</dd>
+          <dd>{% comment %}대표 확인: 모의 점검 때 직원에게 질문하는지{% endcomment %}점검관이 보는 순서대로 작업장과 세척 상태, 냉장·냉동 온도, 기록을 확인합니다.{% comment %}대표 확인 뒤 넣을 문장: 직원에게도 점검관이 물을 만한 질문을 해 봅니다.{% endcomment %}</dd>
           <dt>사장님이 할 일</dt>
           <dd>평소처럼 작업하는 날로 잡아 주시고, 기록을 맡은 분이 그날 자리에 있게 해 주세요.</dd>
           <dt>준비할 자료</dt>
           <dd>평소 쓰는 기록 전부, 식품안전계획, 직원 교육 기록, 해충 관리 기록</dd>
         </dl>
-        <p class="go"><a class="btn" href="../contact/">이 일로 상담 신청</a></p>
+        <p class="go"><a class="link-strong" href="../contact/">이 일로 상담 신청</a></p>
       </article>
       <article class="svc" id="s-inspection" aria-labelledby="s-inspection-name">
         <h2 id="s-inspection-name">점검 당일 대응</h2>
-        <!-- 대표 확인: 점검 중 전화로 바로 답하는 약속 -->
-        <p>점검관을 맞는 순서와 보여 줄 서류를 한국어 안내서로 정리해 드립니다. 점검 중에 궁금한 것은 전화로 물어보셔도 됩니다.</p>
+        {% comment %}대표 확인: 점검 중 전화로 바로 답하는 약속{% endcomment %}
+        <p>점검관을 맞이하는 순서와 보여 줄 서류를 한국어 안내서로 정리해 드립니다. 점검 중에 궁금한 것은 전화로 물어보셔도 됩니다.</p>
         <dl class="facts">
           <dt>이런 분께</dt>
           <dd>FDA, 뉴욕주 농업시장부, 뉴욕시 보건국에서 점검 통지를 받은 업체</dd>
           <dt>받게 되는 것</dt>
-          <dd>한국어 안내서(점검관을 맞는 순서, 서류를 둘 자리, 질문에 답하는 요령)와 점검 전에 챙길 서류 목록</dd>
+          <dd>한국어 안내서(점검관을 맞이하는 순서, 서류를 둘 자리, 질문에 답하는 요령)와 점검 전에 챙길 서류 목록</dd>
           <dt>대표가 할 일</dt>
           <dd>통지서를 보고 어느 기관의 어떤 점검인지 확인한 뒤, 그 점검에 맞춰 안내서를 씁니다.</dd>
           <dt>사장님이 할 일</dt>
@@ -159,11 +159,11 @@
           <dd>받은 통지서나 연락 내용, 지난 점검 보고서(있으면)</dd>
         </dl>
         <p class="urgent">점검관이 지금 와 있다면 양식 대신 전화나 문자로 바로 연락 주세요. <a href="tel:{{ site.data.site.phone_tel }}">{{ site.data.site.phone_display }}</a></p>
-        <p class="go"><a class="btn" href="../contact/">이 일로 상담 신청</a></p>
+        <p class="go"><a class="link-strong" href="../contact/">이 일로 상담 신청</a></p>
       </article>
       <article class="svc" id="s-training" aria-labelledby="s-training-name">
         <h2 id="s-training-name">직원 교육 자료와 영상</h2>
-        <p>사장님 작업장 사진으로 만든 교재와 3~5분짜리 짧은 영상, 점검 때 보여 줄 교육 서명 기록 양식을 한국어와 영어로 드립니다. 위생적인 제조 기준(GMP), 세척·소독 절차(SSOP), 개인 위생, 알레르기 유발 성분 관리, 온도 관리를 다룹니다.</p>
+        <p>사장님 작업장 사진으로 만든 교재와 3~5분짜리 짧은 영상, 점검 때 보여 줄 교육 서명 기록 양식을 한국어와 영어로 드립니다. 위생적인 제조 기준(GMP), 세척·소독 절차(SSOP), 개인위생, 알레르기 유발 성분 관리, 온도 관리를 다룹니다.</p>
         <ul class="topics" aria-label="교육 주제">
           <li><svg class="ico" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#i-soap-dispenser-droplet"/></svg>손 씻기</li>
           <li><svg class="ico" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#i-thermometer"/></svg>온도 관리</li>
@@ -182,7 +182,7 @@
           <dt>준비할 자료</dt>
           <dd>작업 구역 목록, 직원들이 쓰는 언어, 지금 쓰는 교육 자료(있으면)</dd>
         </dl>
-        <p class="go"><a class="btn" href="../contact/">이 일로 상담 신청</a></p>
+        <p class="go"><a class="link-strong" href="../contact/">이 일로 상담 신청</a></p>
       </article>
       <article class="svc" id="s-monthly" aria-labelledby="s-monthly-name">
         <h2 id="s-monthly-name">월간 관리</h2>
@@ -193,17 +193,17 @@
           <dt>받게 되는 것</dt>
           <dd>그달 기록에서 빠지거나 틀린 곳 안내, 바뀐 규정 안내</dd>
           <dt>대표가 할 일</dt>
-          <dd><!-- 대표 확인: 월간 관리를 방문으로 하는지, 서류를 받아 보는지 -->매달 정한 날에 기록을 보고 빠지거나 틀린 곳을 짚어 드립니다.</dd>
+          <dd>{% comment %}대표 확인: 월간 관리를 방문으로 하는지, 서류를 받아 보는지{% endcomment %}매달 정한 날에 기록을 보고 빠지거나 틀린 곳을 짚어 드립니다.</dd>
           <dt>사장님이 할 일</dt>
           <dd>기록은 평소대로 쓰시고, 정한 날에 그달 기록을 보여 주시면 됩니다.</dd>
           <dt>준비할 자료</dt>
           <dd>그달 기록지</dd>
         </dl>
-        <p class="go"><a class="btn" href="../contact/">이 일로 상담 신청</a></p>
+        <p class="go"><a class="link-strong" href="../contact/">이 일로 상담 신청</a></p>
       </article>
       <div class="svc-extra">
         <p><strong>수산물 HACCP 계획:</strong> 수산물을 가공하는 업체에 필요한 HACCP(위해요소 중점관리) 계획과 위생 점검 기록(연방 규정 21편 123부)을 준비합니다. 수산물 HACCP 교육을 마친 대표가 직접 맡습니다.</p>
-        <p><strong>SQF 인증 준비:</strong> 대형 유통사가 많이 요구하는 SQF 인증에 맞춰 매뉴얼과 절차서를 만들고 내부 감사를 준비합니다. 심사와 인증서 발급은 인증기관이 합니다.</p>
+        <p><strong>SQF 인증 준비:</strong> 대형 유통사가 많이 요구하는 SQF(식품 안전 인증 기준)에 맞춰 매뉴얼과 절차서를 만들고 내부 감사를 준비합니다. 심사와 인증서 발급은 인증기관이 합니다.</p>
         <p>둘 중 필요한 것이 있으면 상담 때 말씀해 주세요.</p>
       </div>
     </div>

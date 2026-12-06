@@ -29,19 +29,21 @@
       <ul class="rlist">
         <li id="cost">
           <h2>How do you decide the cost?</h2>
-          <!-- 대표 확인: how quotes are set -->
+          {% comment %}대표 확인: how quotes are set{% endcomment %}
           <p>The self-check, the <a href="../ask/">free question by email</a> and the first 30-minute consultation cost nothing. After that call, once we understand your situation, we send a quote only if there is work to do. The amount depends on which services you need, how much of the paperwork you already have and how many visits the work takes. It is fine to have the consultation and not hire us.</p>
         </li>
+        {% comment %}대표 확인(비밀 유지 범위, NDA) 뒤 다시 보일 질문. 확인 전에는 질문만 있고 답이 비어 보이므로 통째로 숨김.
         <li id="privacy">
           <h2>Will what we tell you and our documents stay private?</h2>
-          <!-- 대표 확인: scope of confidentiality, NDA. Once confirmed, put these two sentences at the start of the answer:
+          {% comment %}대표 확인: scope of confidentiality, NDA. Once confirmed, put these two sentences at the start of the answer:
         We use what you tell us and the documents you show us only for the work you hire us for, and we do not show them to anyone without your permission. If you want, we sign a nondisclosure agreement before work starts.
-        -->
+       {% endcomment %}
           <p>No one else sees what you send through the free question form. We post a question on the <a href="../qna/">Questions and answers</a> page only if the sender allows it, with the business name and anything that could identify them removed.</p>
         </li>
+        {% endcomment %}
         <li id="visits">
           <h2>Where do you visit?</h2>
-          <!-- 대표 확인: visit area and how other areas are handled -->
+          {% comment %}대표 확인: visit area and how other areas are handled{% endcomment %}
           <p>We visit workplaces in New York City and on Long Island. For other areas, we decide together during the consultation. The first consultation and document reviews can also be done by phone and email.</p>
         </li>
         <li id="time">
@@ -50,7 +52,7 @@
         </li>
         <li id="guarantee">
           <h2>Do you guarantee certification?</h2>
-          <p>No. Certification is decided by the certification body's auditor, and inspection results by FDA, state or city inspectors. Even for the same business, the result can depend on the condition of the workplace and the records on that day, so no one can promise it in advance. What we do is help you have the documents, records and trained staff ready for the audit or inspection.</p>
+          <p>No. Certification is decided by the certification body's auditor, and inspection results by inspectors from the FDA (U.S. Food and Drug Administration), the state or the city. Even for the same business, the result can depend on the condition of the workplace and the records on that day, so no one can promise it in advance. What we do is help you have the documents, records and trained staff ready for the audit or inspection.</p>
         </li>
         <li id="fda">
           <h2>What is your relationship with the FDA?</h2>
@@ -58,8 +60,8 @@
         </li>
         <li id="business-types">
           <h2>Do you work with businesses like ours?</h2>
-          <!-- 대표 확인: which business types are in scope -->
-          <p>Our focus is food facilities that register with the FDA, such as kimchi, banchan, rice cake and sauce makers and food warehouses. If you process seafood, we also handle seafood HACCP plans. Banchan shops that sell to customers and also supply other stores, and food importers and distributors, can talk with us too. Not sure if you fit? Ask first through the <a href="../ask/">free question form</a>.</p>
+          {% comment %}대표 확인: which business types are in scope{% endcomment %}
+          <p>Our focus is food facilities that register with the FDA, such as kimchi, banchan, rice cake and sauce makers and food warehouses. If you process seafood, we also handle seafood HACCP (Hazard Analysis and Critical Control Points) plans. Banchan shops that sell to customers and also supply other stores, and food importers and distributors, can talk with us too. Not sure if you fit? Ask first through the <a href="../ask/">free question form</a>.</p>
         </li>
         <li id="do-it-yourself">
           <h2>Is there anything we can do ourselves?</h2>

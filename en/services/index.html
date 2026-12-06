@@ -38,7 +38,7 @@
         <li><a href="#s-training">Staff training kit and videos</a></li>
         <li><a href="#s-monthly">Monthly support</a></li>
       </ul>
-      <!-- 대표 확인: "What you do" and "What to have ready" for each service (new draft content) -->
+      {% comment %}대표 확인: "What you do" and "What to have ready" for each service (new draft content){% endcomment %}
       <article class="svc" id="s-review" aria-labelledby="s-review-name">
         <h2 id="s-review-name">Self-check review (free)</h2>
         <p>In a free 30-minute call we go over your self-check score together and agree on the three most urgent things to do.</p>
@@ -52,7 +52,7 @@
           <dt>What you do</dt>
           <dd>Request a consultation from the self-check result screen, or tell us your score when we talk.</dd>
           <dt>What to have ready</dt>
-          <dd>Your self-check score. If you have them, keep your FDA registration number and New York State food processing license (or your warehouse license) nearby.</dd>
+          <dd>Your self-check score. If you have them, keep your FDA (U.S. Food and Drug Administration) registration number and New York State food processing license (or your warehouse license) nearby.</dd>
         </dl>
         <p class="go"><a class="btn" href="../self-check/">Do the self-check first</a></p>
       </article>
@@ -88,7 +88,7 @@
           <dt>What to have ready</dt>
           <dd>FDA registration details, New York State food processing license (or your warehouse license), the record sheets you use now (temperature, cleaning, receiving), any list of requirements from your buyer, and your food safety plan if you have one</dd>
         </dl>
-        <p class="go"><a class="btn" href="../contact/">Ask about this</a></p>
+        <p class="go"><a class="link-strong" href="../contact/">Ask about this</a></p>
       </article>
       <article class="svc" id="s-plan" aria-labelledby="s-plan-name">
         <h2 id="s-plan-name">Food safety plan writing</h2>
@@ -105,11 +105,11 @@
           <dt>What to have ready</dt>
           <dd>Product list and recipes, ingredient and supplier list, your production steps, and the record sheets you use now</dd>
         </dl>
-        <p class="go"><a class="btn" href="../contact/">Ask about this</a></p>
+        <p class="go"><a class="link-strong" href="../contact/">Ask about this</a></p>
       </article>
       <article class="svc" id="s-label" aria-labelledby="s-label-name">
         <h2 id="s-label-name">Label review</h2>
-        <!-- 대표 확인: whether we calculate nutrition facts or only review an existing panel -->
+        {% comment %}대표 확인: whether we calculate nutrition facts or only review an existing panel{% endcomment %}
         <p>We check your allergen statements, ingredient order, nutrition facts and English wording against U.S. labeling rules, starting with allergens that are easy to miss, like the fish sauce or salted shrimp in kimchi and the nuts in rice cakes.</p>
         <dl class="facts">
           <dt>For</dt>
@@ -119,11 +119,11 @@
           <dt>What we do</dt>
           <dd>We compare your recipe with the current label to find missing allergen statements, ingredients listed out of order and wording that does not meet the rules.</dd>
           <dt>What you do</dt>
-          <dd><!-- 대표 확인: whether a second look at the corrected label is included -->Share the recipe you actually use (ingredients and weights), and show us the corrected label once more before it goes to print.</dd>
+          <dd>{% comment %}대표 확인: whether a second look at the corrected label is included{% endcomment %}Share the recipe you actually use (ingredients and weights).{% comment %}After the owner confirms: and show us the corrected label once more before it goes to print.{% endcomment %}</dd>
           <dt>What to have ready</dt>
           <dd>A photo or file of the current label, the recipe with the weight of each ingredient, and the ingredient lists from your raw material packaging</dd>
         </dl>
-        <p class="go"><a class="btn" href="../contact/">Ask about this</a></p>
+        <p class="go"><a class="link-strong" href="../contact/">Ask about this</a></p>
       </article>
       <article class="svc" id="s-mock" aria-labelledby="s-mock-name">
         <h2 id="s-mock-name">Mock inspection</h2>
@@ -134,21 +134,21 @@
           <dt>What you get</dt>
           <dd>A fix list, most urgent first</dd>
           <dt>What we do</dt>
-          <dd><!-- 대표 확인: whether we question staff during a mock inspection -->We follow the order an inspector would: the work areas, cleaning, cooler and freezer temperatures, then the records. We also ask your staff the kinds of questions an inspector might.</dd>
+          <dd>{% comment %}대표 확인: whether we question staff during a mock inspection{% endcomment %}We follow the order an inspector would: the work areas, cleaning, cooler and freezer temperatures, then the records.{% comment %}After the owner confirms: We also ask your staff the kinds of questions an inspector might.{% endcomment %}</dd>
           <dt>What you do</dt>
           <dd>Pick a normal production day, and make sure the person who keeps the records is there.</dd>
           <dt>What to have ready</dt>
           <dd>All the records you normally keep, your food safety plan, staff training records and pest control records</dd>
         </dl>
-        <p class="go"><a class="btn" href="../contact/">Ask about this</a></p>
+        <p class="go"><a class="link-strong" href="../contact/">Ask about this</a></p>
       </article>
       <article class="svc" id="s-inspection" aria-labelledby="s-inspection-name">
         <h2 id="s-inspection-name">Inspection-day support</h2>
-        <!-- 대표 확인: promise to answer by phone during the inspection -->
+        {% comment %}대표 확인: promise to answer by phone during the inspection{% endcomment %}
         <p>A guide in Korean on how to receive the inspector and which records to show. During the visit, you can call us with questions.</p>
         <dl class="facts">
           <dt>For</dt>
-          <dd>Businesses notified of an inspection by the FDA, the New York State Department of Agriculture and Markets or the NYC Health Department</dd>
+          <dd>Businesses notified of an inspection by the FDA, the New York State Department of Agriculture and Markets or the New York City Department of Health and Mental Hygiene</dd>
           <dt>What you get</dt>
           <dd>A guide in Korean (how to receive the inspector, where to keep the records, how to answer questions) and a checklist of documents to have ready before the visit</dd>
           <dt>What we do</dt>
@@ -159,7 +159,7 @@
           <dd>The notice or message you received, and any past inspection reports</dd>
         </dl>
         <p class="urgent">If the inspector is already there, call or text us instead of using the form. <a href="tel:{{ site.data.site.phone_tel }}">{{ site.data.site.phone_display }}</a></p>
-        <p class="go"><a class="btn" href="../contact/">Ask about this</a></p>
+        <p class="go"><a class="link-strong" href="../contact/">Ask about this</a></p>
       </article>
       <article class="svc" id="s-training" aria-labelledby="s-training-name">
         <h2 id="s-training-name">Staff training kit and videos</h2>
@@ -182,7 +182,7 @@
           <dt>What to have ready</dt>
           <dd>A list of work areas, the languages your staff speak, and any training materials you use now</dd>
         </dl>
-        <p class="go"><a class="btn" href="../contact/">Ask about this</a></p>
+        <p class="go"><a class="link-strong" href="../contact/">Ask about this</a></p>
       </article>
       <article class="svc" id="s-monthly" aria-labelledby="s-monthly-name">
         <h2 id="s-monthly-name">Monthly support</h2>
@@ -193,17 +193,17 @@
           <dt>What you get</dt>
           <dd>A note of what was missing or wrong in that month's records, and news of rule changes</dd>
           <dt>What we do</dt>
-          <dd><!-- 대표 확인: on-site visit or records sent to us -->On a set day each month we go through the records and point out anything missing or wrong.</dd>
+          <dd>{% comment %}대표 확인: on-site visit or records sent to us{% endcomment %}On a set day each month we go through the records and point out anything missing or wrong.</dd>
           <dt>What you do</dt>
           <dd>Keep the records as usual and show us that month's records on the set day.</dd>
           <dt>What to have ready</dt>
           <dd>That month's record sheets</dd>
         </dl>
-        <p class="go"><a class="btn" href="../contact/">Ask about this</a></p>
+        <p class="go"><a class="link-strong" href="../contact/">Ask about this</a></p>
       </article>
       <div class="svc-extra">
         <p><strong>Seafood HACCP plans:</strong> HACCP (Hazard Analysis and Critical Control Points) plans and sanitation monitoring records for businesses that process fish and seafood, under 21 CFR Part 123. Our founder, who completed the Seafood HACCP Alliance course, handles this work.</p>
-        <p><strong>SQF certification readiness:</strong> Manuals, procedures and internal audit preparation for SQF, the certification many large retailers ask for. The audit itself and the certificate come from a certification body.</p>
+        <p><strong>SQF certification readiness:</strong> Manuals, procedures and internal audit preparation for SQF (Safe Quality Food), the certification many large retailers ask for. The audit itself and the certificate come from a certification body.</p>
         <p>If you need either one, mention it when we talk.</p>
       </div>
     </div>

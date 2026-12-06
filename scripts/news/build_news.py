@@ -415,7 +415,7 @@ TEXT = {
         "title": "식품 안전 소식 | 바른 푸드 컴플라이언스",
         "desc": "FDA 식품 리콜과 연방 관보의 식품 관련 공고를 매일 모읍니다. 김치, 떡, 면, 김처럼 한인 식품과 관련된 소식은 맨 위에 둡니다.",
         "h1": "식품 안전 소식",
-        "lede": "FDA 식품 리콜과, 연방 관보(Federal Register)에 실린 FDA 식품 관련 공고를 매일 아침 자동으로 모읍니다. 한인 식품업체와 관련 있는 항목은 맨 위에 따로 두었습니다.",
+        "lede": "FDA(미국 식품의약국) 식품 리콜과, 연방 관보(Federal Register)에 실린 FDA 식품 관련 공고를 매일 아침 자동으로 모읍니다. 한인 식품업체와 관련 있는 항목은 맨 위에 따로 두었습니다.",
         "auto_note": "자동으로 모은 항목은 영어 원문 제목과 원문 링크만 보여 드립니다. 자세한 내용은 원문에서 확인하세요.",
         "updated": "마지막으로 모은 때",
         "tz": "뉴욕 시간",
@@ -430,7 +430,7 @@ TEXT = {
         "manual": "뉴욕주 식품 경보와 FDA 수입 경보",
         # 대표 확인: 예전 문구의 "매주 한 번" 약속을 남길지. 자동 게시를 켤 때 확인 주기를 정해 넣음 (docs/owner-check.md).
         "manual_sub": "이 두 곳은 자동으로 받아 올 수 없어서, 사람이 직접 확인하고 옮겨 적습니다.",
-        "manual_empty": "아직 옮겨 적은 항목이 없습니다. 아래 두 곳에서 직접 보실 수도 있습니다.",
+        "manual_empty": "아직 옮겨 적은 항목이 없습니다. 위 두 곳에서 직접 보실 수도 있습니다.",
         "manual_in_related": "옮겨 적은 항목은 위쪽 \"한인 식품 관련 소식\"에 있습니다.",
         "ny_link": "뉴욕주 농업시장부 식품 안전 경보",
         "ia_link": "FDA 수입 경보(Import Alert) 검색",
@@ -462,7 +462,7 @@ TEXT = {
         "title": "Food Safety News | Bareun Food Compliance",
         "desc": "FDA food recalls and food-related Federal Register notices, gathered daily, with items on kimchi, rice cakes, noodles, seaweed and other Korean foods at the top.",
         "h1": "Food safety news",
-        "lede": "FDA food recalls and FDA food notices in the Federal Register are gathered automatically every morning. Items that concern Korean food businesses are grouped at the top.",
+        "lede": "FDA (U.S. Food and Drug Administration) food recalls and FDA food notices in the Federal Register are gathered automatically every morning. Items that concern Korean food businesses are grouped at the top.",
         "auto_note": "Automatic items show only the original English title and a link to the source. Check the source for details.",
         "updated": "Last updated",
         "tz": "New York time",
@@ -477,7 +477,7 @@ TEXT = {
         "manual": "New York State food alerts and FDA Import Alerts",
         # Owner check: same as ko (whether to keep a "once a week" promise; see docs/owner-check.md).
         "manual_sub": "These two sources cannot be gathered automatically, so a person checks them and adds items by hand.",
-        "manual_empty": "Nothing added yet. You can also check the two sources below yourself.",
+        "manual_empty": "Nothing added yet. You can also check the two sources above yourself.",
         "manual_in_related": "Items added by hand appear above, under \"Related to Korean foods.\"",
         "ny_link": "NYS Department of Agriculture and Markets food safety alerts",
         "ia_link": "Search FDA Import Alerts",
@@ -606,7 +606,9 @@ def render_page(lang, items, manual_items, notes, labels, status, built_at, toda
 
     # Canonical, hreflang and the other sharing tags come from _includes/head-meta.html.
     og_title = t["title"].rsplit(" | ", 1)[0]
+    # sitemap: false while news is off the menu; remove it when daily posting is switched on.
     return f"""---
+sitemap: false
 ---
 <!DOCTYPE html>
 <html lang="{t['lang']}">

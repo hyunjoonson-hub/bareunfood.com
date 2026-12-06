@@ -22,7 +22,7 @@
     <div class="wrap">
       <span class="pict" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#i-messages-square"/></svg></span>
       <h1>상담 신청</h1>
-      <p class="lede">걱정되는 것 하나만 골라 보내셔도 됩니다. 영업일 기준 이틀 안에 대표가 직접 연락드립니다. 첫 30분 상담은 무료이고, 견적은 일이 필요할 때만 드려요.</p>
+      <p class="lede">걱정되는 것 하나만 골라 보내셔도 됩니다. 영업일 기준 이틀 안에 대표가 직접 연락드립니다. 첫 30분 상담은 무료이고, 견적은 일이 필요할 때만 드립니다.</p>
     </div>
   </section>
 
@@ -59,11 +59,11 @@
         <fieldset>
           <legend>걱정되는 것<span class="req" aria-hidden="true">*</span></legend>
           <div class="choices">
-            <label class="choice"><input type="radio" name="concern" value="inspection" required><span>점검 대비<small>FDA·주 정부 점검</small></span></label>
+            <label class="choice"><input type="radio" name="concern" value="inspection" required><span>점검 대비<small>FDA(미국 식품의약국)·주 정부 점검</small></span></label>
             <label class="choice"><input type="radio" name="concern" value="supplier_docs"><span>납품 서류<small>마트·유통사가 요구하는 서류</small></span></label>
             <label class="choice"><input type="radio" name="concern" value="label"><span>라벨<small>알레르기 유발 성분·영양성분표</small></span></label>
             <label class="choice"><input type="radio" name="concern" value="training"><span>직원 교육<small>위생 교육과 교육 기록</small></span></label>
-            <label class="choice"><input type="radio" name="concern" value="certification"><span>인증 준비<small>SQF 같은 식품 안전 인증</small></span></label>
+            <label class="choice"><input type="radio" name="concern" value="certification"><span>인증 준비<small>SQF(식품 안전 인증 기준) 같은 인증</small></span></label>
             <label class="choice"><input type="radio" name="concern" value="other"><span>기타<small>아래에 적어 주세요</small></span></label>
           </div>
         </fieldset>
@@ -117,7 +117,7 @@
           </div>
         </div>
 
-        <!-- 대표 확인: 회사 카카오톡 채널이 없는 동안에도 "카카오톡"으로 연락받기를 고를 수 있게 둘지. 빼면 아래 data-msg-need-phone 문구의 "카카오톡"도 함께 뺌 -->
+        {% comment %}대표 확인: 회사 카카오톡 채널이 없는 동안에도 "카카오톡"으로 연락받기를 고를 수 있게 둘지. 빼면 아래 data-msg-need-phone 문구의 "카카오톡"도 함께 뺌{% endcomment %}
         <fieldset>
           <legend>편한 연락 방법</legend>
           <div class="choices small">
@@ -177,7 +177,7 @@
         <li><strong>견적</strong>일이 필요하면 견적을 보내 드립니다. 상담만으로 끝나도 괜찮습니다.</li>
         <li><strong>시작</strong>견적을 보시고 정하시면 그때 시작합니다.</li>
       </ol>
-      <p class="note-line">아직 자가진단을 안 해 보셨다면 <a href="../self-check/">5분 자가진단</a>부터 해 보셔도 좋습니다. 종이가 편하시면 <a href="../assets/fda-self-check.pdf" download>인쇄용 자가진단표(PDF)</a>도 있어요. 어떤 일을 하는지는 <a href="../services/">서비스</a>에서 보실 수 있습니다.</p>
+      <p class="note-line">아직 자가진단을 안 해 보셨다면 <a href="../self-check/">5분 자가진단</a>부터 해 보셔도 좋습니다. 종이가 편하시면 <a href="../assets/fda-self-check.pdf" download>인쇄용 자가진단표(PDF)</a>도 있습니다. 어떤 일을 하는지는 <a href="../services/">서비스</a>에서 보실 수 있습니다.</p>
     </div>
   </section>
 </main>
