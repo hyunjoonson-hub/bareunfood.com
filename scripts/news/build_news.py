@@ -602,32 +602,25 @@ def render_page(lang, items, manual_items, notes, labels, status, built_at, toda
     sections.append(man.replace("</div>", "</div>" + manual_links, 1))
 
     other_alt = "https://bareunfood.com/en/news/" if lang == "ko" else "https://bareunfood.com/news/"
-    return f"""<!DOCTYPE html>
+    return f"""---
+---
+<!DOCTYPE html>
 <html lang="{t['lang']}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(t['title'])}</title>
 <meta name="description" content="{e(t['desc'])}">
-<link rel="icon" href="{t['css']}favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="{t['canonical']}">
 <link rel="alternate" hreflang="{t['lang']}" href="{t['canonical']}">
 <link rel="alternate" hreflang="{ol_lang}" href="{other_alt}">
-<link rel="stylesheet" href="{t['css']}site.css">
+{{% include head-common.html %}}
 <link rel="stylesheet" href="{t['css']}news.css">
 </head>
 <body>
 <a class="skip" href="#main">{e(t['skip'])}</a>
 
-<header class="site">
-  <div class="wrap">
-    <a class="brand" href="{t['home']}">
-      <span class="brand-mark" aria-hidden="true">{e(t['brand_mark'])}</span>
-      <span>{e(t['brand'])}<small lang="{t['brand_small_lang']}">{e(t['brand_small'])}</small></span>
-    </a>
-    <nav class="main" aria-label="{e(t['nav_label'])}">{nav}</nav>
-  </div>
-</header>
+{{% include header.html %}}
 
 <main id="main">
   <section class="news-hero">
@@ -644,13 +637,7 @@ def render_page(lang, items, manual_items, notes, labels, status, built_at, toda
   </div>
 </main>
 
-<footer class="site">
-  <div class="wrap">
-    <p class="foot-links">{foot_links}</p>
-    <p>{e(t['disclaimer'])}</p>
-    <p>© {today.year} Bareun Food Compliance</p>
-  </div>
-</footer>
+{{% include footer.html %}}
 </body>
 </html>
 """

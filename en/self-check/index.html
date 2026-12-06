@@ -1,3 +1,5 @@
+---
+---
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,37 +7,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Online Self-Check | Bareun Food Compliance</title>
 <meta name="description" content="Check how ready your plant is for an FDA inspection with the 12 things inspectors look at first. Get your score and the three things to fix first in five minutes.">
-<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://bareunfood.com/en/self-check/">
 <link rel="alternate" hreflang="ko" href="https://bareunfood.com/self-check/">
 <link rel="alternate" hreflang="en" href="https://bareunfood.com/en/self-check/">
 <meta property="og:title" content="Is your plant ready for an FDA inspection?">
 <meta property="og:description" content="Check how ready your plant is for an FDA inspection with the 12 things inspectors look at first. Get your score and the three things to fix first in five minutes.">
 <meta property="og:url" content="https://bareunfood.com/en/self-check/">
-<link rel="stylesheet" href="../../assets/site.css">
-<script src="../../assets/motion.js" defer></script>
+{% include head-common.html %}
 <link rel="stylesheet" href="../../self-check/self-check.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="site">
-  <div class="wrap">
-    <a class="brand" href="../" aria-label="Bareun Food Compliance home">
-      <span class="brand-mark" aria-hidden="true">B</span>
-      <span>Bareun Food Compliance<small lang="ko">바른 푸드 컴플라이언스</small></span>
-    </a>
-    <nav class="main" aria-label="Main">
-      <a href="../services/">Services</a>
-      <a href="../#process">How it works</a>
-      <a href="../#about">About</a>
-      <a href="../contact/">Contact</a>
-      <a href="../news/">News</a>
-      <a class="lang" href="../../self-check/" lang="ko" hreflang="ko">한국어</a>
-      <a class="nav-cta" href="tel:+13479323693">Call us</a>
-    </nav>
-  </div>
-</header>
+{% include header.html %}
 
 <main id="main">
   <section class="sc-hero">
@@ -276,14 +260,7 @@
   </section>
 </main>
 
-<footer class="site">
-  <div class="wrap">
-    <p class="foot-links"><a href="../privacy/">Privacy Notice</a> · <a href="../ask/">Ask a free question</a> · <a href="../qna/">Questions and answers</a> · <a href="./" aria-current="page">Online self-check</a></p>
-    <p><strong>Bareun Food Compliance</strong> · New York</p>
-    <p>Information on this website is general guidance, not legal advice. We are not affiliated with the FDA or any certification body and do not guarantee certification or inspection outcomes.</p>
-    <p>© 2026 Bareun Food Compliance</p>
-  </div>
-</footer>
+{% include footer.html %}
 <script src="../../assets/form-config.js"></script>
 <script src="../../self-check/self-check.js"></script>
 </body>

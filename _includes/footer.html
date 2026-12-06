@@ -1,0 +1,32 @@
+{%- comment -%} Shared footer, phone call bar and menu script:  {% include footer.html %} {%- endcomment -%}
+{%- assign en = false -%}
+{%- assign head4 = page.url | slice: 0, 4 -%}
+{%- if head4 == '/en/' -%}{%- assign en = true -%}{%- assign base = '/en/' -%}{%- else -%}{%- assign base = '/' -%}{%- endif -%}
+<footer class="site">
+  <div class="wrap">
+    <p class="foot-links">
+      {%- if en -%}
+        {%- assign items = "services/|Services;self-check/|Online self-check;ask/|Ask a free question;qna/|Questions and answers;contact/|Contact;privacy/|Privacy notice" | split: ';' -%}
+      {%- else -%}
+        {%- assign items = "services/|서비스;self-check/|온라인 자가진단;ask/|무료로 질문하기;qna/|질문과 답변;contact/|상담 신청;privacy/|개인정보 안내" | split: ';' -%}
+      {%- endif -%}
+      {%- for it in items -%}
+        {%- assign parts = it | split: '|' -%}{%- assign href = base | append: parts[0] %}
+      <a href="{{ href }}"{% if page.url == href %} aria-current="page"{% endif %}>{{ parts[1] }}</a>
+      {%- endfor %}
+    </p>
+    {%- if en %}
+    <p><strong>Bareun Food Compliance</strong> · New York · <a href="tel:{{ site.data.site.phone_tel }}">{{ site.data.site.phone_display }}</a> · <a href="mailto:{{ site.data.site.email }}">{{ site.data.site.email }}</a></p>
+    <p>Information on this website is general guidance, not legal advice. We are not affiliated with the FDA or any certification body and do not guarantee certification or inspection outcomes.</p>
+    {%- else %}
+    <p><strong>바른 푸드 컴플라이언스</strong> (Bareun Food Compliance) · 뉴욕 · <a href="tel:{{ site.data.site.phone_tel }}">{{ site.data.site.phone_display }}</a> · <a href="mailto:{{ site.data.site.email }}">{{ site.data.site.email }}</a></p>
+    <p>이 웹사이트의 내용은 일반적인 안내이며 법률 자문이 아닙니다. 저희는 FDA나 인증기관과 관련이 없으며, 인증 통과나 점검 결과를 보장하지 않습니다.</p>
+    {%- endif %}
+    <p>© {{ site.time | date: '%Y' }} Bareun Food Compliance</p>
+  </div>
+</footer>
+<div class="callbar" aria-label="{% if en %}Contact{% else %}연락{% endif %}">
+  <a class="btn" href="tel:{{ site.data.site.phone_tel }}">{% if en %}Call{% else %}전화하기{% endif %}</a>
+  <a class="btn btn-primary" href="{{ base }}contact/">{% if en %}Consultation{% else %}상담 신청{% endif %}</a>
+</div>
+<script src="/assets/site.js" defer></script>

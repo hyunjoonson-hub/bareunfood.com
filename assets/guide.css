@@ -11,13 +11,13 @@
 .guide .prose ul, .guide .prose ol { padding-left: 22px; margin: 10px 0 0; }
 .guide .prose li { margin-bottom: 10px; }
 .facts { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin: 8px 0 0; }
-.facts div { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
-.facts dt { font-size: 13px; font-weight: 700; color: var(--muted); letter-spacing: 0.03em; margin-bottom: 4px; }
+.facts div { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
+.facts dt { font-size: 14px; font-weight: 700; color: var(--muted); letter-spacing: 0.03em; margin-bottom: 4px; }
 .facts dd { margin: 0; font-size: 18px; font-weight: 700; line-height: 1.4; }
 @media (max-width: 860px) { .facts { grid-template-columns: 1fr 1fr; } .facts div:last-child { grid-column: 1 / -1; } }
 @media (max-width: 480px) { .facts { grid-template-columns: 1fr; } }
-.guide .cta-band a:not(.btn) { color: #fff; }
-.callout { border-left: 4px solid #e0a43a; background: #fff; border-radius: 0 var(--radius) var(--radius) 0; padding: 16px 20px; margin: 16px 0 0; max-width: 44em; }
+.guide .cta-band a:not(.btn) { color: var(--white); }
+.callout { border-left: 4px solid var(--orange); background: var(--white); border-radius: 0 var(--radius) var(--radius) 0; padding: 16px 20px; margin: 16px 0 0; max-width: 44em; }
 .callout p { margin: 0; }
 .sources { font-size: 15px; color: var(--muted); }
 .sources li { margin-bottom: 6px; }
