@@ -1,0 +1,18 @@
+/* Guide pages (free notices). Uses the colors and spacing in site.css. */
+.guide-head { padding: 64px 0 24px; }
+.guide-head .lede { color: var(--muted); max-width: 38em; margin: 0; }
+.guide-head .updated { font-size: 14px; color: var(--muted); margin: 18px 0 0; }
+.guide section { padding: 36px 0; }
+.guide .prose h2, .guide section > .wrap > h2 { font-size: var(--size-2); letter-spacing: -0.02em; line-height: 1.35; margin: 0 0 14px; }
+.guide .prose > p, .guide .prose > ul, .guide .prose > ol { max-width: 44em; }
+.guide .prose p:not(.sources), .guide .prose li { color: var(--ink); }
+.guide .prose .sources li { color: var(--muted); margin-bottom: 6px; }
+.guide .prose ul, .guide .prose ol { padding-left: 22px; margin: 10px 0 0; }
+.guide .prose li { margin-bottom: 10px; }
+.callout { border-left: 4px solid var(--orange); background: var(--white); border-radius: 0 var(--radius) var(--radius) 0; padding: 16px 20px; margin: 16px 0 0; max-width: 44em; }
+.callout h2 { margin: 0 0 10px; }
+.callout p { margin: 0; }
+.callout p + p, .callout ul { margin-top: 10px; }
+.guide .prose .callout li { margin-bottom: 4px; }
+.sources { font-size: 15px; color: var(--muted); }
+.sources li { margin-bottom: 6px; }

@@ -1,0 +1,58 @@
+{%- comment -%}
+  Shared top bar, header and menu. Used by every page:  {% include header.html %}
+  Language comes from the address: pages under /en/ are English.
+{%- endcomment -%}
+{%- assign en = false -%}
+{%- assign head4 = page.url | slice: 0, 4 -%}
+{%- if head4 == '/en/' -%}{%- assign en = true -%}{%- endif -%}
+{%- if en -%}
+  {%- assign base = '/en/' -%}
+  {%- assign other_url = page.url | remove_first: '/en' -%}
+  {%- assign other_label = '한국어' -%}{%- assign other_lang = 'ko' -%}
+  {%- assign d = site.data.site.deadline.en -%}
+{%- else -%}
+  {%- assign base = '/' -%}
+  {%- assign other_url = '/en' | append: page.url -%}
+  {%- assign other_label = 'English' -%}{%- assign other_lang = 'en' -%}
+  {%- assign d = site.data.site.deadline.ko -%}
+{%- endif -%}
+{%- assign other_found = site.pages | where: 'url', other_url | size -%}
+{%- if other_found == 0 -%}{%- if en -%}{%- assign other_url = '/' -%}{%- else -%}{%- assign other_url = '/en/' -%}{%- endif -%}{%- endif -%}
+{%- assign now_s = site.time | date: '%s' | plus: 0 -%}
+{%- assign until_s = site.data.site.deadline.until | date: '%s' | plus: 0 -%}
+<div class="topbar">
+  <div class="wrap">
+    {%- if now_s < until_s %}
+    <a class="deadline" href="{{ d.url }}" data-until="{{ site.data.site.deadline.until }}"><strong>{{ d.label }}</strong><span>{{ d.text }}</span></a>
+    {%- else %}
+    <span></span>
+    {%- endif %}
+    <span class="meta"><span class="meta-text">{% if en %}Consultations in Korean and English{% else %}상담은 한국어 · 서류는 영어{% endif %} &nbsp;|&nbsp; </span><a href="{{ other_url }}" lang="{{ other_lang }}" hreflang="{{ other_lang }}">{{ other_label }}</a></span>
+  </div>
+</div>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="{{ base }}">{% if en %}Bareun Food Compliance<small>New York</small>{% else %}바른 푸드 컴플라이언스<small>Bareun Food Compliance · 뉴욕</small>{% endif %}</a>
+    <button class="menu-btn" type="button" aria-controls="site-menu" aria-expanded="false"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>{% if en %}Menu{% else %}메뉴{% endif %}</button>
+    <nav class="main" id="site-menu" aria-label="{% if en %}Main{% else %}주요 메뉴{% endif %}">
+      <button class="menu-close" type="button">{% if en %}Close{% else %}닫기{% endif %}</button>
+      {%- if en -%}
+        {%- assign items = "services/|Services;self-check/|Self-check;qna/|Questions;news/|News;#about|About" | split: ';' -%}
+      {%- else -%}
+        {%- assign items = "services/|서비스;self-check/|자가진단;qna/|질문과 답변;news/|소식;#about|소개" | split: ';' -%}
+      {%- endif -%}
+      {%- for it in items -%}
+        {%- assign parts = it | split: '|' -%}
+        {%- assign href = base | append: parts[0] %}
+      <a href="{{ href }}"{% if page.url == href %} aria-current="page"{% endif %}>{{ parts[1] }}</a>
+      {%- endfor %}
+      <a class="tel" href="tel:{{ site.data.site.phone_tel }}">{{ site.data.site.phone_display }}</a>
+      {%- assign contact_url = base | append: 'contact/' %}
+      {%- comment -%} One orange button per screen: home and contact have their own, so the header button stays quiet there. {%- endcomment -%}
+      {%- if page.url == base or page.url == contact_url -%}{%- assign head_btn = 'btn' -%}{%- else -%}{%- assign head_btn = 'btn btn-primary' -%}{%- endif %}
+      <a class="{{ head_btn }}" href="{{ contact_url }}"{% if page.url == contact_url %} aria-current="page"{% endif %}>{% if en %}Request a consultation{% else %}상담 신청{% endif %}</a>
+      <a class="lang" href="{{ other_url }}" lang="{{ other_lang }}" hreflang="{{ other_lang }}">{{ other_label }}</a>
+    </nav>
+    <div class="scrim"></div>
+  </div>
+</header>

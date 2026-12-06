@@ -1,3 +1,5 @@
+---
+---
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -5,79 +7,69 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>바른 푸드 컴플라이언스 | 뉴욕 한인 식품업체 식품안전 컨설팅</title>
 <meta name="description" content="FDA 점검과 대형 유통 납품 준비를 한국어로 상담하고, 점검관이 읽는 영어 서류로 준비합니다. FSMA 식품안전계획, HACCP, SQF, 영양성분표, 작업장 맞춤 직원 교육.">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="alternate" hreflang="en" href="https://bareunfood.com/en/">
-<link rel="alternate" hreflang="ko" href="https://bareunfood.com/">
 <meta property="og:title" content="바른 푸드 컴플라이언스 | Bareun Food Compliance">
 <meta property="og:description" content="상담은 한국어로, 점검 서류는 영어로. 뉴욕 한인 식품업체를 위한 식품안전 컨설팅.">
-<meta property="og:url" content="https://bareunfood.com/">
-<link rel="stylesheet" href="assets/site.css">
+{% include head-common.html %}
 </head>
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
 
-<header class="site">
-  <div class="wrap">
-    <a class="brand" href="#top" aria-label="바른 푸드 컴플라이언스 처음으로">
-      <span class="brand-mark" aria-hidden="true">바</span>
-      <span>바른 푸드 컴플라이언스<small>Bareun Food Compliance</small></span>
-    </a>
-    <nav class="main" aria-label="주요 메뉴">
-      <a href="#services">서비스</a>
-      <a href="#process">진행 방식</a>
-      <a href="#about">소개</a>
-      <a href="#contact">문의</a>
-      <a class="lang" href="en/" lang="en" hreflang="en">EN</a>
-      <a class="nav-cta" href="#checklist">무료 자가진단</a>
-    </nav>
-  </div>
-</header>
+{% include header.html %}
 
 <main id="main">
-  <section class="hero" id="top">
+  <section class="home-first" id="top" aria-labelledby="first-title">
     <div class="wrap">
-      <p class="eyebrow">뉴욕 한인 식품 제조업체를 위한 식품안전 컨설팅</p>
-      <h1>FDA 점검과 대형 유통 납품, 한국어로 상담하고 영어 서류로 준비합니다</h1>
-      <p class="lede">식품안전계획, HACCP, SQF 인증 준비부터 영양성분표와 직원 교육까지. 규정은 정확하게, 설명은 쉽게 해 드립니다.</p>
-      <div class="actions">
-        <a class="btn btn-primary" href="#checklist">무료 자가진단 받기</a>
-        <a class="btn btn-ghost" href="tel:+13479323693">전화 상담 (347) 932-3693</a>
+      <div>
+        <h1 id="first-title">지금 무엇이 걱정되세요?</h1>
+        <p class="lede">바른 푸드 컴플라이언스는 뉴욕의 한인 식품 공장과 가게가 점검과 납품 서류를 준비하도록 돕습니다. 해당하는 줄을 고르세요.</p>
+        <ul class="checklist">
+          <li class="head" aria-hidden="true"><span></span><span>걱정되는 것</span><span>먼저 볼 곳</span><span></span></li>
+          <li><a href="services/#s-inspection"><span class="box"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span class="what"><strong>점검 통지를 받았거나 곧 점검이 있음</strong><span>FDA, 뉴욕주 농업시장부, 뉴욕시 보건국</span></span><span class="see">점검 당일 대응 요령</span><span class="go">보기</span></a></li>
+          <li><a href="services/#s-plan"><span class="box"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span class="what"><strong>납품처가 서류를 요구함</strong><span>식품안전계획, 공급업체 서류, 인증</span></span><span class="see">식품안전계획 작성</span><span class="go">보기</span></a></li>
+          <li><a href="services/#s-label"><span class="box"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span class="what"><strong>라벨이 맞는지 모르겠음</strong><span>영양성분표, 알레르기 표시, 원재료 순서</span></span><span class="see">라벨 점검</span><span class="go">보기</span></a></li>
+          <li><a href="services/#s-training"><span class="box"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span class="what"><strong>직원 교육 기록이 없음</strong><span>한국어·영어 교육 자료와 서명 기록</span></span><span class="see">직원 교육 자료와 영상</span><span class="go">보기</span></a></li>
+          <li><a href="services/#s-gap"><span class="box"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span class="what"><strong>인증을 준비하고 있음</strong><span>SQF(식품안전 인증), HACCP(위해요소 중점관리)</span></span><span class="see">갭 진단</span><span class="go">보기</span></a></li>
+        </ul>
+        <div class="after">
+          <a class="btn btn-primary" href="contact/">해당 없음, 바로 상담 신청</a>
+          <a class="link-strong" href="self-check/">5분 자가진단으로 확인하기</a>
+          <a href="assets/fda-self-check.pdf" download>자가진단표 PDF 받기</a>
+        </div>
       </div>
-      <div class="trust">
-        <span>FSPCA 예방통제 자격자 (PCQI)</span>
-        <span>Seafood HACCP 교육 이수</span>
-        <span>SQF 실무 경험</span>
-      </div>
+      <aside class="side-panel" aria-label="마감과 새 안내">
+        {%- assign now_s = site.time | date: '%s' | plus: 0 -%}{%- assign until_s = site.data.site.deadline.until | date: '%s' | plus: 0 -%}
+        {%- if now_s < until_s %}
+        <div class="panel steel" data-until="{{ site.data.site.deadline.until }}">
+          <h2>다음 마감</h2>
+          <p><span class="date">2026년 12월 31일</span><br>FDA 식품 시설 등록 갱신. 수수료는 없습니다.</p>
+          <p><a href="guide/fda-registration-renewal/">갱신 순서 보기</a></p>
+        </div>
+        {%- endif %}
+        <div class="panel lined">
+          <h2>최근 고친 안내</h2>
+          <p><a href="guide/fda-registration-renewal/"><strong>FDA 식품 시설 등록 갱신</strong></a></p>
+          <p class="small">2026년 12월 5일에 FDA 자료로 확인</p>
+        </div>
+        <p class="side-note">상담은 한국어로, 서류는 점검관이 읽는 영어로 준비합니다.</p>
+      </aside>
     </div>
   </section>
 
-  <section class="alt why" aria-labelledby="why-title">
-    <div class="wrap">
+  <section class="why" aria-labelledby="why-title">
+    <div class="wrap about">
       <div class="section-head">
         <h2 id="why-title">사장님은 한국어로 이해하고, 점검관은 영어로 확인합니다</h2>
         <p>규정 문서는 영어로 되어 있고, 작업장마다 사정이 다릅니다. 그 사이를 이어 드리는 것이 저희 일입니다.</p>
       </div>
-      <div class="grid grid-3">
-        <div class="card">
-          <div class="num">01</div>
-          <h3>한국어 상담</h3>
-          <p>FDA 규정과 인증 요구사항을 한국어로 풀어서 설명합니다. 무엇을, 왜, 어떤 순서로 해야 하는지 분명해집니다.</p>
-        </div>
-        <div class="card">
-          <div class="num">02</div>
-          <h3>점검관이 읽는 영어 서류</h3>
-          <p>식품안전계획과 기록 양식은 점검과 심사에 맞춰 영어로 작성하고, 사장님용 한국어 요약을 함께 드립니다.</p>
-        </div>
-        <div class="card">
-          <div class="num">03</div>
-          <h3>작업장에 맞춘 교육</h3>
-          <p>GMP, 세척·소독(SSOP), 알레르겐, 온도 관리를 업체 작업장에 맞춰 한국어와 영어로 교육하고, 점검 때 보여 줄 교육 기록까지 남겨 드립니다.</p>
-        </div>
-      </div>
+      <ul class="creds">
+        <li><strong>한국어 상담</strong><span>FDA 규정과 인증 요구사항을 한국어로 풀어서 설명합니다. 무엇을, 왜, 어떤 순서로 해야 하는지 분명해집니다.</span></li>
+        <li><strong>점검관이 읽는 영어 서류</strong><span>식품안전계획과 기록 양식은 점검과 심사에 맞춰 영어로 작성하고, 사장님용 한국어 요약을 함께 드립니다.</span></li>
+        <li><strong>작업장에 맞춘 교육</strong><span>GMP, 세척·소독(SSOP), 알레르겐, 온도 관리를 업체 작업장에 맞춰 한국어와 영어로 교육하고, 점검 때 보여 줄 교육 기록까지 남겨 드립니다.</span></li>
+      </ul>
     </div>
   </section>
 
-  <section id="services" aria-labelledby="services-title">
+  <section class="alt" id="services" aria-labelledby="services-title">
     <div class="wrap">
       <div class="section-head">
         <h2 id="services-title">서비스</h2>
@@ -85,46 +77,58 @@
       </div>
       <div class="grid grid-3">
         <div class="card">
+          <span class="pict" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-search-check"/></svg></span>
           <span class="tag">시작하기 좋아요</span>
           <h3>갭 진단</h3>
           <p>지금 서류와 기록이 규정과 비교해 어디가 비어 있는지, 무엇부터 채워야 하는지 정리해 드립니다.</p>
         </div>
         <div class="card">
+          <span class="pict" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-shield-check"/></svg></span>
           <h3>FSMA 식품안전계획</h3>
           <p>FDA 예방통제 규정(21 CFR 117)에 맞춘 위해분석, 예방통제, 기록 양식, 리콜 계획. 예방통제 자격자(PCQI)가 작성합니다.</p>
         </div>
         <div class="card">
+          <span class="pict" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-fish"/></svg></span>
           <h3>수산물 HACCP</h3>
           <p>수산물을 다루는 업체에 필요한 HACCP 계획과 위생 모니터링 기록(21 CFR 123)을 준비합니다.</p>
         </div>
         <div class="card">
+          <span class="pict" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-badge-check"/></svg></span>
           <h3>SQF 인증 준비</h3>
           <p>대형 유통 납품에 필요한 SQF 인증을 위해 갭 분석, 매뉴얼과 절차서, 내부 감사 준비를 돕습니다.</p>
         </div>
         <div class="card">
+          <span class="pict" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-scan-barcode"/></svg></span>
           <h3>영양성분표·라벨 검토</h3>
           <p>레시피 표준화, 영양성분표, 원재료와 알레르겐 표시까지 미국 라벨 규정에 맞게 점검합니다.</p>
         </div>
         <div class="card">
+          <span class="pict" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-graduation-cap"/></svg></span>
           <h3>작업장 맞춤 직원 교육</h3>
           <p>GMP, 세척·소독(SSOP), 개인 위생, 알레르겐, 온도 관리. 업체 작업장 사진과 영상으로 만든 짧은 교육 동영상과 서명된 교육 기록을 드립니다.</p>
+          <ul class="topics" aria-label="교육 주제">
+            <li><svg class="ico" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-soap-dispenser-droplet"/></svg>손 씻기</li>
+            <li><svg class="ico" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-thermometer"/></svg>온도 관리</li>
+            <li><svg class="ico" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-brush-cleaning"/></svg>세척·소독</li>
+            <li><svg class="ico" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-wheat"/></svg>알레르겐</li>
+          </ul>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="alt" id="process" aria-labelledby="process-title">
+  <section id="process" aria-labelledby="process-title">
     <div class="wrap">
       <div class="section-head">
         <h2 id="process-title">진행 방식</h2>
         <p>처음 두 단계는 무료입니다. 부담 없이 지금 상태부터 확인해 보세요.</p>
       </div>
       <ol class="steps">
-        <li><strong>자가진단</strong><span>12문항 체크리스트로 5분 만에 현재 상태 확인</span><br><span class="free">무료</span></li>
-        <li><strong>30분 상담</strong><span>결과를 같이 보고 우선순위를 정합니다</span><br><span class="free">무료</span></li>
-        <li><strong>갭 진단</strong><span>서류와 기록을 규정과 비교해 정리</span></li>
-        <li><strong>서류·교육</strong><span>필요한 계획서, 양식, 교육을 준비</span></li>
-        <li><strong>유지 관리</strong><span>원하시면 기록 점검과 규정 변경 대응을 계속</span></li>
+        <li><span class="pict pict-s" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-clipboard-check"/></svg></span><strong>자가진단</strong><span>12문항 체크리스트로 5분 만에 현재 상태 확인</span><br><span class="free">무료</span></li>
+        <li><span class="pict pict-s" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-messages-square"/></svg></span><strong>30분 상담</strong><span>결과를 같이 보고 우선순위를 정합니다</span><br><span class="free">무료</span></li>
+        <li><span class="pict pict-s" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-search-check"/></svg></span><strong>갭 진단</strong><span>서류와 기록을 규정과 비교해 정리</span></li>
+        <li><span class="pict pict-s" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-file-text"/></svg></span><strong>서류·교육</strong><span>필요한 계획서, 양식, 교육을 준비</span></li>
+        <li><span class="pict pict-s" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-refresh-ccw"/></svg></span><strong>유지 관리</strong><span>원하시면 기록 점검과 규정 변경 대응을 계속</span></li>
       </ol>
     </div>
   </section>
@@ -147,21 +151,6 @@
     </div>
   </section>
 
-  <section id="checklist" aria-labelledby="checklist-title">
-    <div class="wrap">
-      <div class="cta-band">
-        <div>
-          <h2 id="checklist-title">우리 공장, FDA 점검 준비됐을까요?</h2>
-          <p>점검관이 가장 먼저 보는 12가지만 골랐습니다. 인쇄해서 5분이면 끝나요. 결과를 보내 주시면 30분 무료 상담으로 함께 봐 드립니다.</p>
-        </div>
-        <div class="actions">
-          <a class="btn" href="assets/fda-self-check.pdf" download>자가진단 체크리스트 받기 (PDF)</a>
-          <small>한국어 · 2쪽 · 레터 크기</small>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section class="alt" id="contact" aria-labelledby="contact-title">
     <div class="wrap">
       <div class="section-head">
@@ -169,20 +158,14 @@
         <p>전화, 문자, 이메일 모두 한국어로 편하게 연락 주세요. 뉴욕시와 롱아일랜드 지역은 직접 방문합니다.</p>
       </div>
       <div class="contact-grid">
-        <div class="card"><span class="label">전화·문자</span><a href="tel:+13479323693">(347) 932-3693</a></div>
-        <div class="card"><span class="label">이메일</span><a href="mailto:info@bareunfood.com">info@bareunfood.com</a></div>
-        <div class="card"><span class="label">상담 언어</span><p style="font-size:20px;font-weight:700;color:var(--ink)">한국어 · English</p></div>
+        <div class="card"><span class="label"><svg class="ico" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-phone"/></svg>전화·문자</span><a href="tel:{{ site.data.site.phone_tel }}">{{ site.data.site.phone_display }}</a></div>
+        <div class="card"><span class="label"><svg class="ico" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-mail"/></svg>이메일</span><a href="mailto:{{ site.data.site.email }}">{{ site.data.site.email }}</a></div>
+        <div class="card"><span class="label"><svg class="ico" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-languages"/></svg>상담 언어</span><p class="langs">한국어 · English</p></div>
       </div>
     </div>
   </section>
 </main>
 
-<footer class="site">
-  <div class="wrap">
-    <p><strong>바른 푸드 컴플라이언스</strong> (Bareun Food Compliance) · New York</p>
-    <p>이 웹사이트의 내용은 일반적인 안내이며 법률 자문이 아닙니다. 저희는 FDA나 인증기관과 관련이 없으며, 인증 통과나 점검 결과를 보장하지 않습니다.</p>
-    <p>© 2026 Bareun Food Compliance</p>
-  </div>
-</footer>
+{% include footer.html %}
 </body>
 </html>
