@@ -16,9 +16,6 @@
 <link rel="stylesheet" href="../../assets/site.css">
 <script src="../../assets/motion.js" defer></script>
 <link rel="stylesheet" href="../../assets/consult.css">
-<!-- TODO: Cloudflare Turnstile. Uncomment once the site key exists and HTTPS is on.
-<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
--->
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -34,6 +31,7 @@
       <a href="../#process">How it works</a>
       <a href="../#about">About</a>
       <a href="../contact/">Contact</a>
+      <a href="../news/">News</a>
       <a class="lang" href="../../ask/" lang="ko" hreflang="ko">한국어</a>
       <a class="nav-cta" href="../contact/">Free consultation</a>
     </nav>
@@ -152,7 +150,7 @@
           </label>
         </div>
 
-        <!-- TODO: Cloudflare Turnstile. Put the real site key here when the script tag in <head> is turned on. -->
+        <!-- Spam check (Cloudflare Turnstile): the site key comes from assets/form-config.js. -->
         <div class="turnstile-slot"><div class="cf-turnstile" data-sitekey="TURNSTILE_SITE_KEY" data-language="en"></div></div>
 
         <div class="form-actions">
@@ -168,11 +166,13 @@
 
 <footer class="site">
   <div class="wrap">
+    <p class="foot-links"><a href="../privacy/">Privacy Notice</a> · <a href="./" aria-current="page">Ask a free question</a> · <a href="../qna/">Questions and answers</a> · <a href="../self-check/">Online self-check</a></p>
     <p><strong>Bareun Food Compliance</strong> · New York</p>
     <p>Information on this website is general guidance, not legal advice. We are not affiliated with the FDA or any certification body and do not guarantee certification or inspection outcomes.</p>
     <p>© 2026 Bareun Food Compliance</p>
   </div>
 </footer>
+<script src="../../assets/form-config.js"></script>
 <script src="../../assets/consult.js"></script>
 </body>
 </html>

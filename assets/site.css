@@ -121,8 +121,14 @@ ol.steps .free { color: var(--accent); font-weight: 700; font-size: 13px; }
 /* Footer */
 footer.site { padding: 36px 0 48px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
 footer.site p { margin: 0 0 8px; max-width: 60em; }
+footer.site .foot-links { margin-bottom: 14px; color: var(--muted); }
+footer.site .foot-links a { color: var(--ink); text-decoration: none; font-weight: 600; }
+footer.site .foot-links a:hover { color: var(--accent); text-decoration: underline; }
+footer.site .foot-links a[aria-current="page"] { color: var(--muted); font-weight: 400; }
 
-:focus-visible { outline: 3px solid #e0a43a; outline-offset: 2px; }
+:focus-visible { outline: 3px solid #b26b00; outline-offset: 2px; }
+/* On the dark green band the lighter amber stands out better. */
+.cta-band :focus-visible { outline-color: #e0a43a; }
 
 /* Korean: break lines between words, not inside them */
 html[lang="ko"] body { word-break: keep-all; overflow-wrap: anywhere; }

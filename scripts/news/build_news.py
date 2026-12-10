@@ -441,12 +441,13 @@ TEXT = {
         "status_fail": "{s}: 이번에는 받아 오지 못해 지난번 자료를 보여 드립니다.",
         "open": "원문 보기",
         "disclaimer": "이 화면은 미국 정부가 공개한 자료를 자동으로 모은 것이며 법률 자문이 아닙니다. 바른 푸드 컴플라이언스는 FDA나 뉴욕주와 관련이 없습니다.",
-        "nav": [("../#services", "서비스"), ("../#process", "진행 방식"), ("../#about", "소개"), ("../#contact", "문의")],
+        "nav": [("../services/", "서비스"), ("../#process", "진행 방식"), ("../#about", "소개"), ("../contact/", "상담 신청")],
         "nav_label": "주요 메뉴",
         "brand_small_lang": "en",
         "nav_news": "소식",
+        "foot_links": [("../privacy/", "개인정보 안내"), ("../ask/", "무료로 질문하기"), ("../qna/", "질문과 답변"), ("../self-check/", "온라인 자가진단")],
         "other_lang": ("../en/news/", "en", "EN"),
-        "cta": ("../#checklist", "무료 자가진단"),
+        "cta": ("../self-check/", "무료 자가진단"),
         "home": "../",
         "brand_mark": "바",
         "brand": "바른 푸드 컴플라이언스",
@@ -486,12 +487,13 @@ TEXT = {
         "status_fail": "{s}: could not be fetched this time; showing earlier data.",
         "open": "Open source",
         "disclaimer": "This page gathers public U.S. government information automatically and is not legal advice. Bareun Food Compliance is not affiliated with the FDA or New York State.",
-        "nav": [("../#services", "Services"), ("../#process", "How it works"), ("../#about", "About"), ("../#contact", "Contact")],
+        "nav": [("../services/", "Services"), ("../#process", "How it works"), ("../#about", "About"), ("../contact/", "Contact")],
         "nav_label": "Main",
         "brand_small_lang": "ko",
         "nav_news": "News",
+        "foot_links": [("../privacy/", "Privacy Notice"), ("../ask/", "Ask a free question"), ("../qna/", "Questions and answers"), ("../self-check/", "Online self-check")],
         "other_lang": ("../../news/", "ko", "한국어"),
-        "cta": ("../#contact", "Free consultation"),
+        "cta": ("../contact/", "Free consultation"),
         "home": "../",
         "brand_mark": "B",
         "brand": "Bareun Food Compliance",
@@ -584,6 +586,7 @@ def render_page(lang, items, manual_items, notes, labels, status, built_at, toda
     ol_href, ol_lang, ol_text = t["other_lang"]
     nav += f'<a class="lang" href="{e(ol_href)}" lang="{ol_lang}" hreflang="{ol_lang}">{e(ol_text)}</a>'
     nav += f'<a class="nav-cta" href="{e(t["cta"][0])}">{e(t["cta"][1])}</a>'
+    foot_links = " · ".join(f'<a href="{e(h)}">{e(x)}</a>' for h, x in t["foot_links"])
 
     sections = []
     if weekly:
@@ -643,6 +646,7 @@ def render_page(lang, items, manual_items, notes, labels, status, built_at, toda
 
 <footer class="site">
   <div class="wrap">
+    <p class="foot-links">{foot_links}</p>
     <p>{e(t['disclaimer'])}</p>
     <p>© {today.year} Bareun Food Compliance</p>
   </div>

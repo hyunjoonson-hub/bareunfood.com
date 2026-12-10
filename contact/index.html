@@ -16,9 +16,6 @@
 <link rel="stylesheet" href="../assets/site.css">
 <script src="../assets/motion.js" defer></script>
 <link rel="stylesheet" href="../assets/consult.css">
-<!-- TODO: Cloudflare Turnstile. Uncomment once the site key exists and HTTPS is on.
-<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
--->
 </head>
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -34,8 +31,9 @@
       <a href="../#process">진행 방식</a>
       <a href="../#about">소개</a>
       <a href="./" aria-current="page">상담 신청</a>
+      <a href="../news/">소식</a>
       <a class="lang" href="../en/contact/" lang="en" hreflang="en">EN</a>
-      <a class="nav-cta" href="../#checklist">무료 자가진단</a>
+      <a class="nav-cta" href="../self-check/">무료 자가진단</a>
     </nav>
   </div>
 </header>
@@ -181,7 +179,7 @@
           </label>
         </div>
 
-        <!-- TODO: Cloudflare Turnstile. Put the real site key here when the script tag in <head> is turned on. -->
+        <!-- Spam check (Cloudflare Turnstile): the site key comes from assets/form-config.js. -->
         <div class="turnstile-slot"><div class="cf-turnstile" data-sitekey="TURNSTILE_SITE_KEY" data-language="ko"></div></div>
 
         <div class="form-actions">
@@ -211,11 +209,13 @@
 
 <footer class="site">
   <div class="wrap">
+    <p class="foot-links"><a href="../privacy/">개인정보 안내</a> · <a href="../ask/">무료로 질문하기</a> · <a href="../qna/">질문과 답변</a> · <a href="../self-check/">온라인 자가진단</a></p>
     <p><strong>바른 푸드 컴플라이언스</strong> (Bareun Food Compliance) · New York</p>
     <p>이 웹사이트의 내용은 일반적인 안내이며 법률 자문이 아닙니다. 저희는 FDA나 인증기관과 관련이 없으며, 인증 통과나 점검 결과를 보장하지 않습니다.</p>
     <p>© 2026 Bareun Food Compliance</p>
   </div>
 </footer>
+<script src="../assets/form-config.js"></script>
 <script src="../assets/consult.js"></script>
 </body>
 </html>

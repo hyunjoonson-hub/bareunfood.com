@@ -33,7 +33,7 @@
 }
 .consult-form textarea { min-height: 120px; resize: vertical; }
 .consult-form input:focus, .consult-form select:focus, .consult-form textarea:focus { border-color: var(--accent); background: #fff; }
-.consult-form input:focus-visible, .consult-form select:focus-visible, .consult-form textarea:focus-visible { outline: 3px solid #e0a43a; outline-offset: 2px; }
+.consult-form input:focus-visible, .consult-form select:focus-visible, .consult-form textarea:focus-visible { outline: 3px solid #b26b00; outline-offset: 2px; }
 
 /* Worry picker: large tap targets */
 .choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
@@ -45,7 +45,7 @@
 .choice span { display: block; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--paper); cursor: pointer; font-size: 15px; line-height: 1.4; }
 .choice span small { display: block; color: var(--muted); font-size: 13px; }
 .choice input:checked + span { border-color: var(--accent); background: var(--accent-soft); font-weight: 700; }
-.choice input:focus-visible + span { outline: 3px solid #e0a43a; outline-offset: 2px; }
+.choice input:focus-visible + span { outline: 3px solid #b26b00; outline-offset: 2px; }
 
 /* Consent */
 .consult-form .consent { display: flex; font-weight: 400; margin-bottom: 0; gap: 10px; align-items: flex-start; font-size: 15px; }

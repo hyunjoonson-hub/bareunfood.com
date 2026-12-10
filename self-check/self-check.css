@@ -28,7 +28,7 @@
 .sc-choices span { display: inline-block; padding: 9px 18px; border: 1.5px solid var(--line); border-radius: 999px; font-size: 15px; font-weight: 600; color: var(--muted); background: var(--paper); }
 .sc-choices label:hover span { border-color: var(--accent); }
 .sc-choices input:checked + span { background: var(--accent); border-color: var(--accent); color: #fff; }
-.sc-choices input:focus-visible + span { outline: 3px solid #e0a43a; outline-offset: 2px; }
+.sc-choices input:focus-visible + span { outline: 3px solid #b26b00; outline-offset: 2px; }
 .sc-choices input[value="no"]:checked + span { background: var(--ink); border-color: var(--ink); }
 
 .sc-tip { display: none; }
