@@ -1,0 +1,37 @@
+{%- comment -%} Shared footer, phone call bar and menu script:  {% include footer.html %} {%- endcomment -%}
+{%- assign en = false -%}
+{%- assign head4 = page.url | slice: 0, 4 -%}
+{%- if head4 == '/en/' -%}{%- assign en = true -%}{%- assign base = '/en/' -%}{%- else -%}{%- assign base = '/' -%}{%- endif -%}
+<footer class="site">
+  <div class="wrap">
+    <p class="foot-links">
+      {%- if en -%}
+        {%- assign items = "services/|Services;self-check/|Online self-check;faq/|Common questions;guide/|Guides;ask/|Free question by email;qna/|Questions and answers;contact/|Request a consultation;changes/|Change log;privacy/|Privacy notice" | split: ';' -%}
+      {%- else -%}
+        {%- assign items = "services/|서비스;self-check/|온라인 자가진단;faq/|자주 묻는 질문;guide/|자료실;ask/|무료 고민 상담;qna/|질문과 답변;contact/|상담 신청;changes/|고친 기록;privacy/|개인정보 안내" | split: ';' -%}
+      {%- endif -%}
+      {%- for it in items -%}
+        {%- assign parts = it | split: '|' -%}{%- assign href = base | append: parts[0] %}
+      <a href="{{ href }}"{% if page.url == href %} aria-current="page"{% endif %}>{{ parts[1] }}</a>
+      {%- endfor %}
+    </p>
+    {%- if en %}
+    <p><strong>Bareun Food Compliance</strong> · New York · <a href="tel:{{ site.data.site.phone_tel }}">{{ site.data.site.phone_display }}</a> · <a href="mailto:{{ site.data.site.email }}">{{ site.data.site.email }}</a></p>
+    <p>Everything on this site is general guidance, not legal advice. Bareun Food Compliance is a private business with no connection to the FDA or any certification body, and we do not guarantee certification or inspection results.</p>
+    {%- else %}
+    <p><strong>바른 푸드 컴플라이언스</strong> (Bareun Food Compliance) · 뉴욕 · <a href="tel:{{ site.data.site.phone_tel }}">{{ site.data.site.phone_display }}</a> · <a href="mailto:{{ site.data.site.email }}">{{ site.data.site.email }}</a></p>
+    <p>이 사이트의 글은 일반적인 안내이며 법률 자문이 아닙니다. 바른 푸드 컴플라이언스는 FDA나 인증기관과 관계없는 민간 업체이고, 인증 통과나 점검 결과를 보장하지 않습니다.</p>
+    {%- endif %}
+    <p>© {{ site.time | date: '%Y' }} Bareun Food Compliance</p>
+  </div>
+</footer>
+<nav class="callbar" aria-label="{% if en %}Contact{% else %}연락{% endif %}">
+  <a class="btn" href="tel:{{ site.data.site.phone_tel }}">{% if en %}Call{% else %}전화하기{% endif %}</a>
+  {%- assign contact_url = base | append: 'contact/' -%}
+  {%- if page.url == contact_url %}
+  <a class="btn" href="mailto:{{ site.data.site.email }}">{% if en %}Email{% else %}이메일{% endif %}</a>
+  {%- else %}
+  <a class="btn btn-primary" href="{{ contact_url }}">{% if en %}Consultation{% else %}상담 신청{% endif %}</a>
+  {%- endif %}
+</nav>
+<script src="/assets/site.js" defer></script>

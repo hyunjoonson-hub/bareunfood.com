@@ -1,0 +1,263 @@
+---
+---
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5분 자가진단 | 바른 푸드 컴플라이언스</title>
+<meta name="description" content="FDA 점검에서 기본으로 보는 서류와 기록 12가지에 답하면 점수와 먼저 챙길 일을 바로 보여 드립니다. 무료이고, 따로 신청하지 않으면 답이 저희에게 오지 않습니다.">
+<meta property="og:title" content="점검 때 보여 줄 기록이 있는지 12가지로 확인하기">
+<meta property="og:description" content="예·아니요로 답하면 5분쯤 걸립니다. 점수와 먼저 챙길 세 가지가 바로 나와요.">
+{% include head-common.html %}
+<link rel="stylesheet" href="self-check.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+{% include header.html %}
+
+<main id="main">
+  <section class="sc-hero">
+    <div class="wrap">
+      <span class="pict" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#i-clipboard-check"/></svg></span>
+      <h1>점검 때 보여 줄 기록이 있는지, 12가지로 확인해 보세요</h1>
+      <p class="lede">미국 식품의약국(FDA) 점검에서 기본으로 보는 서류와 기록 12가지를 골랐습니다. 5분쯤 걸리고, 다 답하면 점수와 먼저 챙길 일 세 가지가 바로 나옵니다.</p>
+      <p class="sc-note"><strong>답하는 법:</strong> 지금 서류나 기록을 꺼내 보여 줄 수 있을 때만 "예"를 고르세요. 점검관은 "하고 있어요"라는 말보다 적어 둔 기록을 봅니다. 점수는 이 화면 안에서만 계산됩니다. 아래에서 결과 해설을 따로 신청하지 않으면 답과 점수는 저희에게 오지 않습니다.</p>
+    </div>
+  </section>
+
+  <section class="sc-main">
+    <div class="wrap sc-col">
+      <form id="sc-form" novalidate aria-label="자가진단 12문항">
+        <div class="sc-group">
+          <h2><span class="pict" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#i-stamp"/></svg></span>등록과 허가</h2>
+          <ol class="sc-list" start="1">
+            <li class="sc-q" data-q="1" data-short="FDA 식품 시설 등록과 갱신">
+              <fieldset>
+                <legend><span class="sc-num">1</span><span>FDA 식품 시설 등록이 되어 있고, 가장 최근 갱신 기간(짝수 해 10월 1일~12월 31일)에 갱신을 마쳤다.</span></legend>
+                <span class="sc-hint" lang="en">FDA Food Facility Registration · biennial renewal</span>
+                <div class="sc-choices">
+                  <label><input type="radio" name="q1" value="yes"><span>예, 보여 줄 수 있어요</span></label>
+                  <label><input type="radio" name="q1" value="no"><span>아니요, 또는 잘 모르겠어요</span></label>
+                </div>
+                <p class="sc-tip">식품 시설 등록과 2년마다 하는 갱신은 연방 식품법이 정한 의무입니다. 갱신 기간이 끝날 때까지 갱신하지 않으면 등록은 만료된 것으로 처리됩니다. 갱신은 짝수 해 10월 1일부터 12월 31일 사이에 합니다. FDA 업체용 계정에 들어가 등록번호와 마지막 갱신 날짜부터 확인하세요. 갱신 수수료는 없습니다.</p>
+              </fieldset>
+            </li>
+            <li class="sc-q" data-q="2" data-short="뉴욕주 식품 가공 허가 (Article 20-C)">
+              <fieldset>
+                <legend><span class="sc-num">2</span><span>뉴욕주 농업시장부(Department of Agriculture and Markets)의 식품 가공 허가(Article 20-C)가 유효하고, 만료일을 알고 있다.</span></legend>
+                <span class="sc-hint" lang="en">NYS Agriculture &amp; Markets · Article 20-C license</span>
+                <div class="sc-choices">
+                  <label><input type="radio" name="q2" value="yes"><span>예, 보여 줄 수 있어요</span></label>
+                  <label><input type="radio" name="q2" value="no"><span>아니요, 또는 잘 모르겠어요</span></label>
+                </div>
+                <p class="sc-tip">허가증을 찾아 만료일을 달력에 적어 두세요. 갱신 안내를 받을 주소와 연락처가 지금 것과 맞는지도 보세요. 식품 창고라면 식품 가공 허가 대신 창고 면허(Article 28-D, 냉장 창고는 Article 19)를 기준으로 답하시면 됩니다. 뉴욕주 밖에 있다면 그 주의 식품 제조 허가를 기준으로 답하시면 됩니다.</p>
+              </fieldset>
+            </li>
+          </ol>
+        </div>
+        <div class="sc-group">
+          <h2><span class="pict" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#i-shield-check"/></svg></span>식품안전계획</h2>
+          <ol class="sc-list" start="3">
+            <li class="sc-q" data-q="3" data-short="서면 식품안전계획 (또는 소규모 자격 신고)">
+              <fieldset>
+                <legend><span class="sc-num">3</span><span>서면 식품안전계획이 있고, 예방통제 자격자(PCQI)가 작성했거나 작성을 감독했다. 소규모 자격 업체라면 계획 대신 그 자격을 FDA에 신고해 두었다.</span></legend>
+                <span class="sc-hint" lang="en">Food Safety Plan · PCQI · or Qualified Facility attestation</span>
+                <div class="sc-choices">
+                  <label><input type="radio" name="q3" value="yes"><span>예, 보여 줄 수 있어요</span></label>
+                  <label><input type="radio" name="q3" value="no"><span>아니요, 또는 잘 모르겠어요</span></label>
+                </div>
+                <p class="sc-tip">식품안전계획은 FDA 점검에서 중심이 되는 서류입니다. 계획이 없다면 먼저 우리 업체가 소규모 자격 업체(qualified facility)인지 확인하세요. 판단 기준은 자료실의 FDA 식품 시설 등록 갱신 안내에 적어 두었습니다. 소규모 자격 신고도 2년마다, 등록 갱신과 같은 기간에 다시 냅니다. 수산물을 가공한다면, 수산물 HACCP(위해요소 중점관리) 규정(연방 규정 21편 123부)을 지키고 있는 그 수산물 작업에는 식품안전계획 요건이 적용되지 않습니다.</p>
+              </fieldset>
+            </li>
+            <li class="sc-q" data-q="4" data-short="위해요소 분석 문서">
+              <fieldset>
+                <legend><span class="sc-num">4</span><span>원재료와 공정 단계마다 생물학적·화학적·물리적 위해요소를 따져 본 위해요소 분석이 문서로 있다.</span></legend>
+                <span class="sc-hint" lang="en">Hazard Analysis</span>
+                <div class="sc-choices">
+                  <label><input type="radio" name="q4" value="yes"><span>예, 보여 줄 수 있어요</span></label>
+                  <label><input type="radio" name="q4" value="no"><span>아니요, 또는 잘 모르겠어요</span></label>
+                </div>
+                <p class="sc-tip">위해요소 분석은 식품안전계획이 시작되는 곳입니다. 원재료 목록과, 입고부터 출고까지의 공정 순서도를 먼저 정리해 두면 훨씬 수월해요. 알레르기 유발 성분도 화학적 위해요소에 들어갑니다.</p>
+              </fieldset>
+            </li>
+            <li class="sc-q" data-q="5" data-short="알레르기 유발 성분 파악과 라벨 표시">
+              <fieldset>
+                <legend><span class="sc-num">5</span><span>제품마다 들어가는 주요 알레르기 유발 성분(참깨를 포함한 9가지)을 모두 파악했고, 라벨의 원재료 목록이나 "Contains" 문구에 빠짐없이 표시했다.</span></legend>
+                <span class="sc-hint" lang="en">Major food allergens · allergen labeling</span>
+                <div class="sc-choices">
+                  <label><input type="radio" name="q5" value="yes"><span>예, 보여 줄 수 있어요</span></label>
+                  <label><input type="radio" name="q5" value="no"><span>아니요, 또는 잘 모르겠어요</span></label>
+                </div>
+                <p class="sc-tip">알레르기 유발 성분 표시 누락은 미국 식품 리콜의 가장 흔한 원인 가운데 하나입니다. 제품마다 원재료 규격서, 라벨의 원재료 목록, Contains 문구를 한 줄씩 맞춰 보세요. 간장(밀·대두), 액젓과 새우젓(어류·갑각류), 참기름(참깨)처럼 양념 속에 숨은 알레르기 유발 성분을 특히 챙기세요.</p>
+              </fieldset>
+            </li>
+          </ol>
+        </div>
+        <div class="sc-group">
+          <h2><span class="pict" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#i-brush-cleaning"/></svg></span>작업장 위생</h2>
+          <ol class="sc-list" start="6">
+            <li class="sc-q" data-q="6" data-short="세척·소독 절차와 기록">
+              <fieldset>
+                <legend><span class="sc-num">6</span><span>세척·소독 방법이 문서로 정해져 있고, 날마다 했다는 기록이 남아 있다.</span></legend>
+                <span class="sc-hint" lang="en">Sanitation procedures &amp; records</span>
+                <div class="sc-choices">
+                  <label><input type="radio" name="q6" value="yes"><span>예, 보여 줄 수 있어요</span></label>
+                  <label><input type="radio" name="q6" value="no"><span>아니요, 또는 잘 모르겠어요</span></label>
+                </div>
+                <p class="sc-tip">세척과 소독을 매일 해도 기록이 없으면 점검에서 했다고 보여 주기 어렵습니다. 어디를, 무엇으로, 누가 닦았는지 적는 한 장짜리 기록지부터 시작하세요. 소독제 농도를 잰 결과도 같이 적어 두면 좋습니다.</p>
+              </fieldset>
+            </li>
+            <li class="sc-q" data-q="7" data-short="온도 기록과 조치 기록">
+              <fieldset>
+                <legend><span class="sc-num">7</span><span>냉장고와 냉동고 온도를 정해 둔 시간마다 재서 적고, 기준을 벗어났을 때 취한 조치도 적는다.</span></legend>
+                <span class="sc-hint" lang="en">Temperature monitoring &amp; corrective actions</span>
+                <div class="sc-choices">
+                  <label><input type="radio" name="q7" value="yes"><span>예, 보여 줄 수 있어요</span></label>
+                  <label><input type="radio" name="q7" value="no"><span>아니요, 또는 잘 모르겠어요</span></label>
+                </div>
+                <p class="sc-tip">온도 기록에서 중요한 것은 기준을 벗어난 날입니다. 그날 제품을 옮겼는지, 버렸는지, 수리를 불렀는지가 적혀 있어야 해요. 기준 온도와 조치 칸이 함께 있는 기록지를 쓰세요.</p>
+              </fieldset>
+            </li>
+            <li class="sc-q" data-q="8" data-short="해충 관리 기록">
+              <fieldset>
+                <legend><span class="sc-num">8</span><span>해충 관리를 업체에 맡기거나 정해 둔 방법으로 직접 하고 있고, 업체 방문 보고서나 점검 기록을 보관한다.</span></legend>
+                <span class="sc-hint" lang="en">Pest control program</span>
+                <div class="sc-choices">
+                  <label><input type="radio" name="q8" value="yes"><span>예, 보여 줄 수 있어요</span></label>
+                  <label><input type="radio" name="q8" value="no"><span>아니요, 또는 잘 모르겠어요</span></label>
+                </div>
+                <p class="sc-tip">연방 규정은 작업장에 해충이 들지 못하게 막으라고 정할 뿐, 방법까지 정하지는 않습니다. 업체에 맡긴다면 계약서, 방문 보고서, 덫과 장치를 놓은 위치도를 한 파일에 모아 두세요. 납품처 심사와 인증 심사에서 자주 보는 서류입니다.</p>
+              </fieldset>
+            </li>
+          </ol>
+        </div>
+        <div class="sc-group">
+          <h2><span class="pict" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#i-graduation-cap"/></svg></span>교육과 기록</h2>
+          <ol class="sc-list" start="9">
+            <li class="sc-q" data-q="9" data-short="직원 위생 교육 기록">
+              <fieldset>
+                <legend><span class="sc-num">9</span><span>식품을 다루거나 그 일을 감독하는 직원 모두(임시·계절 직원 포함)가 위생 교육을 받았고, 날짜·내용·받은 사람 서명이 있는 교육 기록이 있다.</span></legend>
+                <span class="sc-hint" lang="en">Employee food hygiene training records</span>
+                <div class="sc-choices">
+                  <label><input type="radio" name="q9" value="yes"><span>예, 보여 줄 수 있어요</span></label>
+                  <label><input type="radio" name="q9" value="no"><span>아니요, 또는 잘 모르겠어요</span></label>
+                </div>
+                <p class="sc-tip">식품을 다루거나 그 일을 감독하는 직원은 식품 위생과 식품 안전 교육을 받아야 하고, 그 교육은 기록으로 남겨야 합니다. 교육을 해도 기록이 없으면 증명하기 어려워요. 날짜, 교육 내용, 직원 서명이 들어간 기록지를 쓰고, 새 직원은 일을 시작할 때 교육하세요.</p>
+              </fieldset>
+            </li>
+            <li class="sc-q" data-q="10" data-short="공급업체 목록과 입고 기록">
+              <fieldset>
+                <legend><span class="sc-num">10</span><span>원재료 공급업체 목록이 있고, 원재료가 들어올 때 상태와 온도를 확인한 입고 기록이 있다.</span></legend>
+                <span class="sc-hint" lang="en">Approved suppliers · receiving records</span>
+                <div class="sc-choices">
+                  <label><input type="radio" name="q10" value="yes"><span>예, 보여 줄 수 있어요</span></label>
+                  <label><input type="radio" name="q10" value="no"><span>아니요, 또는 잘 모르겠어요</span></label>
+                </div>
+                <p class="sc-tip">거래하는 공급업체 목록을 만들고, 받을 때마다 온도, 포장 상태, 유통기한을 적는 입고 기록지를 쓰세요. 위해요소를 공급업체 쪽에서 관리하는 원재료라면 공급업체 승인과 확인 서류가 따로 필요할 수 있습니다.</p>
+              </fieldset>
+            </li>
+            <li class="sc-q" data-q="11" data-short="기록 2년 보관">
+              <fieldset>
+                <legend><span class="sc-num">11</span><span>기록을 적어도 2년 동안 보관하고, 점검관이 달라고 하면 바로 꺼내 보여 줄 수 있다.</span></legend>
+                <span class="sc-hint" lang="en">Record retention (2 years)</span>
+                <div class="sc-choices">
+                  <label><input type="radio" name="q11" value="yes"><span>예, 보여 줄 수 있어요</span></label>
+                  <label><input type="radio" name="q11" value="no"><span>아니요, 또는 잘 모르겠어요</span></label>
+                </div>
+                <p class="sc-tip">식품안전계획에 따라 만든 기록은 만든 날부터 적어도 2년 보관하고, FDA가 요청하면 바로 내놓을 수 있어야 합니다. 종류별, 날짜순으로 한곳에 모아 두세요. 종이든 컴퓨터 파일이든 괜찮습니다.</p>
+              </fieldset>
+            </li>
+          </ol>
+        </div>
+        <div class="sc-group">
+          <h2><span class="pict" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#i-triangle-alert"/></svg></span>리콜 대비</h2>
+          <ol class="sc-list" start="12">
+            <li class="sc-q" data-q="12" data-short="리콜 절차와 모의 리콜">
+              <fieldset>
+                <legend><span class="sc-num">12</span><span>리콜 절차가 문서로 있고, 거래처 연락처가 최신이며, 모의 리콜을 해 본 적이 있다.</span></legend>
+                <span class="sc-hint" lang="en">Recall plan · mock recall</span>
+                <div class="sc-choices">
+                  <label><input type="radio" name="q12" value="yes"><span>예, 보여 줄 수 있어요</span></label>
+                  <label><input type="radio" name="q12" value="no"><span>아니요, 또는 잘 모르겠어요</span></label>
+                </div>
+                <p class="sc-tip">예방통제가 필요한 위해요소가 있는 식품이라면 서면 리콜 계획이 있어야 합니다. 모의 리콜 횟수는 연방 규정에 정해져 있지 않지만, SQF(식품 안전 인증 기준) 같은 인증은 1년에 한 번 이상 해 보도록 요구합니다. 원재료 하나를 골라, 그것이 어느 제품에 들어가 어느 거래처로 나갔는지 실제로 따라가 보세요.</p>
+              </fieldset>
+            </li>
+          </ol>
+        </div>
+        <p class="sc-error" id="sc-error" role="alert" hidden></p>
+        <div class="sc-actions">
+          <button class="btn btn-primary" type="submit">결과 보기</button>
+          <span>종이로 하시려면: <a href="../assets/fda-self-check.pdf" download>인쇄용 자가진단표(PDF)</a></span>
+        </div>
+      </form>
+
+      <section class="sc-result" id="sc-result" tabindex="-1" aria-labelledby="sc-result-title" hidden>
+        <h2 id="sc-result-title">자가진단 결과</h2>
+        <p class="sc-score"><b id="sc-score-num">0</b><span>/ 12</span></p>
+        <p class="sc-band" id="sc-band-title"></p>
+        <p id="sc-band-body"></p>
+        <div class="sc-bar" id="sc-bar" role="meter" aria-label="12가지 가운데 준비된 항목 수" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0"><i id="sc-bar-fill"></i></div>
+
+        <div class="sc-top">
+          <h3 id="sc-top-title"></h3>
+          <ol id="sc-top-list"></ol>
+          <p class="sc-allgood" id="sc-allgood" hidden></p>
+        </div>
+
+        <p class="sc-disclaimer">이 점수는 점검 준비 정도를 가늠해 보는 참고용이며, 법률 자문이 아닙니다. 적용되는 규정은 제품, 규모, 공정에 따라 달라집니다. 바른 푸드 컴플라이언스는 FDA나 인증기관과 관계없는 민간 업체이고, 점검이나 인증 결과를 약속할 수 없습니다.</p>
+        <div class="sc-result-actions">
+          <button class="btn btn-ghost" type="button" id="sc-print">결과 인쇄</button>
+        </div>
+
+        <div class="sc-request">
+          <h3>자가진단 결과 해설 받기 (무료, 원하시는 분만)</h3>
+          <p>30분 무료 상담에서 결과를 같이 보고, 무엇부터 할지 정해 드립니다. 전화번호나 이메일 중 하나만 있으면 됩니다. 신청하시면 12문항의 답과 점수가 신청과 함께 저희에게 옵니다.</p>
+          <p class="sc-closed" id="sc-request-closed">온라인 신청은 아직 열지 않았습니다. 결과 해설을 원하시면 전화·문자(<a href="tel:{{ site.data.site.phone_tel }}">{{ site.data.site.phone_display }}</a>)나 이메일(<a href="mailto:{{ site.data.site.email }}">{{ site.data.site.email }}</a>)로 점수를 알려 주세요.</p>
+          <form id="sc-request-form" novalidate hidden>
+            <div class="sc-fields">
+              <div class="sc-field"><label for="sc-business">업체 이름</label><input id="sc-business" name="business" type="text" maxlength="100" autocomplete="organization"></div>
+              <div class="sc-field"><label for="sc-contact">담당자 성함</label><input id="sc-contact" name="contact" type="text" maxlength="60" autocomplete="name"></div>
+              <div class="sc-field"><label for="sc-phone">전화번호</label><input id="sc-phone" name="phone" type="tel" maxlength="30" autocomplete="tel"></div>
+              <div class="sc-field"><label for="sc-email">이메일</label><input id="sc-email" name="email" type="email" maxlength="120" autocomplete="email"></div>
+              <div class="sc-field"><label for="sc-industry">업종</label><select id="sc-industry" name="industry">
+                <option value="">고르지 않음</option>
+                <option value="rte">김치·반찬·떡 같은 조리 식품 제조</option>
+                <option value="seafood">수산물 가공</option>
+                <option value="bakery">제과·제빵</option>
+                <option value="sauce">소스·양념·음료</option>
+                <option value="import">식품 수입·유통</option>
+                <option value="restaurant">식당·케이터링</option>
+                <option value="other">기타</option>
+              </select></div>
+              <div class="sc-field"><label for="sc-region">지역</label><select id="sc-region" name="region">
+                <option value="">고르지 않음</option>
+                <option value="nyc">뉴욕시</option>
+                <option value="li">롱아일랜드</option>
+                <option value="nys">뉴욕주 다른 지역</option>
+                <option value="nj">뉴저지</option>
+                <option value="other">기타</option>
+              </select></div>
+            </div>
+            <div class="sc-hp" aria-hidden="true"><label for="sc-hpx">이 칸은 비워 두세요</label><input id="sc-hpx" name="hp_x9" type="text" tabindex="-1" autocomplete="off"></div>
+            <p class="sc-consent-note">보내 주신 정보는 답변과 상담 연락에만 쓰고, 다른 회사에 팔거나 넘기지 않습니다. <a href="/privacy/">개인정보 안내</a></p>
+            <label class="sc-consent"><input type="checkbox" name="consent" value="yes"><span>개인정보 안내를 읽었고, 연락받을 수 있도록 제 정보를 보내는 데 동의합니다.</span></label>
+            <div class="sc-turnstile" id="sc-turnstile"></div>
+            <div class="sc-actions">
+              <button class="btn btn-primary" type="submit">결과 해설 신청</button>
+            </div>
+            <p class="sc-status" id="sc-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </section>
+    </div>
+  </section>
+</main>
+
+{% include footer.html %}
+<script src="../assets/form-config.js"></script>
+<script data-phone="{{ site.data.site.phone_display }}" data-email="{{ site.data.site.email }}" src="self-check.js"></script>
+</body>
+</html>

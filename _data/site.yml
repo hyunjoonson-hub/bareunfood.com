@@ -1,0 +1,23 @@
+# Shared facts used by the header, footer and call bar.
+# Change a value here and every page follows on the next build.
+phone_display: "(347) 932-3693"   # pending the owner's check that this is the business line
+phone_tel: "+13479323693"
+email: "info@bareunfood.com"
+
+# The deadline line at the very top of every page.
+# It hides itself after `until` (in the visitor's browser) and on the first build after that date.
+deadline:
+  until: "2027-01-01"
+  ko:
+    label: "다음 마감"
+    text: "FDA 식품 시설 등록 갱신, 2026년 12월 31일까지 · 수수료 없음"
+    url: "/guide/fda-registration-renewal/"
+  en:
+    label: "Next deadline"
+    text: "FDA food facility registration renewal, by December 31, 2026 · no fee"
+    url: "/guide/fda-registration-renewal/"
+
+# Online forms on /contact/ and /ask/. While false, the forms are left out of the pages and
+# visitors see the phone number and email instead. Set to true only after both values in
+# assets/form-config.js are filled in and a test request has arrived.
+forms_open: false

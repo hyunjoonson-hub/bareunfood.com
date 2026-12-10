@@ -1,0 +1,28 @@
+/* Food safety news pages (/news/, /en/news/). Loaded after site.css. */
+nav.main a[aria-current="page"] { color: var(--accent); font-weight: 700; }
+.news-hero { padding: 56px 0 28px; }
+.news-hero h1 { font-size: var(--size-1); line-height: 1.25; letter-spacing: -0.02em; margin: 0 0 var(--s2); }
+.news-hero .lede { color: var(--muted); max-width: 40em; margin: 0 0 12px; }
+.news-hero .auto-note { font-size: 15px; color: var(--muted); max-width: 44em; margin: 0 0 8px; }
+.news-hero .updated { font-size: 14px; color: var(--muted); margin: 0; }
+.news-hero .status { font-size: 14px; color: var(--on-orange); background: var(--orange-soft); border: 1px solid var(--orange); border-radius: var(--radius); padding: 6px 12px; margin: 10px 0 0; display: inline-block; }
+.news-body { padding-bottom: 64px; }
+.news-sec { padding: 28px 0; border-top: 1px solid var(--line); }
+.news-head h2 { font-size: var(--size-2); letter-spacing: -0.015em; margin: 0 0 6px; }
+.news-head p { color: var(--muted); margin: 0 0 12px; font-size: 15px; }
+#weekly { background: var(--accent-soft); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px; margin-bottom: 12px; }
+#related .news-head h2 { color: var(--accent); }
+.news-list { list-style: none; padding: 0; margin: 0; }
+.news-item { padding: 14px 0; border-bottom: 1px solid var(--line); }
+.news-item:last-child { border-bottom: 0; }
+.news-item .meta { font-size: 14px; color: var(--muted); margin-bottom: 4px; }
+.news-item .ref { font-variant-numeric: tabular-nums; }
+.news-title { font-weight: 600; text-decoration: underline; text-decoration-color: var(--muted); text-decoration-thickness: 1px; text-underline-offset: 3px; color: var(--ink); line-height: 1.45; overflow-wrap: anywhere; }
+.news-title:hover, .news-title:focus { color: var(--accent); text-decoration-color: currentColor; }
+.news-item .hint { font-style: italic; }
+.news-item .tags { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 6px; }
+.news-item .tag { font-size: 14px; font-weight: 700; color: var(--accent); background: var(--accent-soft); border-radius: var(--radius); padding: 1px 9px; }
+.news-item .note { margin: 8px 0 0; font-size: 15px; background: var(--white); border-left: 3px solid var(--accent); padding: 6px 10px; }
+.news-item .note strong { color: var(--accent); margin-right: 4px; }
+.news-sec .empty { color: var(--muted); font-size: 15px; margin: 0; }
+.manual-links { font-size: 15px; margin: 0 0 10px; }

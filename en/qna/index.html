@@ -1,0 +1,61 @@
+---
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Questions and Answers | Bareun Food Compliance</title>
+<meta name="description" content="Questions sent through Free question by email, posted with our founder's answers, only when the sender allowed it and without business names.">
+<meta property="og:title" content="Questions and answers">
+<meta property="og:description" content="Food safety questions from business owners, with our founder's answers.">
+{% include head-common.html %}
+<link rel="stylesheet" href="../../assets/consult.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+{% include header.html %}
+
+<main id="main">
+  <section class="page-head">
+    <div class="wrap">
+      <span class="pict" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#i-circle-help"/></svg></span>
+      <h1>Questions and answers</h1>
+      <p class="lede">We post only the questions whose senders allowed it. Business names and anything that could identify someone are taken out, and our founder edits each question and posts it with the answer.</p>
+    </div>
+  </section>
+
+  <section aria-label="Questions and answers">
+    <div class="wrap">
+<!--
+  How to add an entry (not shown on the page). The Korean page qna/index.html has the same steps in Korean.
+  1. In the "고민 상담" sheet, use only rows where "공개 허락" says "허락함".
+  2. Remove business names, people's names, addresses and anything that identifies the product, and shorten the question.
+  3. Copy the template below to the line right after <div class="qna-list"> (newest first).
+     Replace each bracket, brackets included, with your text. Keep one topic only.
+     The id is the posting date (for example q-20261210); a second entry on the same day is q-20261210-2.
+     Use the same id as the Korean entry.
+  4. When you add the first entry, delete the "No questions have been posted yet" line below (class="qna-empty").
+
+        <article class="qna-item" id="q-YYYYMMDD">
+          <details>
+            <summary><span class="qna-topic">(Inspection prep / Buyer paperwork / Labels / Staff training / Certification / Other)</span>(Question)</summary>
+            <div class="qna-answer">
+              <p>(Answer)</p>
+              <p class="qna-date">(Month D, YYYY)</p>
+            </div>
+          </details>
+        </article>
+-->
+      <div class="qna-list">
+      </div>
+      <p class="qna-empty">No questions have been posted yet. Basics such as how fees are set, how long things take and how we relate to the FDA (U.S. Food and Drug Administration) are covered in <a href="../faq/">Common questions</a>. If your question is not there, send it through <a href="../ask/">Free question by email</a>. Our founder answers by email.</p>
+      <p class="note-line">These answers are general guidance, not legal advice. Every business is different, so for your own case, <a href="../ask/">send us your question</a> or <a href="../contact/">request a consultation</a>.</p>
+    </div>
+  </section>
+</main>
+
+{% include footer.html %}
+</body>
+</html>
