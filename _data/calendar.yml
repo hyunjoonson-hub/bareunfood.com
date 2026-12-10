@@ -42,8 +42,8 @@
   title_ko: "캘리포니아주, 식품 첨가물 4가지 금지"
   who_ko: "캘리포니아로 식품을 파는 업체만"
   todo_ko: "원재료에 적색 3호(Red 3), 브롬산칼륨, 프로필파라벤, 브롬화 식물성 기름이 있는지 보세요. 하나라도 있으면 캘리포니아에서 팔 수 없습니다."
-  source_url: "https://www.gov.ca.gov/wp-content/uploads/2023/10/AB-418-Signing.pdf"
-  source_ko: "캘리포니아 주지사 서명문, AB 418 (영어)"
+  source_url: "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=HSC&sectionNum=109025"
+  source_ko: "캘리포니아 보건안전법 109025 (영어)"
   checked: "2026-12-10"
 - id: nyc-allergy-notice
   start: "2027-01-01"
@@ -81,7 +81,7 @@
   status: watch
   date_ko: "2028년 7월 20일 전에는 집행 안 함"
   title_ko: "식품 추적 기록 규정 (FSMA 204)"
-  who_ko: "오이, 고추, 잎채소, 껍질째 파는 달걀, 생선, 새우, 굴처럼 FDA 목록에 있는 식품을 다루는 곳"
+  who_ko: "신선한 오이·고추·잎채소, 껍질째 파는 달걀, 생물이나 냉동 생선·새우, 굴처럼 FDA 목록에 있는 식품을 다루는 곳. 면제되는 곳도 있습니다."
   todo_ko: "의회가 이날 전에는 집행하지 말라고 했고, FDA는 따르겠다고 했습니다. 우리가 다루는 식품이 목록에 있는지만 먼저 확인해 두세요."
   source_url: "https://www.fda.gov/food/food-safety-modernization-act-fsma/fsma-final-rule-requirements-additional-traceability-records-certain-foods"
   source_ko: "FDA 추적 기록 규정 안내 (영어)"
