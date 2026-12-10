@@ -1,0 +1,11 @@
+# 규정 달력의 "아직 법이 아닌 것". 법이 되면 여기서 지우고 calendar.yml에 적는다.
+- id: ny-additive-ban
+  title_ko: "뉴욕주 식품 첨가물 금지 법안 (S1239-F / A1556-G)"
+  text_ko: "2026년 11월 20일에 주지사가 거부권을 행사해 법이 되지 않았습니다. 이 법안 때문에 지금 하실 일은 없습니다. 다만 적색 3호는 이 법안과 관계없이 2027년 1월 15일부터 미국 전체에서 식품에 쓸 수 없습니다."
+  source_url: "https://www.nysenate.gov/legislation/bills/2025/S1239/amendment/F"
+  checked: "2026-12-10"
+- id: fda-front-label
+  title_ko: "포장 앞면 영양 표시 (FDA)"
+  text_ko: "FDA가 내놓은 안이며 아직 확정되지 않았습니다. 지금 포장을 바꾸실 필요는 없습니다."
+  source_url: "https://www.fda.gov/food/food-labeling-nutrition/front-package-nutrition-labeling"
+  checked: "2026-12-10"

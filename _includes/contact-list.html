@@ -2,7 +2,7 @@
 {%- assign en = false -%}
 {%- assign head4 = page.url | slice: 0, 4 -%}
 {%- if head4 == '/en/' -%}{%- assign en = true -%}{%- endif %}
-<ul class="reach">
+<ul class="reach" data-hello="{% if en %}Hello, I found you on the Bareun Food website.{% else %}안녕하세요. 바른 푸드 사이트를 보고 연락드립니다.{% endif %}" data-topic-label="{% if en %}I need help with: {% else %}상담받을 일: {% endif %}" data-ask="{% if en %}Type of business:|What we make:|What worries us:|Any fixed dates:{% else %}업종:|만드는 것:|걱정되는 것:|날짜가 정해진 일:{% endif %}">
   <li><span class="label">{% if en %}Phone and text{% else %}전화·문자{% endif %}</span><a class="big" href="tel:{{ site.data.site.phone_tel }}">{{ site.data.site.phone_display }}</a><span class="do"><a class="btn" href="tel:{{ site.data.site.phone_tel }}">{% if en %}Call{% else %}전화하기{% endif %}</a><a class="btn" href="sms:{{ site.data.site.phone_tel }}">{% if en %}Text{% else %}문자 보내기{% endif %}</a></span></li>
   <li><span class="label">{% if en %}Email{% else %}이메일{% endif %}</span><a class="big" href="mailto:{{ site.data.site.email }}">{{ site.data.site.email }}</a><span class="do"><a class="btn" href="mailto:{{ site.data.site.email }}">{% if en %}Write an email{% else %}이메일 쓰기{% endif %}</a></span></li>
 </ul>

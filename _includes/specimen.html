@@ -1,0 +1,40 @@
+{%- comment -%} Document example on the home page: an English record and what it means.  {% include specimen.html %}
+  Everything in it is made up and says so. Basis: 21 CFR 117.305 (b)(d)(e)(f) and 117.190(a)(3). {%- endcomment -%}
+{%- assign en = false -%}
+{%- assign head4 = page.url | slice: 0, 4 -%}
+{%- if head4 == '/en/' -%}{%- assign en = true -%}{%- endif %}
+<div class="spec">
+  <div class="doc" lang="en">
+    <h3>Cooler Temperature Log</h3>
+    <dl>
+      <dt>Plant</dt><dd>Example Kimchi Plant (made-up name)</dd>
+      <dt>Cooler</dt><dd>No. 1</dd>
+      <dt>Product</dt><dd>Napa cabbage kimchi</dd>
+      <dt>Date</dt><dd>12/01/2026</dd>
+      <dt>Limit</dt><dd>41°F or below (limit set in this plant's plan)</dd>
+    </dl>
+    <table>
+      <thead><tr><th scope="col">Time</th><th scope="col">Temp</th><th scope="col">Action</th><th scope="col">Initials</th></tr></thead>
+      <tbody>
+        <tr><td>7:05 AM</td><td>38°F</td><td>None</td><td>M.K.</td></tr>
+        <tr><td>12:10 PM</td><td><span class="over">45°F</span> <b class="mark">1</b></td><td>Over limit. Kimchi checked: 40°F. Moved to Cooler No. 2 (37°F). Called repair. <b class="mark">2</b></td><td>M.K. <b class="mark">3</b></td></tr>
+        <tr><td>5:00 PM</td><td>39°F</td><td>Repaired. Back within limit.</td><td>J.L.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div>
+    <h3>{% if en %}How we explain it{% else %}사장님께는 이렇게 설명해 드립니다{% endif %}</h3>
+    <ol class="read">
+      {%- if en %}
+      <li><b class="mark" aria-hidden="true">1</b><span><strong>Write the number you read.</strong> <span>Not "OK" but the actual temperature, such as 45°F.</span></span></li>
+      <li><b class="mark" aria-hidden="true">2</b><span><strong>If it is over the limit, write what you did.</strong> <span>Checking the kimchi, moving it to another cooler and calling for repair should all be clear to someone reading it later.</span></span></li>
+      <li><b class="mark" aria-hidden="true">3</b><span><strong>The person who wrote it signs or initials it, with the time.</strong> <span>Fill it in at each reading, not all at once at the end of the day.</span></span></li>
+      {%- else %}
+      <li><b class="mark" aria-hidden="true">1</b><span><strong>온도는 잰 숫자 그대로 적습니다.</strong> <span>"정상"이라고만 쓰지 않고 45°F처럼 적습니다.</span></span></li>
+      <li><b class="mark" aria-hidden="true">2</b><span><strong>한계를 넘었으면 그때 한 일을 적습니다.</strong> <span>김치 온도를 재고, 다른 냉장고로 옮기고, 수리를 부른 일을 나중에 읽어도 알 수 있게 씁니다.</span></span></li>
+      <li><b class="mark" aria-hidden="true">3</b><span><strong>적은 사람이 이름 첫 글자나 서명을 남기고, 시각도 적습니다.</strong> <span>하루치를 몰아 쓰지 않고 잴 때마다 바로 적습니다.</span></span></li>
+      {%- endif %}
+    </ol>
+  </div>
+  <p class="made-up">{% if en %}This example is made up to show the idea. The plant name and numbers are not real, and each plant sets its own temperature limit in its plan. Basis: <a href="https://www.ecfr.gov/current/title-21/section-117.305" rel="noopener">21 CFR 117.305</a> (what a record must include) and <a href="https://www.ecfr.gov/current/title-21/section-117.190" rel="noopener">117.190</a> (records of corrective actions).{% else %}설명을 위해 지어낸 예시입니다. 공장 이름과 숫자는 실제가 아닙니다. 온도 한계는 공장마다 계획서에서 정합니다. 근거: 연방 규정 21편 <a href="https://www.ecfr.gov/current/title-21/section-117.305" rel="noopener">117.305</a>(기록에 적을 것), <a href="https://www.ecfr.gov/current/title-21/section-117.190" rel="noopener">117.190</a>(바로잡은 일의 기록){% endif %}</p>
+</div>

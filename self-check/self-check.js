@@ -45,9 +45,9 @@ var BAREUN_SELF_CHECK_CONFIG = {
       topTitleFew: function (n) { return n === 1 ? '먼저 챙길 한 가지' : '먼저 챙길 두 가지'; },
       allGood: '12가지 모두 "예"로 답하셨습니다. 1년에 한 번은 그 기록들이 정말 최신인지 다시 확인해 보세요.',
       valuetext: function (score) { return '12가지 중 ' + score + '가지'; },
-      progress: function (n) { return '12문항 가운데 ' + n + '개 답함'; },
-      subject: '자가진단 결과 해설 부탁드립니다',
-      message: function (score, items) { return '자가진단 점수는 12점 중 ' + score + '점입니다.' + (items.length ? ' 먼저 챙길 것: ' + items.join(', ') + '.' : '') + ' 결과 해설 부탁드립니다.'; },
+      progress: function (n) { return n === 12 ? '12문항에 모두 답하셨습니다' : '12문항 중 ' + n + '개 답함'; },
+      subject: function (score) { return '자가진단 결과 (' + score + '/12), 상담 부탁드립니다'; },
+      message: function (score, items) { return ['안녕하세요. 자가진단 결과를 보냅니다.', '점수: 12점 만점에 ' + score + '점'].concat(items.length ? ['먼저 챙길 일: ' + items.join(', ')] : [], ['업종:', '만드는 것:', '결과를 같이 보고 싶습니다.']).join('\n'); },
       needContact: '전화번호나 이메일 중 하나를 적어 주세요.',
       badEmail: '이메일 주소를 다시 확인해 주세요.',
       needConsent: '개인정보 안내 동의 칸에 표시해 주세요.',
@@ -67,9 +67,9 @@ var BAREUN_SELF_CHECK_CONFIG = {
       topTitleFew: function (n) { return n === 1 ? 'One thing to fix first' : 'Two things to fix first'; },
       allGood: 'You answered "Yes" to all 12. Once a year, check that those records really are current.',
       valuetext: function (score) { return score + ' of 12'; },
-      progress: function (n) { return n + ' of 12 answered'; },
-      subject: 'Self-check review',
-      message: function (score, items) { return 'My self-check score is ' + score + ' out of 12.' + (items.length ? ' To fix first: ' + items.join(', ') + '.' : '') + ' Please go over it with me.'; },
+      progress: function (n) { return n === 12 ? 'All 12 answered' : n + ' of 12 answered'; },
+      subject: function (score) { return 'Self-check result (' + score + '/12), consultation request'; },
+      message: function (score, items) { return ['Hello, here is my self-check result.', 'Score: ' + score + ' out of 12'].concat(items.length ? ['To fix first: ' + items.join(', ')] : [], ['Type of business:', 'What we make:', 'I would like to go over it with you.']).join('\n'); },
       needContact: 'Please enter a phone number or an email address.',
       badEmail: 'Please check the email address.',
       needConsent: 'Please tick the box to agree to the privacy notice.',
@@ -159,7 +159,7 @@ var BAREUN_SELF_CHECK_CONFIG = {
     if (sms && mail) {
       var text = encodeURIComponent(T.message(score, top.map(function (q) { return questionEl(q).getAttribute('data-short'); })));
       sms.href = sms.getAttribute('href').split('?')[0] + '?&body=' + text;
-      mail.href = mail.getAttribute('href').split('?')[0] + '?subject=' + encodeURIComponent(T.subject) + '&body=' + text;
+      mail.href = mail.getAttribute('href').split('?')[0] + '?subject=' + encodeURIComponent(T.subject(score)) + '&body=' + text;
     }
 
     lastAnswers = answers;
