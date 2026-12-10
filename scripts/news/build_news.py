@@ -629,9 +629,10 @@ def render_page(lang, items, manual_items, notes, labels, status, built_at, toda
 
     # Canonical, hreflang and the other sharing tags come from _includes/head-meta.html.
     og_title = t["title"].rsplit(" | ", 1)[0]
-    # sitemap: false while news is off the menu; remove it when daily posting is switched on.
+    # sitemap: false and noindex: true while there is no daily news; remove both when daily posting is switched on.
     return f"""---
 sitemap: false
+noindex: true
 ---
 <!DOCTYPE html>
 <html lang="{t['lang']}">

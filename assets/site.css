@@ -163,7 +163,7 @@ section.alt { background: var(--steel); }
 .section-head { max-width: var(--measure); margin-bottom: var(--s4); }
 .section-head h2 { font-size: var(--size-2); line-height: 1.35; letter-spacing: -0.01em; margin: 0 0 var(--s1); }
 .section-head p { color: var(--gray); margin: 0; }
-.eyebrow { font-size: var(--size-4); color: var(--gray); font-weight: 500; margin: 0 0 var(--s1); }
+.eyebrow { font-size: var(--size-4); color: var(--gray); font-weight: 400; margin: 0 0 var(--s1); }
 .lede { color: var(--gray); max-width: var(--measure); }
 
 .page-head { padding: var(--s5) 0 var(--s4); border-bottom: 1px solid var(--line); }
@@ -180,7 +180,7 @@ section.alt { background: var(--steel); }
 .card h3 { margin: 0 0 var(--s1); font-size: var(--size-3); line-height: 1.45; }
 .card p { margin: 0; color: var(--gray); }
 .card ul { margin: 12px 0 0; padding-left: 18px; color: var(--gray); }
-.card .tag { display: inline-block; font-size: var(--size-4); font-weight: 500; color: var(--green); background: var(--steel); border-radius: var(--radius); padding: 0 var(--s1); margin-bottom: 12px; }
+.card .tag { display: inline-block; font-size: var(--size-4); font-weight: 400; color: var(--green); background: var(--steel); border-radius: var(--radius); padding: 0 var(--s1); margin-bottom: 12px; }
 .card.soon { border-style: dashed; }
 
 /* Process: a real sequence, so it keeps its numbers */
@@ -215,7 +215,7 @@ ol.steps .pict-s { display: none; }
 .contact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s3); }
 @media (max-width: 860px) { .contact-grid { grid-template-columns: 1fr; } }
 .contact-grid .card a { font-size: 20px; font-weight: 700; text-decoration: none; }
-.contact-grid .label { font-size: var(--size-4); color: var(--gray); font-weight: 500; margin-bottom: 4px; display: flex; align-items: center; gap: 6px; }
+.contact-grid .label { font-size: var(--size-4); color: var(--gray); font-weight: 400; margin-bottom: 4px; display: flex; align-items: center; gap: 6px; }
 .contact-grid .label .ico, .doors .label .ico { width: 16px; height: 16px; color: var(--green); }
 .contact-grid .langs { font-size: 20px; font-weight: 700; color: var(--ink); }
 
@@ -225,7 +225,7 @@ ol.steps .pict-s { display: none; }
 .home-first { padding: var(--s5) 0 var(--s6); }
 .home-first > .wrap { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: var(--s5); align-items: start; }
 @media (max-width: 960px) { .home-first > .wrap { grid-template-columns: 1fr; } }
-.sheet-label { font-size: var(--size-4); color: var(--gray); font-weight: 500; margin: 0 0 var(--s1); }
+.sheet-label { font-size: var(--size-4); color: var(--gray); font-weight: 400; margin: 0 0 var(--s1); }
 .home-first h2 { font-size: var(--size-2); line-height: 1.35; letter-spacing: -0.01em; margin: 0 0 var(--s1); }
 .intro { padding: var(--s5) 0 var(--s4); }
 .intro h1 { font-size: var(--size-1); line-height: 1.25; letter-spacing: -0.02em; margin: 0 0 var(--s1); }
@@ -271,7 +271,7 @@ ol.steps .pict-s { display: none; }
 footer.site { padding: var(--s4) 0 var(--s5); border-top: var(--rule); color: var(--gray); font-size: var(--size-4); }
 footer.site p { margin: 0 0 var(--s1); max-width: 60em; }
 footer.site .foot-links { margin-bottom: var(--s2); display: flex; flex-wrap: wrap; gap: var(--s1) var(--s3); }
-footer.site .foot-links a { color: var(--ink); text-decoration: none; font-weight: 500; }
+footer.site .foot-links a { color: var(--ink); text-decoration: none; font-weight: 400; }
 footer.site .foot-links a:hover { color: var(--green); text-decoration: underline; }
 footer.site .foot-links a[aria-current="page"] { color: var(--gray); font-weight: 400; }
 
@@ -322,7 +322,7 @@ section.alt .card .pict { background: var(--white); border: 1px solid var(--line
    ========================================================================== */
 /* A short row of links to the parts of a long page */
 .jump { list-style: none; margin: 0 0 var(--s5); padding: 0; display: flex; flex-wrap: wrap; gap: var(--s1) var(--s3); font-size: var(--size-4); }
-.jump a { font-weight: 500; }
+.jump a { font-weight: 400; }
 
 /* Label and text pairs inside one item */
 .facts { display: grid; grid-template-columns: 9em minmax(0, 1fr); gap: var(--s1) var(--s3); margin: var(--s3) 0 0; max-width: var(--measure-wide); }

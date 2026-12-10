@@ -27,7 +27,7 @@
 
 ## 글자
 
-- 글꼴 하나: IBM Plex Sans KR (400, 500, 700). Google Fonts에서 불러오고, 안 되면 Apple SD Gothic Neo, Noto Sans KR 순서로 씁니다.
+- 글꼴 하나: IBM Plex Sans KR (400, 700). Google Fonts에서 불러오고, 안 되면 Apple SD Gothic Neo, Noto Sans KR 순서로 씁니다.
 - 크기 4단계: 큰 제목 44 (휴대폰 32), 부분 제목 26 (휴대폰 23), 본문 17, 작은 글 14. **14보다 작게 쓰지 않습니다.**
 - 한 줄은 한글 40자 안팎(`--measure`). 한국어는 낱말 중간에서 줄을 바꾸지 않습니다(`word-break: keep-all`).
 - 모두 왼쪽 정렬입니다. 제목 위에 작은 꼬리표를 붙이거나, 제목의 한 낱말만 색을 바꾸지 않습니다.

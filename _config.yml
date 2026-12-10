@@ -6,5 +6,6 @@ exclude:
   - scripts/
   - README.md
   - DESIGN.md
+  - wrangler.jsonc
 
 timezone: America/New_York

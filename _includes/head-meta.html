@@ -27,6 +27,9 @@
 {%- if en -%}{%- assign og_image = root | append: '/assets/og-en.png' -%}{%- else -%}{%- assign og_image = root | append: '/assets/og-ko.png' -%}{%- endif -%}
 {%- assign og_type = 'website' -%}
 {%- if page.url == '/guide/fda-registration-renewal/' -%}{%- assign og_type = 'article' -%}{%- endif %}
+{%- if page.noindex %}
+<meta name="robots" content="noindex, follow">
+{%- endif %}
 <link rel="canonical" href="{{ root }}{{ page.url }}">
 {%- if other_found > 0 %}
 <link rel="alternate" hreflang="ko" href="{{ root }}{{ ko_url }}">
@@ -56,15 +59,21 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "ProfessionalService",
+  "@type": "Organization",
   "@id": {{ root | append: '/#organization' | jsonify }},
   "name": {{ org_name | jsonify }},
   "alternateName": {{ org_alt | jsonify }},
-  "url": {{ root | append: page.url | jsonify }},
+  "url": {{ root | append: '/' | jsonify }},
   "telephone": {{ site.data.site.phone_tel | jsonify }},
   "email": {{ site.data.site.email | jsonify }},
-  "areaServed": "New York",
-  "availableLanguage": ["ko", "en"],
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "customer service",
+    "telephone": {{ site.data.site.phone_tel | jsonify }},
+    "email": {{ site.data.site.email | jsonify }},
+    "areaServed": "US-NY",
+    "availableLanguage": ["ko", "en"]
+  },
   "image": {{ og_image | jsonify }}
 }
 </script>
