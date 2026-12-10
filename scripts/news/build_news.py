@@ -305,6 +305,7 @@ def parse_openfda(raw: bytes) -> list[dict]:
             "title": title,
             "url": ENFORCEMENT_REPORTS_PAGE,
             "match_text": product_name,
+            "firm": firm,
             "ref": rn,
             "class": cls,
         })
@@ -441,6 +442,7 @@ TEXT = {
         "search_hint": "원문 페이지의 Enforcement Report 검색에 이 번호를 넣으면 찾을 수 있습니다",
         "status_fail": "{s}: 이번에는 받아 오지 못해 지난번 자료를 보여 드립니다.",
         "open": "원문 보기",
+        "more": "같은 회사, 같은 날짜 리콜이 {n}건 더 있습니다",
         "disclaimer": "이 화면은 미국 정부가 공개한 자료를 자동으로 모은 것이며, 법률 자문이 아닙니다. 바른 푸드 컴플라이언스는 FDA나 뉴욕주와 관계없는 민간 업체입니다.",
         "nav": [("../services/", "서비스"), ("../#process", "진행 방식"), ("../#about", "소개"), ("../contact/", "상담 신청")],
         "nav_label": "주요 메뉴",
@@ -488,6 +490,7 @@ TEXT = {
         "search_hint": "enter this number in the Enforcement Report search on the source page",
         "status_fail": "{s}: could not be fetched this time, so the previous data is shown.",
         "open": "Open source",
+        "more": "{n} more {recalls} from the same company on this date",
         "disclaimer": "This page gathers public U.S. government information automatically and is not legal advice. Bareun Food Compliance is a private business with no connection to the FDA or New York State.",
         "nav": [("../services/", "Services"), ("../#process", "How it works"), ("../#about", "About"), ("../contact/", "Contact")],
         "nav_label": "Main",
@@ -536,10 +539,29 @@ def render_item(it, t, labels, notes, lang):
         '<li class="news-item">'
         f'<div class="meta">{when}{e(src)}{ref}</div>'
         f'<a class="news-title" href="{e(it["url"])}" lang="en" rel="noopener">{e(it["title"])}</a>'
+        + (f'<div class="meta">{e(t["more"].format(n=it["more"], recalls="recall" if it["more"] == 1 else "recalls"))}</div>' if it.get("more") else "")
         + (f'<div class="tags">{tag_html}</div>' if tag_html else "")
         + note_html
         + "</li>"
     )
+
+
+def group_same_firm(items):
+    """One recall often fills several rows of the weekly list, one per package size.
+
+    Keep the first row for each firm, report date and recall class, and count the rest in "more".
+    """
+    out, seen = [], {}
+    for it in items:
+        key = (it["source"], it.get("date"), it.get("class"), it["firm"].lower()) if it.get("firm") else None
+        if key in seen:
+            seen[key]["more"] += 1
+            continue
+        it = dict(it, more=0)
+        if key:
+            seen[key] = it
+        out.append(it)
+    return out
 
 
 def section(sec_id, heading, sub, items_html, empty_text):
@@ -562,6 +584,7 @@ def render_page(lang, items, manual_items, notes, labels, status, built_at, toda
     manual_items = [m for m in manual_items if not m.get("date") or within(m, SHOW_RELATED_DAYS)]
     related += [m for m in manual_items if m.get("related")]
     related.sort(key=lambda x: x.get("date") or "", reverse=True)
+    related = group_same_firm(related)
     other = [it for it in items if it["source"] == "fda_recalls" and not it.get("tags") and within(it, SHOW_OTHER_DAYS)][:SHOW_OTHER_MAX]
     rules = [it for it in items if it["kind"] == "rule" and within(it, SHOW_RULES_DAYS)][:SHOW_RULES_MAX]
     manual_rest = [m for m in manual_items if not m.get("related")]

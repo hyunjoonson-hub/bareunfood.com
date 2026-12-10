@@ -22,12 +22,14 @@
     <div class="wrap">
       <span class="pict" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#i-messages-square"/></svg></span>
       <h1>Request a consultation</h1>
-      <p class="lede">One worry is enough to start. Our founder will contact you personally within two business days. The first 30 minutes are free, and you get a quote only when there is work to do.</p>
+      <p class="lede">{% if site.data.site.forms_open %}One worry is enough to start. Our founder will contact you personally within two business days. The first 30 minutes are free, and you get a quote only when there is work to do.{% else %}Call, text or email us. The first 30 minutes are free, and you get a quote only when there is work to do.{% endif %}</p>
     </div>
   </section>
 
   <section aria-label="Ways to reach us and request form">
     <div class="wrap">
+      <p class="picked" hidden data-subject="Consultation: ">You chose: <strong></strong><br><span class="picked-tip">Tap the email address below. The service name will already be in the subject line.</span></p>
+      <div id="topic-names" hidden><span data-topic="gap" data-concern="other">Gap assessment</span><span data-topic="plan" data-concern="supplier_docs">Food safety plan writing</span><span data-topic="label" data-concern="label">Label review</span><span data-topic="mock" data-concern="inspection">Mock inspection</span><span data-topic="inspection" data-concern="inspection">Inspection-day support</span><span data-topic="training" data-concern="training">Staff training kit and videos</span><span data-topic="monthly" data-concern="other">Monthly support</span></div>
       <div class="doors doors-2">
         <div class="card">
           <span class="label"><svg class="ico" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#i-phone"/></svg>Call or text</span>
@@ -44,6 +46,7 @@
 
       <p class="note-line" style="margin:0 0 24px">If you have just one question and do not need a consultation, send it through <a href="../ask/">Free question by email</a>. We answer by email.</p>
 
+      {% if site.data.site.forms_open %}
       <form id="consult-form" class="consult-form" novalidate
             data-msg-wait="The spam check is still running. Press again in a moment."
             data-msg-sending="Sending…"
@@ -163,6 +166,9 @@
         </div>
         <div class="form-status" role="status" aria-live="polite" tabindex="-1"></div>
       </form>
+      {% else %}
+      <p class="note-line" style="margin:0">In your email or text, tell us your business name, what you make and what worries you. If you have an inspection or delivery date, include it.</p>
+      {% endif %}
     </div>
   </section>
 

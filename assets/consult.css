@@ -28,7 +28,7 @@
 .consult-form input[type="text"], .consult-form input[type="tel"], .consult-form input[type="email"],
 .consult-form select, .consult-form textarea {
   width: 100%; font: inherit; font-size: 16px; color: var(--ink);
-  padding: 11px 13px; border: 1.5px solid var(--line); border-radius: var(--radius); background: var(--paper);
+  padding: 11px 13px; border: 1.5px solid var(--field); border-radius: var(--radius); background: var(--paper);
 }
 .consult-form textarea { min-height: 120px; resize: vertical; }
 .consult-form input:focus, .consult-form select:focus, .consult-form textarea:focus { border-color: var(--accent); background: var(--white); }
@@ -41,7 +41,7 @@
 @media (max-width: 640px) { .choices.small { grid-template-columns: 1fr 1fr; } }
 .choice { position: relative; }
 .choice input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-.choice span { display: block; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: var(--radius); background: var(--paper); cursor: pointer; font-size: 15px; line-height: 1.4; }
+.choice span { display: block; padding: 12px 14px; border: 1.5px solid var(--field); border-radius: var(--radius); background: var(--paper); cursor: pointer; font-size: 15px; line-height: 1.4; }
 .choice span small { display: block; color: var(--muted); font-size: 14px; }
 .choice input:checked + span { border-color: var(--accent); background: var(--accent-soft); font-weight: 700; }
 .choice input:focus-visible + span { outline: 3px solid var(--green); outline-offset: 2px; }
@@ -95,3 +95,7 @@ nav.main a[aria-current="page"] { color: var(--accent); font-weight: 700; }
 .qna-answer .qna-date { font-size: 14px; }
 .qna-empty { max-width: 820px; padding: 28px; border: 1px dashed var(--line); border-radius: var(--radius); color: var(--muted); background: var(--white); }
 .qna-list:has(.qna-item) ~ .qna-empty { display: none; }
+
+/* The service picked on the services page */
+.picked { margin: 0 0 var(--s3); padding: var(--s2); background: var(--steel); border-radius: var(--radius); }
+.picked-tip { color: var(--gray); font-size: 15px; }

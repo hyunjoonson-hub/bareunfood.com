@@ -31,10 +31,11 @@
       <div class="ask-notes">
         <p><strong>Answers:</strong> by email, in the order we receive questions. Questions that need some looking into can take a little longer.</p>
         <p><strong>Urgent:</strong> if an inspector is on site or your inspection is tomorrow, do not write. Call or text <a href="tel:{{ site.data.site.phone_tel }}">{{ site.data.site.phone_display }}</a> right away.</p>
-        <p><strong>Who sees it:</strong> no one else sees what you send. Only if you allow it below, our founder may edit it, take out your business name and anything that could identify you, and post it on the <a href="../qna/">Questions and answers</a> page.</p>
+        <p><strong>Who sees it:</strong> no one else sees what you send.{% if site.data.site.forms_open %} Only if you allow it below, our founder may edit it, take out your business name and anything that could identify you, and post it on the <a href="../qna/">Questions and answers</a> page.{% endif %}</p>
         <p>Questions we hear often, such as how fees are set, how long things take and how we relate to the FDA (U.S. Food and Drug Administration), are answered in <a href="../faq/">Common questions</a>.</p>
       </div>
 
+      {% if site.data.site.forms_open %}
       <form class="consult-form" novalidate
             data-msg-wait="The spam check is still running. Press again in a moment."
             data-msg-sending="Sending…"
@@ -137,6 +138,9 @@
         </div>
         <div class="form-status" role="status" aria-live="polite" tabindex="-1"></div>
       </form>
+      {% else %}
+      <p><a class="btn btn-primary" href="mailto:{{ site.data.site.email }}?subject=Free%20question">Email your question</a></p>
+      {% endif %}
 
       <p class="note-line">Our answers are general guidance, not legal advice. If something needs a look at your plant, we may suggest a <a href="../contact/">consultation</a>.</p>
     </div>

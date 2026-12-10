@@ -66,4 +66,44 @@
   var list = doc.querySelector('.checklist');
   var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (list && !calm) list.classList.add('play');
+
+  // 4. Services on phones: fold the details, but keep the one the visitor came for open.
+  var folds = doc.querySelectorAll('details.more');
+  if (folds.length && window.matchMedia) {
+    var small = window.matchMedia('(max-width: 640px)');
+    var fold = function () {
+      for (var m = 0; m < folds.length; m++) folds[m].open = !small.matches || '#' + folds[m].parentNode.id === location.hash;
+    };
+    var openPicked = function () {
+      var el = location.hash.length > 1 && doc.getElementById(location.hash.slice(1));
+      var d = el && el.querySelector('details.more');
+      if (d) d.open = true;
+    };
+    fold();
+    if (location.hash) { var at = doc.getElementById(location.hash.slice(1)); if (at) at.scrollIntoView(); }
+    window.addEventListener('hashchange', openPicked);
+    if (small.addEventListener) small.addEventListener('change', fold);
+  }
+
+  // 5. Contact page: carry over the service picked on the services page (?topic=label).
+  var picked = doc.querySelector('.picked');
+  if (picked && window.URLSearchParams) {
+    var want = new URLSearchParams(location.search).get('topic');
+    var names = doc.querySelectorAll('#topic-names [data-topic]');
+    for (var p = 0; p < names.length; p++) {
+      if (names[p].getAttribute('data-topic') !== want) continue;
+      var name = names[p].textContent;
+      picked.querySelector('strong').textContent = name;
+      picked.hidden = false;
+      var mails = doc.querySelectorAll('main a[href^="mailto:"], .callbar a[href^="mailto:"]');
+      for (var q = 0; q < mails.length; q++) mails[q].href = mails[q].href.split('?')[0] + '?subject=' + encodeURIComponent(picked.getAttribute('data-subject') + name);
+      var form = doc.getElementById('consult-form');
+      if (form) {
+        var tip = picked.querySelector('.picked-tip'); if (tip) tip.hidden = true;
+        var radio = form.querySelector('input[name="concern"][value="' + names[p].getAttribute('data-concern') + '"]');
+        if (radio) radio.checked = true;
+        if (form.elements.message && !form.elements.message.value) form.elements.message.value = '[' + name + '] ';
+      }
+    }
+  }
 })();

@@ -17,6 +17,7 @@
   --gray: #55635D;         /* 회색 글자: secondary text */
   --red: #B3261E;          /* 경고 빨강: deadlines and errors only */
   --line: #DDE5E1;         /* hairlines and card borders */
+  --field: #74827C;        /* borders of boxes people type in or pick (at least 3:1 on white) */
   --white: #FFFFFF;
   --on-green-soft: #D9EEE5;/* secondary text on green */
   --red-soft: #FBEAEA;     /* tint behind an error message */
@@ -225,8 +226,13 @@ ol.steps .pict-s { display: none; }
 .home-first > .wrap { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: var(--s5); align-items: start; }
 @media (max-width: 960px) { .home-first > .wrap { grid-template-columns: 1fr; } }
 .sheet-label { font-size: var(--size-4); color: var(--gray); font-weight: 500; margin: 0 0 var(--s1); }
-.home-first h1 { font-size: var(--size-1); line-height: 1.25; letter-spacing: -0.02em; margin: 0 0 var(--s1); }
+.home-first h2 { font-size: var(--size-2); line-height: 1.35; letter-spacing: -0.01em; margin: 0 0 var(--s1); }
+.intro { padding: var(--s5) 0 var(--s4); }
+.intro h1 { font-size: var(--size-1); line-height: 1.25; letter-spacing: -0.02em; margin: 0 0 var(--s1); }
 .home-first .lede { margin: 0 0 var(--s3); }
+.intro .lede { margin: 0 0 var(--s2); }
+.intro .free { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); margin: 0; }
+.intro .free strong { color: var(--green); }
 
 .checklist { list-style: none; margin: 0; padding: 0; border-top: var(--rule); }
 .checklist .head, .checklist li > a { display: grid; grid-template-columns: 40px minmax(0, 1fr) 200px 56px; gap: var(--s2); align-items: center; }
@@ -327,6 +333,13 @@ section.alt .card .pict { background: var(--white); border: 1px solid var(--line
   .facts dd { margin-bottom: var(--s2); }
 }
 
+/* Service details: folded on phones (assets/site.js), always open on wider screens */
+.more > summary { display: none; }
+@media (max-width: 640px) {
+  .more > summary { display: list-item; margin-top: var(--s2); padding: 12px 0; font-weight: 700; color: var(--green); cursor: pointer; }
+  .more[open] > .facts { margin-top: var(--s1); }
+}
+
 /* One service per block: a ruled top and a label list, not a tile */
 .svc { border-top: var(--rule); padding: var(--s4) var(--s2) var(--s5); scroll-margin-top: var(--s2); }
 .svc h2 { font-size: var(--size-2); line-height: 1.35; letter-spacing: -0.01em; margin: 0 0 var(--s1); }
@@ -378,6 +391,9 @@ section.alt .card .pict { background: var(--white); border: 1px solid var(--line
   .brand { font-size: 17px; }
   .page-head { padding: var(--s4) 0 var(--s3); }
   .home-first { padding-top: var(--s4); }
+  .intro { padding: var(--s3) 0; }
+  .intro h1 { font-size: 28px; }
+  .intro .free { gap: var(--s1) var(--s2); }
 }
 
 /* ==========================================================================

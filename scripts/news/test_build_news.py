@@ -113,6 +113,17 @@ class BuildTests(unittest.TestCase):
         for i in self.data["items"]:
             self.assertTrue(i["url"].startswith("https://"), i["url"])
 
+    def test_common_vegetables_are_not_korean_food(self):
+        with open(os.path.join(os.path.dirname(os.path.abspath(bn.__file__)), "keywords.json"), encoding="utf-8") as f:
+            m = bn.Matcher(json.load(f))
+        self.assertEqual(m.tags("Organic Baby Snack Bars Apple, Sweet Potato & Spinach"), [])
+        self.assertIn("kimchi", m.tags("Radish Kimchi"))
+
+    def test_same_firm_same_day_is_one_row(self):
+        row = {"source": "openfda", "date": "2026-12-02", "firm": "A Co"}
+        out = bn.group_same_firm([row, dict(row), dict(row, firm="B Co"), dict(row, date="2026-12-01"), {"source": "ny", "date": "2026-12-02"}])
+        self.assertEqual([i["more"] for i in out], [1, 0, 0, 0])
+
     def test_related_section_first(self):
         with open(os.path.join(self.out, "news", "index.html"), encoding="utf-8") as f:
             page = f.read()

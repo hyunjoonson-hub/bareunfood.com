@@ -17,13 +17,21 @@
 {% include header.html %}
 
 <main id="main">
+  <section class="intro" id="top" aria-labelledby="first-title">
+    <div class="wrap">
+      <h1 id="first-title">뉴욕 한인 식품 업체의 점검과 서류 준비를 돕습니다</h1>
+      <p class="lede">상담은 한국어로 하고, 서류는 점검관이 읽을 수 있게 영어로 씁니다.</p>
+      <p class="free"><strong>첫 30분 상담은 무료입니다.</strong> <a class="btn btn-primary" href="contact/">무료 상담 신청하기</a></p>
+    </div>
+  </section>
+
   {% include notice-board.html %}
 
-  <section class="home-first no-side" id="top" aria-labelledby="first-title">
+  <section class="home-first no-side" aria-labelledby="pick-title">
     <div class="wrap">
       <div>
-        <h1 id="first-title">걱정되는 일 하나만 고르세요</h1>
-        <p class="lede">바른 푸드 컴플라이언스는 뉴욕의 한인 식품 공장과 가게, 창고가 점검과 납품처의 서류 요구에 대비하도록 돕습니다. 해당하는 줄을 누르면 먼저 볼 서비스로 갑니다.</p>
+        <h2 id="pick-title">걱정되는 일 하나만 고르세요</h2>
+        <p class="lede">해당하는 줄을 누르시면 먼저 보실 서비스로 넘어갑니다.</p>
         <ul class="checklist">
           <li class="head" aria-hidden="true"><span></span><span>걱정되는 것</span><span>먼저 볼 곳</span><span></span></li>
           <li><a href="services/#s-inspection"><span class="box"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span class="what"><strong>점검 통지를 받았거나 곧 점검이 있음</strong><span>FDA(미국 식품의약국), 뉴욕주 농업시장부, 뉴욕시 보건국</span></span><span class="see">점검 당일 대응</span><span class="go">보기</span></a></li>
@@ -33,7 +41,7 @@
           <li><a href="services/#s-gap"><span class="box"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span class="what"><strong>인증을 준비하고 있음</strong><span>SQF(식품 안전 인증 기준) 같은 인증, HACCP(위해요소 중점관리) 계획</span></span><span class="see">갭 진단</span><span class="go">보기</span></a></li>
         </ul>
         <div class="after">
-          <a class="btn btn-primary" href="contact/">다른 일이면 바로 상담 신청하기</a>
+          <a class="btn" href="contact/">다른 일이면 바로 상담 신청하기</a>
           <a class="link-strong" href="self-check/">5분 자가진단 하기</a>
           <a href="assets/fda-self-check.pdf" download>종이로 하려면 자가진단표 PDF</a>
         </div>

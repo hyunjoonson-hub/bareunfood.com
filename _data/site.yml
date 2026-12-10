@@ -16,3 +16,8 @@ deadline:
     label: "Next deadline"
     text: "FDA food facility registration renewal, by December 31, 2026 · no fee"
     url: "/guide/fda-registration-renewal/"
+
+# Online forms on /contact/ and /ask/. While false, the forms are left out of the pages and
+# visitors see the phone number and email instead. Set to true only after both values in
+# assets/form-config.js are filled in and a test request has arrived.
+forms_open: false
