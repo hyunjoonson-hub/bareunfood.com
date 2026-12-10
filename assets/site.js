@@ -38,7 +38,7 @@
     });
     // Widening the window past the phone layout closes the panel.
     if (window.matchMedia) {
-      var wide = window.matchMedia('(min-width: 900px)');
+      var wide = window.matchMedia('(min-width: 1121px)');
       var onWide = function () { if (wide.matches && nav.classList.contains('is-open')) close(false); };
       if (wide.addEventListener) wide.addEventListener('change', onWide); else if (wide.addListener) wide.addListener(onWide);
     }
@@ -61,11 +61,6 @@
     var left = Math.round((Date.parse(dues[k].getAttribute('data-due')) - Date.parse(ny)) / 864e5);
     if (left >= 0) dues[k].textContent = left === 0 ? '오늘' : left + '일 남음';
   }
-
-  // 3. Home checklist: tick the boxes once on first view.
-  var list = doc.querySelector('.checklist');
-  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (list && !calm) list.classList.add('play');
 
   // 4. Services on phones: fold the details, but keep the one the visitor came for open.
   var folds = doc.querySelectorAll('details.more');
@@ -97,6 +92,8 @@
       picked.hidden = false;
       var mails = doc.querySelectorAll('main a[href^="mailto:"], .callbar a[href^="mailto:"]');
       for (var q = 0; q < mails.length; q++) mails[q].href = mails[q].href.split('?')[0] + '?subject=' + encodeURIComponent(picked.getAttribute('data-subject') + name);
+      var texts = doc.querySelectorAll('main a[href^="sms:"], .callbar a[href^="sms:"]');
+      for (var r = 0; r < texts.length; r++) texts[r].href = texts[r].href.split('?')[0] + '?&body=' + encodeURIComponent(picked.getAttribute('data-subject') + name);
       var form = doc.getElementById('consult-form');
       if (form) {
         var tip = picked.querySelector('.picked-tip'); if (tip) tip.hidden = true;

@@ -8,7 +8,7 @@
 .sc-note strong { color: var(--accent-dark); }
 
 .sc-main { padding: 24px 0 72px; }
-.sc-col { max-width: 760px; }
+.sc-col > * { max-width: 760px; }
 
 .sc-group { margin: 36px 0 0; }
 .sc-group h2 { font-size: 20px; letter-spacing: -0.01em; margin: 0 0 12px; color: var(--accent-dark); }
@@ -21,16 +21,20 @@
 .sc-num { flex: none; width: 28px; height: 28px; border-radius: var(--radius); background: var(--accent-soft); color: var(--accent-dark); font-weight: 700; font-size: 14px; display: grid; place-items: center; margin-top: 1px; }
 .sc-hint { display: block; margin: 4px 0 0 40px; font-size: var(--size-4); color: var(--muted); }
 
-.sc-choices { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 0 40px; }
+.sc-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0 0 40px; }
 .sc-choices label { position: relative; cursor: pointer; }
 .sc-choices input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-.sc-choices span { display: inline-block; padding: 9px 18px; border: 1.5px solid var(--field); border-radius: var(--radius); font-size: 15px; font-weight: 600; color: var(--muted); background: var(--paper); }
+.sc-choices span { display: grid; place-items: center; height: 100%; min-height: 48px; text-align: center; line-height: 1.35; padding: 8px 10px; border: 1.5px solid var(--field); border-radius: var(--radius); font-size: 15px; font-weight: 600; color: var(--muted); background: var(--paper); }
 .sc-choices label:hover span { border-color: var(--accent); }
 .sc-choices input:checked + span { background: var(--accent); border-color: var(--accent); color: var(--white); }
 .sc-choices input:focus-visible + span { outline: 3px solid var(--green); outline-offset: 2px; }
 .sc-choices input[value="no"]:checked + span { background: var(--ink); border-color: var(--ink); }
 
 .sc-tip { display: none; }
+.sc-progress { position: sticky; bottom: 0; z-index: 2; margin: 24px 0 0; padding: 10px 0; background: var(--white); border-top: var(--rule); font-weight: 700; color: var(--green); }
+@media (max-width: 640px) { .sc-progress { bottom: calc(65px + env(safe-area-inset-bottom)); } }
+.sc-send { display: flex; flex-wrap: wrap; gap: var(--s1); margin: 0 0 var(--s1); }
+.sc-closed p:last-child { margin: 0; color: var(--muted); }
 
 .sc-actions { margin: 32px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
 .sc-actions button.btn { cursor: pointer; font-family: inherit; }

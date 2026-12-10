@@ -1,0 +1,19 @@
+# 자료실의 글 목록. 자료실 첫 화면과 글의 검색용 표시(head-meta)가 이 파일을 쓴다. 새 글은 맨 위에 더한다.
+# worry_ko: 상담 양식의 "걱정되는 것"과 같은 이름. who_ko: 누구에게. published/updated: 검색용 날짜.
+# 글이 6편쯤 되면 걱정별·업종별로 묶어 보여 준다. 그 전에는 한 목록에 이름표만 단다.
+- url: "/guide/ny-allergen-label/"
+  title_ko: "매장에서 미리 포장해 파는 음식의 알레르기 표시"
+  who_ko: "반찬가게, 베이커리, 델리처럼 만든 자리에서 포장해 파는 곳"
+  worry_ko: "라벨"
+  published: "2026-12-10"
+  updated: "2026-12-10"
+  checked: "2026-12-10"
+  checked_ko: "2026년 12월 10일"
+- url: "/guide/fda-registration-renewal/"
+  title_ko: "FDA 식품 시설 등록 갱신 (2년마다, 짝수 해 10~12월)"
+  who_ko: "김치·반찬·떡 공장, 식품 창고처럼 FDA(미국 식품의약국)에 등록한 식품 시설"
+  worry_ko: "점검 대비"
+  published: "2026-12-09"
+  updated: "2026-12-10"
+  checked: "2026-12-05"
+  checked_ko: "2026년 12월 5일"

@@ -16,3 +16,21 @@
 .guide .prose .callout li { margin-bottom: 4px; }
 .sources { font-size: 15px; color: var(--muted); }
 .sources li { margin-bottom: 6px; }
+
+/* Summary sheet under a guide's title, and the made-up label */
+.sheet { border-top: var(--rule); margin: var(--s3) 0 0; max-width: 44em; }
+.sheet dl { margin: 0; display: grid; grid-template-columns: 9em minmax(0, 1fr); }
+.sheet dt, .sheet dd { margin: 0; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.sheet dt { color: var(--gray); font-size: var(--size-4); font-weight: 700; padding-top: 14px; }
+.sheet .urgent { background: var(--orange-soft); }
+.sheet dt.urgent { color: var(--ink); padding-left: 12px; }
+.sheet dd.urgent { padding-right: 12px; }
+@media (max-width: 640px) {
+  .sheet dl { grid-template-columns: 1fr; }
+  .sheet dt { border-bottom: 0; padding-bottom: 0; }
+  .sheet dd { padding-top: 2px; }
+  .sheet dd.urgent { padding-left: 12px; }
+}
+.sample-label { border: 2px solid var(--ink); padding: var(--s2) var(--s3); margin: var(--s2) 0; max-width: 28em; line-height: 1.5; background: var(--white); }
+.sample-label p { margin: 0 0 var(--s1); }
+.sample-label p:last-child { margin: 0; }

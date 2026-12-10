@@ -20,7 +20,6 @@
 <main id="main">
   <section class="sc-hero">
     <div class="wrap">
-      <span class="pict" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#i-clipboard-check"/></svg></span>
       <h1>Check whether you have the records an inspector will ask for</h1>
       <p class="lede">These are 12 basic documents and records that a U.S. Food and Drug Administration (FDA) inspection looks at. It takes about five minutes, and when you finish you see your score and the three things to fix first.</p>
       <p class="sc-note"><strong>How to answer:</strong> choose "Yes" only if you can pull out the document or record right now. Inspectors look at what is written down, not at "we do that." Your score is worked out on this page only. Your answers and score reach us only if you ask for a review of your result below.</p>
@@ -187,6 +186,7 @@
             </li>
           </ol>
         </div>
+        <p class="sc-progress" id="sc-progress"></p>
         <p class="sc-error" id="sc-error" role="alert" hidden></p>
         <div class="sc-actions">
           <button class="btn btn-primary" type="submit">See my result</button>
@@ -213,8 +213,11 @@
 
         <div class="sc-request">
           <h3>Get a free self-check review (optional)</h3>
-          <p>In a free 30-minute consultation, we go over your result with you and decide what to do first. A phone number or an email address is enough. Your answers to the 12 questions and your score are sent along with the request.</p>
-          <p class="sc-closed" id="sc-request-closed">Online requests are not open yet. For a review of your result, call or text <a href="tel:{{ site.data.site.phone_tel }}">{{ site.data.site.phone_display }}</a> or email <a href="mailto:{{ site.data.site.email }}">{{ site.data.site.email }}</a> with your score.</p>
+          <p>In a free 30-minute consultation, we go over your result with you and decide what to do first.{% if site.data.site.forms_open %} A phone number or an email address is enough. Your answers to the 12 questions and your score are sent along with the request.{% endif %}</p>
+          <div class="sc-closed" id="sc-request-closed">
+            <p class="sc-send"><a class="btn" id="sc-sms" href="sms:{{ site.data.site.phone_tel }}">Text my result</a><a class="btn" id="sc-mail" href="mailto:{{ site.data.site.email }}">Email my result</a></p>
+            <p>Your phone or email app opens with the score filled in. Nothing reaches us until you press send.</p>
+          </div>
           <form id="sc-request-form" novalidate hidden>
             <div class="sc-fields">
               <div class="sc-field"><label for="sc-business">Business name</label><input id="sc-business" name="business" type="text" maxlength="100" autocomplete="organization"></div>

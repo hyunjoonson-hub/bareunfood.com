@@ -81,8 +81,6 @@
         <p>We look at your situation first and suggest only what you need. You get a quote only when there is work to do.</p>
       </div>
       <ul class="svc-index">
-        <li><a href="services/#s-review">Self-check review (free)</a><span>In a free 30-minute call we go over your self-check score and agree on the three things to do first.</span></li>
-        <li><a href="services/#s-ask">Free question by email</a><span>Write down the one thing you are stuck on. Our founder reads it and answers by email.</span></li>
         <li><a href="services/#s-gap">Gap assessment</a><span>We compare your records and workplace with the rules and put what is missing in one table.</span></li>
         <li><a href="services/#s-plan">Food safety plan writing</a><span>The plan the FDA requires, written in English, with a Korean summary for you.</span></li>
         <li><a href="services/#s-label">Label review</a><span>Allergen statements, ingredient order and nutrition facts, checked against U.S. labeling rules.</span></li>
@@ -91,7 +89,7 @@
         <li><a href="services/#s-training">Staff training kit and videos</a><span>Training materials made from photos of your workplace, short videos, and sign-off forms to show an inspector.</span></li>
         <li><a href="services/#s-monthly">Monthly support</a><span>We review your records with you each month and tell you when a rule changes.</span></li>
       </ul>
-      <p class="svc-more">We also help with seafood HACCP plans and SQF certification readiness.</p>
+      <p class="svc-more">We also help with seafood HACCP plans and SQF certification readiness. If you just have one question, <a href="ask/">send it to us free by email</a>.</p>
       <p><a class="link-strong" href="services/">See what you get from each service and what to have ready</a></p>
     </div>
   </section>
@@ -102,13 +100,7 @@
         <h2 id="process-title">How it works</h2>
         <p>The first two steps are free. You decide whether to hire us after that.</p>
       </div>
-      <ol class="steps">
-        <li><span class="pict pict-s" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#i-clipboard-check"/></svg></span><strong>Self-check</strong><span>Answer 12 questions and see where you stand in about five minutes.</span><br><span class="free">Free</span></li>
-        <li><span class="pict pict-s" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#i-messages-square"/></svg></span><strong>30-minute consultation</strong><span>We go over the result together and decide what is urgent.</span><br><span class="free">Free</span></li>
-        <li><span class="pict pict-s" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#i-search-check"/></svg></span><strong>Gap assessment</strong><span>We compare your records with the rules and find what is missing.</span></li>
-        <li><span class="pict pict-s" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#i-file-text"/></svg></span><strong>Documents and training</strong><span>We prepare the plans, record forms and staff training you need.</span></li>
-        <li><span class="pict pict-s" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#i-refresh-ccw"/></svg></span><strong>Monthly support</strong><span>If you want, we keep reviewing your records each month and let you know when rules change.</span></li>
-      </ol>
+      {% include process.html %}
     </div>
   </section>
 
@@ -139,11 +131,7 @@
         {% comment %}대표 확인: visit area (New York City and Long Island){% endcomment %}
         <p>Call, text or email us in Korean or English. Send a consultation request and our founder will contact you personally within two business days. We visit workplaces in New York City and on Long Island.</p>
       </div>
-      <div class="contact-grid">
-        <div class="card"><span class="label"><svg class="ico" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#i-phone"/></svg>Phone and text</span><a href="tel:{{ site.data.site.phone_tel }}">{{ site.data.site.phone_display }}</a></div>
-        <div class="card"><span class="label"><svg class="ico" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#i-mail"/></svg>Email</span><a href="mailto:{{ site.data.site.email }}">{{ site.data.site.email }}</a></div>
-        <div class="card"><span class="label"><svg class="ico" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#i-languages"/></svg>Languages</span><p class="langs">English · <span lang="ko">한국어</span></p></div>
-      </div>
+      {% include contact-list.html %}
     </div>
   </section>
 </main>
