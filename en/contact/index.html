@@ -6,9 +6,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Request a Consultation | Bareun Food Compliance</title>
-<meta name="description" content="Tell us what you are worried about. We reach out within two business days, and the first 30-minute call is free. Consultations in Korean and English.">
-<meta property="og:title" content="Request a Consultation | Bareun Food Compliance">
-<meta property="og:description" content="Tell us what you are worried about. We reach out within two business days.">
+<meta name="description" content="Pick what worries you and send it in. Our founder contacts you personally within two business days, and the first 30 minutes are free. Consultations in Korean or English.">
+<meta property="og:title" content="Request a consultation: the first 30 minutes are free">
+<meta property="og:description" content="Our founder contacts you personally within two business days. You get a quote only when there is work to do.">
 {% include head-common.html %}
 <link rel="stylesheet" href="../../assets/consult.css">
 </head>
@@ -21,53 +21,49 @@
   <section class="page-head">
     <div class="wrap">
       <span class="pict" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#i-messages-square"/></svg></span>
-      <h1>What are you worried about?</h1>
-      <p class="lede">You can pick just one. Our founder will contact you personally within two business days. The first 30-minute call is free, and we send a quote only when there is work to do.</p>
+      <h1>Request a consultation</h1>
+      <p class="lede">One worry is enough to start. Our founder will contact you personally within two business days. The first 30 minutes are free, and you get a quote only when there is work to do.</p>
     </div>
   </section>
 
   <section aria-label="Ways to reach us and request form">
     <div class="wrap">
-      <div class="doors">
+      <div class="doors doors-2">
         <div class="card">
-          <span class="label"><svg class="ico" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#i-phone"/></svg>Phone and text</span>
+          <span class="label"><svg class="ico" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#i-phone"/></svg>Call or text</span>
           <a class="big" href="tel:{{ site.data.site.phone_tel }}">{{ site.data.site.phone_display }}</a>
         </div>
         <!-- TODO: KakaoTalk channel. Replace this card with the line below once the company channel exists:
         <div class="card"><span class="label"><svg class="ico" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#i-message-circle"/></svg>KakaoTalk</span><a class="big" href="KAKAO_CHANNEL_URL">Message us on KakaoTalk</a></div>
         -->
-        <div class="card soon">
-          <span class="label"><svg class="ico" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#i-message-circle"/></svg>KakaoTalk</span>
-          <p>Our company KakaoTalk channel is on the way. Until then, please call, text or use the form below.</p>
-        </div>
         <div class="card">
           <span class="label"><svg class="ico" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#i-mail"/></svg>Email</span>
           <a class="big" href="mailto:{{ site.data.site.email }}">{{ site.data.site.email }}</a>
         </div>
       </div>
 
-      <p class="note-line" style="margin:0 0 24px">Just one question, not a consultation? <a href="../ask/">Ask us a question</a> for free and we will answer by email.</p>
+      <p class="note-line" style="margin:0 0 24px">If you have just one question and do not need a consultation, send it through <a href="../ask/">Free question by email</a>. We answer by email.</p>
 
       <form id="consult-form" class="consult-form" novalidate
-            data-msg-wait="Please wait a moment and press again. The spam check has not finished yet."
+            data-msg-wait="The spam check is still running. Press again in a moment."
             data-msg-sending="Sending…"
-            data-msg-ok="Thank you, we have it. We will reach out within two business days."
-            data-msg-fail="That did not go through. Please try again in a moment, or call or text {{ site.data.site.phone_display }}, or email {{ site.data.site.email }}."
-            data-msg-need-contact="Please leave a phone number or an email so we can reach you."
-            data-msg-need-phone="To hear from us by call, text or KakaoTalk, please leave a phone number."
-            data-msg-need-email="To hear from us by email, please leave an email address."
-            data-msg-not-ready="Online requests open soon. For now, please call or text {{ site.data.site.phone_display }}, or email {{ site.data.site.email }}.">
+            data-msg-ok="Received. Our founder will contact you personally within two business days."
+            data-msg-fail="Your request was not sent. Try again in a moment, or call or text {{ site.data.site.phone_display }}, or email {{ site.data.site.email }}."
+            data-msg-need-contact="Please enter a phone number or an email address."
+            data-msg-need-phone="To hear from us by call, text or KakaoTalk, enter a phone number."
+            data-msg-need-email="To hear from us by email, enter an email address."
+            data-msg-not-ready="Online requests are not open yet. For now, call or text {{ site.data.site.phone_display }}, or email {{ site.data.site.email }}.">
         <input type="hidden" name="form_type" value="consultation">
         <input type="hidden" name="lang" value="en">
 
         <fieldset>
-          <legend>What are you worried about?<span class="req" aria-hidden="true">*</span></legend>
+          <legend>What worries you<span class="req" aria-hidden="true">*</span></legend>
           <div class="choices">
-            <label class="choice"><input type="radio" name="concern" value="inspection" required><span>Inspection<small>FDA or state</small></span></label>
-            <label class="choice"><input type="radio" name="concern" value="supplier_docs"><span>Supplier documents<small>What buyers ask for</small></span></label>
-            <label class="choice"><input type="radio" name="concern" value="label"><span>Labels<small>Allergens, nutrition facts</small></span></label>
-            <label class="choice"><input type="radio" name="concern" value="training"><span>Staff training<small>Hygiene, training records</small></span></label>
-            <label class="choice"><input type="radio" name="concern" value="certification"><span>Certification<small>SQF and other food safety programs</small></span></label>
+            <label class="choice"><input type="radio" name="concern" value="inspection" required><span>Inspection prep<small>FDA (U.S. Food and Drug Administration) or state inspections</small></span></label>
+            <label class="choice"><input type="radio" name="concern" value="supplier_docs"><span>Buyer paperwork<small>What stores and distributors ask for</small></span></label>
+            <label class="choice"><input type="radio" name="concern" value="label"><span>Labels<small>Allergens, Nutrition Facts</small></span></label>
+            <label class="choice"><input type="radio" name="concern" value="training"><span>Staff training<small>Hygiene training and records</small></span></label>
+            <label class="choice"><input type="radio" name="concern" value="certification"><span>Certification<small>SQF (Safe Quality Food) and other food safety certifications</small></span></label>
             <label class="choice"><input type="radio" name="concern" value="other"><span>Something else<small>Tell us below</small></span></label>
           </div>
         </fieldset>
@@ -85,7 +81,7 @@
 
         <div class="field-row">
           <div class="field">
-            <label for="phone">Phone<span class="hint">Please leave a phone number or an email</span></label>
+            <label for="phone">Phone<span class="hint">Leave a phone number, an email, or both</span></label>
             <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel">
           </div>
           <div class="field">
@@ -99,10 +95,10 @@
             <label for="industry">Type of business</label>
             <select id="industry" name="industry">
               <option value="">Prefer not to say</option>
-              <option value="rte">Prepared foods (side dishes, kimchi, rice cakes)</option>
+              <option value="rte">Prepared foods (kimchi, banchan, rice cakes)</option>
               <option value="seafood">Seafood processing</option>
               <option value="bakery">Bakery</option>
-              <option value="sauce">Sauces, seasonings, beverages</option>
+              <option value="sauce">Sauces, seasonings or drinks</option>
               <option value="import">Food import or distribution</option>
               <option value="restaurant">Restaurant or catering</option>
               <option value="other">Other</option>
@@ -121,6 +117,7 @@
           </div>
         </div>
 
+        {% comment %}대표 확인: keep "KakaoTalk" as a contact choice while there is no company KakaoTalk channel? If removed, also drop "KakaoTalk" from data-msg-need-phone above{% endcomment %}
         <fieldset>
           <legend>Best way to reach you</legend>
           <div class="choices small">
@@ -132,7 +129,7 @@
         </fieldset>
 
         <fieldset>
-          <legend>Language</legend>
+          <legend>Consultation language</legend>
           <div class="choices small">
             <label class="choice"><input type="radio" name="consult_lang" value="en" checked><span>English</span></label>
             <label class="choice"><input type="radio" name="consult_lang" value="ko"><span lang="ko">한국어</span></label>
@@ -140,7 +137,7 @@
         </fieldset>
 
         <div class="field">
-          <label for="message">Anything else<span class="hint">Telling us the product and any inspection or delivery date helps us help you sooner.</span></label>
+          <label for="message">Message<span class="hint">Tell us the product and any inspection or delivery date already set, so we can come prepared.</span></label>
           <textarea id="message" name="message" maxlength="4000"></textarea>
         </div>
 
@@ -150,10 +147,10 @@
         </div>
 
         <div class="field">
-          <p class="consent-note">We use what you send only to reply and to contact you about a consultation. We do not sell or share it with other companies. <a href="../privacy/">Privacy Notice</a></p>
+          <p class="consent-note">We use what you send only to answer you and to contact you about a consultation. We do not sell it or pass it to other companies. <a href="../privacy/">Privacy notice</a></p>
           <label class="consent">
             <input type="checkbox" name="consent" value="yes" required>
-            <span>I have read the Privacy Notice and agree to send my information so you can contact me.<span class="req" aria-hidden="true">*</span></span>
+            <span>I have read the privacy notice and agree to send my information so you can contact me.<span class="req" aria-hidden="true">*</span></span>
           </label>
         </div>
 
@@ -162,7 +159,7 @@
 
         <div class="form-actions">
           <button type="submit" class="btn btn-primary">Send request</button>
-          <small>We reach out within two business days.</small>
+          <small>We get back to you within two business days.</small>
         </div>
         <div class="form-status" role="status" aria-live="polite" tabindex="-1"></div>
       </form>
@@ -175,12 +172,12 @@
         <h2 id="next-title">What happens next</h2>
       </div>
       <ol class="after-steps">
-        <li><strong>We reach out</strong>Our founder contacts you personally within two business days.</li>
-        <li><strong>Free 30-minute call</strong>We go over your self-check and sort out what is urgent.</li>
-        <li><strong>Quote</strong>If there is work to do, we send you a quote.</li>
-        <li><strong>Start</strong>We begin only after you decide.</li>
+        <li><strong>We get in touch</strong>Our founder contacts you personally within two business days.</li>
+        <li><strong>Free 30-minute consultation</strong>We hear where things stand, look at your self-check result if you have one, and sort out what is urgent.</li>
+        <li><strong>Quote</strong>If there is work to do, we send you a quote. If the consultation is all you need, that is fine too.</li>
+        <li><strong>Start</strong>We begin once you have seen the quote and decided.</li>
       </ol>
-      <p class="note-line">If you have not done the self-check yet, our <a href="../../assets/fda-self-check.pdf" download>printable checklist (PDF, in Korean)</a> takes about five minutes. To see what we do, visit <a href="../services/">Services</a>.</p>
+      <p class="note-line">If you have not done the self-check yet, the <a href="../self-check/">5-minute self-check</a> is a good place to start. To see what we do, visit <a href="../services/">Services</a>.</p>
     </div>
   </section>
 </main>

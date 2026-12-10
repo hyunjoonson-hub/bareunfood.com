@@ -1,5 +1,5 @@
 /*
- * 바른 푸드 컴플라이언스: 양식 설정 (온라인 자가진단, 상담 신청, 무료로 질문하기)
+ * 바른 푸드 컴플라이언스: 양식 설정 (온라인 자가진단, 상담 신청, 무료 고민 상담)
  * Bareun Food Compliance: one settings file for every form on the site.
  *
  * 아래 두 줄만 바꾸면 세 양식이 모두 열립니다. 둘 중 하나라도 비어 있으면

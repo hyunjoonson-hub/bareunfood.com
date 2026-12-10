@@ -5,10 +5,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ask Us a Question | Bareun Food Compliance</title>
-<meta name="description" content="Stuck on a food safety question? Send it to us. Our founder reads every one and answers by email, free of charge.">
-<meta property="og:title" content="Ask Us a Question | Bareun Food Compliance">
-<meta property="og:description" content="Send us your question and our founder will answer by email.">
+<title>Free Question by Email | Bareun Food Compliance</title>
+<meta name="description" content="Write down the food safety question you are stuck on. Our founder reads it personally and answers by email, at no charge.">
+<meta property="og:title" content="Free question by email: write it down, and our founder answers by email">
+<meta property="og:description" content="Inspections, buyer paperwork, labels, staff training: any food safety question is welcome.">
 {% include head-common.html %}
 <link rel="stylesheet" href="../../assets/consult.css">
 </head>
@@ -22,40 +22,41 @@
     <div class="wrap">
       <span class="pict" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#i-circle-help"/></svg></span>
       <h1>Tell us what you are stuck on</h1>
-      <p class="lede">Inspections, supplier documents, labels, staff training: any food safety question is fine. Our founder reads every one and answers by email. There is no charge.</p>
+      <p class="lede">Inspections, buyer paperwork, labels, staff training: any food safety question is fine. Our founder reads it personally and answers by email. There is no charge.</p>
     </div>
   </section>
 
   <section aria-label="Send your question">
     <div class="wrap">
       <div class="ask-notes">
-        <p><strong>Answers:</strong> by email, in the order we receive them. Questions that need some looking into can take a little longer.</p>
-        <p><strong>Urgent:</strong> if an inspector is on site or your inspection is tomorrow, call or text <a href="tel:{{ site.data.site.phone_tel }}">{{ site.data.site.phone_display }}</a> right away.</p>
-        <p><strong>Privacy:</strong> your question is not shown to anyone else. Only if you allow it below, our founder may edit it, remove your business name and anything that could identify you, and post it with the answer in our <a href="../qna/">Q&amp;A</a>.</p>
+        <p><strong>Answers:</strong> by email, in the order we receive questions. Questions that need some looking into can take a little longer.</p>
+        <p><strong>Urgent:</strong> if an inspector is on site or your inspection is tomorrow, do not write. Call or text <a href="tel:{{ site.data.site.phone_tel }}">{{ site.data.site.phone_display }}</a> right away.</p>
+        <p><strong>Who sees it:</strong> no one else sees what you send. Only if you allow it below, our founder may edit it, take out your business name and anything that could identify you, and post it on the <a href="../qna/">Questions and answers</a> page.</p>
+        <p>Questions we hear often, such as how fees are set, how long things take and how we relate to the FDA (U.S. Food and Drug Administration), are answered in <a href="../faq/">Common questions</a>.</p>
       </div>
 
       <form class="consult-form" novalidate
-            data-msg-wait="Please wait a moment and press again. The spam check has not finished yet."
+            data-msg-wait="The spam check is still running. Press again in a moment."
             data-msg-sending="Sending…"
-            data-msg-ok="Thank you, we have it. Our founder will read it and answer by email."
-            data-msg-fail="That did not go through. Please try again in a moment, or email {{ site.data.site.email }}."
-            data-msg-not-ready="Online questions open soon. For now, please email {{ site.data.site.email }} or call or text {{ site.data.site.phone_display }}.">
+            data-msg-ok="Received. Our founder will read it and answer by email."
+            data-msg-fail="Your question was not sent. Try again in a moment, or email it to {{ site.data.site.email }}."
+            data-msg-not-ready="Online questions are not open yet. For now, email {{ site.data.site.email }}, or call or text {{ site.data.site.phone_display }}.">
         <input type="hidden" name="form_type" value="question">
         <input type="hidden" name="lang" value="en">
 
         <div class="field">
-          <label for="question">Your question<span class="req" aria-hidden="true">*</span><span class="hint">Telling us the product and when you need it solved helps us give a better answer.</span></label>
+          <label for="question">Your question<span class="req" aria-hidden="true">*</span><span class="hint">Tell us the product and when you need an answer, and we can give you a more precise one.</span></label>
           <textarea id="question" name="question" required maxlength="4000" class="tall"></textarea>
         </div>
 
         <fieldset>
-          <legend>What is it about?<span class="hint">Leave it blank if you are not sure</span></legend>
+          <legend>Topic<span class="hint">Leave it blank if you are not sure</span></legend>
           <div class="choices">
-            <label class="choice"><input type="radio" name="concern" value="inspection"><span>Inspection<small>FDA or state</small></span></label>
-            <label class="choice"><input type="radio" name="concern" value="supplier_docs"><span>Supplier documents<small>What buyers ask for</small></span></label>
-            <label class="choice"><input type="radio" name="concern" value="label"><span>Labels<small>Allergens, nutrition facts</small></span></label>
-            <label class="choice"><input type="radio" name="concern" value="training"><span>Staff training<small>Hygiene, training records</small></span></label>
-            <label class="choice"><input type="radio" name="concern" value="certification"><span>Certification<small>SQF and other food safety programs</small></span></label>
+            <label class="choice"><input type="radio" name="concern" value="inspection"><span>Inspection prep<small>FDA or state inspections</small></span></label>
+            <label class="choice"><input type="radio" name="concern" value="supplier_docs"><span>Buyer paperwork<small>What stores and distributors ask for</small></span></label>
+            <label class="choice"><input type="radio" name="concern" value="label"><span>Labels<small>Allergens, Nutrition Facts</small></span></label>
+            <label class="choice"><input type="radio" name="concern" value="training"><span>Staff training<small>Hygiene training and records</small></span></label>
+            <label class="choice"><input type="radio" name="concern" value="certification"><span>Certification<small>SQF (Safe Quality Food) and other food safety certifications</small></span></label>
             <label class="choice"><input type="radio" name="concern" value="other"><span>Something else</span></label>
           </div>
         </fieldset>
@@ -81,10 +82,10 @@
             <label for="industry">Type of business</label>
             <select id="industry" name="industry">
               <option value="">Prefer not to say</option>
-              <option value="rte">Prepared foods (side dishes, kimchi, rice cakes)</option>
+              <option value="rte">Prepared foods (kimchi, banchan, rice cakes)</option>
               <option value="seafood">Seafood processing</option>
               <option value="bakery">Bakery</option>
-              <option value="sauce">Sauces, seasonings, beverages</option>
+              <option value="sauce">Sauces, seasonings or drinks</option>
               <option value="import">Food import or distribution</option>
               <option value="restaurant">Restaurant or catering</option>
               <option value="other">Other</option>
@@ -117,14 +118,14 @@
         </div>
 
         <div class="field">
-          <p class="consent-note">We use what you send only to reply and to contact you about a consultation, and, only if you allow it below, to post it in our Q&amp;A without your business name. We do not sell or share it with other companies. <a href="../privacy/">Privacy Notice</a></p>
+          <p class="consent-note">We use what you send only to answer you and to contact you about a consultation. We post it on the Questions and answers page only if you allow it below, and without your business name. We do not sell it or pass it to other companies. <a href="../privacy/">Privacy notice</a></p>
           <label class="consent">
             <input type="checkbox" name="consent" value="yes" required>
-            <span>I have read the Privacy Notice and agree to send my information so you can contact me.<span class="req" aria-hidden="true">*</span></span>
+            <span>I have read the privacy notice and agree to send my information so you can contact me.<span class="req" aria-hidden="true">*</span></span>
           </label>
           <label class="consent publish-ok">
             <input type="checkbox" name="publish_ok" value="yes">
-            <span>(Optional) You may post my question and your answer in the site Q&amp;A without my business name.</span>
+            <span>(Optional) You may post my question and your answer on the Questions and answers page, without my business name or anything that identifies me.</span>
           </label>
         </div>
 
@@ -137,7 +138,7 @@
         <div class="form-status" role="status" aria-live="polite" tabindex="-1"></div>
       </form>
 
-      <p class="note-line">Our answers are general guidance, not legal advice. If something needs a look at your facility, we may suggest a <a href="../contact/">consultation</a>.</p>
+      <p class="note-line">Our answers are general guidance, not legal advice. If something needs a look at your plant, we may suggest a <a href="../contact/">consultation</a>.</p>
     </div>
   </section>
 </main>
