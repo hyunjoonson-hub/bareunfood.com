@@ -505,6 +505,10 @@ nav.main .has-new::after { content: ""; display: inline-block; width: 8px; heigh
 .spec table { width: 100%; border-collapse: collapse; font-size: var(--size-4); font-variant-numeric: tabular-nums; }
 .spec th, .spec td { text-align: left; vertical-align: top; padding: var(--s1) var(--s1) var(--s1) 0; border-top: 1px solid var(--line); }
 .spec th { color: var(--gray); }
+.spec .doc { overflow-wrap: normal; word-break: normal; }
+.spec td:not(:nth-child(3)), .spec th { white-space: nowrap; }
+.spec > div > h3 { margin: 0 0 var(--s2); font-size: var(--size-3); }
+.spec .doc > h3 { margin: 0; font-size: 20px; }
 .spec .over { color: var(--red); font-weight: 700; }
 .spec .mark { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--green); color: var(--white); font-size: var(--size-4); font-weight: 700; line-height: 1; }
 .spec .read { list-style: none; margin: 0; padding: 0; border-top: var(--rule); }
