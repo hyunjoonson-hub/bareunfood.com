@@ -1,3 +1,5 @@
+---
+---
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -5,44 +7,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>상담 신청 | 바른 푸드 컴플라이언스</title>
 <meta name="description" content="걱정되는 것을 골라 상담을 신청하세요. 영업일 기준 이틀 안에 연락드리고, 첫 30분 상담은 무료입니다. 상담은 한국어와 영어로 합니다.">
-<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="canonical" href="https://bareunfood.com/contact/">
-<link rel="alternate" hreflang="ko" href="https://bareunfood.com/contact/">
-<link rel="alternate" hreflang="x-default" href="https://bareunfood.com/contact/">
-<link rel="alternate" hreflang="en" href="https://bareunfood.com/en/contact/">
 <meta property="og:title" content="상담 신청 | 바른 푸드 컴플라이언스">
 <meta property="og:description" content="걱정되는 것을 골라 보내 주세요. 영업일 기준 이틀 안에 연락드립니다.">
-<meta property="og:url" content="https://bareunfood.com/contact/">
-<link rel="stylesheet" href="../assets/site.css">
-<script src="../assets/motion.js" defer></script>
+{% include head-common.html %}
 <link rel="stylesheet" href="../assets/consult.css">
 </head>
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
 
-<header class="site">
-  <div class="wrap">
-    <a class="brand" href="../" aria-label="바른 푸드 컴플라이언스 처음으로">
-      <span class="brand-mark" aria-hidden="true">바</span>
-      <span>바른 푸드 컴플라이언스<small>Bareun Food Compliance</small></span>
-    </a>
-    <nav class="main" aria-label="주요 메뉴">
-      <a href="../services/">서비스</a>
-      <a href="../#process">진행 방식</a>
-      <a href="../#about">소개</a>
-      <a href="./" aria-current="page">상담 신청</a>
-      <a href="../news/">소식</a>
-      <a class="lang" href="../en/contact/" lang="en" hreflang="en">EN</a>
-      <a class="nav-cta" href="../self-check/">무료 자가진단</a>
-    </nav>
-  </div>
-</header>
+{% include header.html %}
 
 <main id="main">
   <section class="page-head">
     <div class="wrap">
       <span class="pict" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#i-messages-square"/></svg></span>
-      <p class="eyebrow">상담 신청</p>
       <h1>무엇이 걱정되시나요?</h1>
       <p class="lede">하나만 골라 보내 주셔도 됩니다. 영업일 기준 이틀 안에 대표가 직접 연락드립니다. 첫 30분 상담은 무료이고, 일이 필요할 때만 견적을 드립니다.</p>
     </div>
@@ -53,7 +31,7 @@
       <div class="doors">
         <div class="card">
           <span class="label"><svg class="ico" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#i-phone"/></svg>전화·문자</span>
-          <a class="big" href="tel:+13479323693">(347) 932-3693</a>
+          <a class="big" href="tel:{{ site.data.site.phone_tel }}">{{ site.data.site.phone_display }}</a>
         </div>
         <!-- TODO: KakaoTalk channel. Replace this card with the line below once the company channel exists:
         <div class="card"><span class="label"><svg class="ico" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#i-message-circle"/></svg>카카오톡</span><a class="big" href="KAKAO_CHANNEL_URL">카카오톡 채널로 문의</a></div>
@@ -64,7 +42,7 @@
         </div>
         <div class="card">
           <span class="label"><svg class="ico" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#i-mail"/></svg>이메일</span>
-          <a class="big" href="mailto:info@bareunfood.com">info@bareunfood.com</a>
+          <a class="big" href="mailto:{{ site.data.site.email }}">{{ site.data.site.email }}</a>
         </div>
       </div>
 
@@ -74,11 +52,11 @@
             data-msg-wait="잠시 후 다시 눌러 주세요. 스팸 확인이 아직 끝나지 않았습니다."
             data-msg-sending="보내는 중입니다…"
             data-msg-ok="잘 받았습니다. 영업일 기준 이틀 안에 연락드리겠습니다."
-            data-msg-fail="보내지 못했습니다. 잠시 후 다시 시도하시거나 전화·문자 (347) 932-3693, 이메일 info@bareunfood.com 으로 연락 주세요."
+            data-msg-fail="보내지 못했습니다. 잠시 후 다시 시도하시거나 전화·문자 {{ site.data.site.phone_display }}, 이메일 {{ site.data.site.email }} 으로 연락 주세요."
             data-msg-need-contact="전화번호나 이메일 중 하나는 적어 주세요. 연락드릴 곳이 필요합니다."
             data-msg-need-phone="전화·문자·카카오톡으로 연락받으시려면 전화번호를 적어 주세요."
             data-msg-need-email="이메일로 연락받으시려면 이메일 주소를 적어 주세요."
-            data-msg-not-ready="온라인 신청은 곧 열립니다. 지금은 전화·문자 (347) 932-3693 이나 이메일 info@bareunfood.com 으로 연락 주세요.">
+            data-msg-not-ready="온라인 신청은 곧 열립니다. 지금은 전화·문자 {{ site.data.site.phone_display }} 이나 이메일 {{ site.data.site.email }} 으로 연락 주세요.">
         <input type="hidden" name="form_type" value="consultation">
         <input type="hidden" name="lang" value="ko">
 
@@ -207,14 +185,7 @@
   </section>
 </main>
 
-<footer class="site">
-  <div class="wrap">
-    <p class="foot-links"><a href="../privacy/">개인정보 안내</a> · <a href="../ask/">무료로 질문하기</a> · <a href="../qna/">질문과 답변</a> · <a href="../self-check/">온라인 자가진단</a></p>
-    <p><strong>바른 푸드 컴플라이언스</strong> (Bareun Food Compliance) · New York</p>
-    <p>이 웹사이트의 내용은 일반적인 안내이며 법률 자문이 아닙니다. 저희는 FDA나 인증기관과 관련이 없으며, 인증 통과나 점검 결과를 보장하지 않습니다.</p>
-    <p>© 2026 Bareun Food Compliance</p>
-  </div>
-</footer>
+{% include footer.html %}
 <script src="../assets/form-config.js"></script>
 <script src="../assets/consult.js"></script>
 </body>

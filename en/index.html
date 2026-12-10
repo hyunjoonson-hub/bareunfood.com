@@ -1,3 +1,5 @@
+---
+---
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,109 +7,63 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bareun Food Compliance | Food Safety Consulting in New York</title>
 <meta name="description" content="Food safety consulting for small food manufacturers in New York: FSMA food safety plans, HACCP, SQF readiness, nutrition facts and label review, and facility-specific staff training. Consultation in Korean and English.">
-<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="alternate" hreflang="ko" href="https://bareunfood.com/">
-<link rel="alternate" hreflang="en" href="https://bareunfood.com/en/">
 <meta property="og:title" content="Bareun Food Compliance">
 <meta property="og:description" content="Food safety plans, HACCP, SQF readiness and staff training for small food manufacturers in New York.">
-<meta property="og:url" content="https://bareunfood.com/en/">
-<link rel="stylesheet" href="../assets/site.css">
-<script src="../assets/motion.js" defer></script>
+{% include head-common.html %}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="site">
-  <div class="wrap">
-    <a class="brand" href="#top" aria-label="Bareun Food Compliance home">
-      <span class="brand-mark" aria-hidden="true">B</span>
-      <span>Bareun Food Compliance<small lang="ko">바른 푸드 컴플라이언스</small></span>
-    </a>
-    <nav class="main" aria-label="Main">
-      <a href="services/">Services</a>
-      <a href="#process">How it works</a>
-      <a href="#about">About</a>
-      <a href="contact/">Contact</a>
-      <a href="news/">News</a>
-      <a class="lang" href="../" lang="ko" hreflang="ko">한국어</a>
-      <a class="nav-cta" href="contact/">Free consultation</a>
-    </nav>
-  </div>
-</header>
+{% include header.html %}
 
 <main id="main">
-  <section class="hero" id="top">
-    <div class="wrap hero-grid">
+  <section class="home-first" id="top" aria-labelledby="first-title">
+    <div class="wrap">
       <div>
-        <p class="eyebrow">Food safety consulting for small food manufacturers in New York</p>
-        <h1>Get ready for FDA inspections and retail buyer audits</h1>
-        <p class="lede">Food safety plans, HACCP, SQF readiness, nutrition facts and label review, and staff training built around your facility. Clear documents for inspectors, plain explanations for owners.</p>
-        <div class="actions">
-          <a class="btn btn-primary" href="contact/">Book a free 30-minute consultation</a>
-          <a class="btn btn-ghost" href="tel:+13479323693"><svg class="ico" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#i-phone"/></svg>Call (347) 932-3693</a>
-        </div>
-        <div class="trust">
-          <span>FSPCA Preventive Controls Qualified Individual (PCQI) training</span>
-          <span>Seafood HACCP trained</span>
-          <span>Hands-on SQF experience</span>
+        <h1 id="first-title">What are you worried about right now?</h1>
+        <p class="lede">Bareun Food Compliance helps Korean food plants and shops in New York get ready for inspections and buyer paperwork. Pick the line that fits.</p>
+        <ul class="checklist">
+          <li class="head" aria-hidden="true"><span></span><span>Concern</span><span>Where to start</span><span></span></li>
+          <li><a href="services/#s-inspection"><span class="box"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span class="what"><strong>An inspection notice came, or one is coming</strong><span>FDA, NY State Agriculture and Markets, NYC Health</span></span><span class="see">Inspection-day support</span><span class="go">View</span></a></li>
+          <li><a href="services/#s-plan"><span class="box"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span class="what"><strong>A buyer is asking for documents</strong><span>Food safety plan, supplier records, certification</span></span><span class="see">Food safety plan writing</span><span class="go">View</span></a></li>
+          <li><a href="services/#s-label"><span class="box"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span class="what"><strong>Not sure the label is right</strong><span>Nutrition facts, allergen statement, ingredient order</span></span><span class="see">Label review</span><span class="go">View</span></a></li>
+          <li><a href="services/#s-training"><span class="box"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span class="what"><strong>No staff training records</strong><span>Training in English and Korean, with signed records</span></span><span class="see">Staff training kit and videos</span><span class="go">View</span></a></li>
+          <li><a href="services/#s-gap"><span class="box"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span class="what"><strong>Preparing for certification</strong><span>SQF, HACCP</span></span><span class="see">Gap assessment</span><span class="go">View</span></a></li>
+        </ul>
+        <div class="after">
+          <a class="btn btn-primary" href="contact/">None of these, request a consultation</a>
+          <a class="link-strong" href="self-check/">Take the 5-minute self-check</a>
         </div>
       </div>
-      <svg class="hero-art" viewBox="0 0 440 380" role="img" aria-labelledby="hero-art-t" xmlns="http://www.w3.org/2000/svg">
-      <title id="hero-art-t">Illustration: a checklist being ticked off, a thermometer, and speech bubbles in Korean and English</title>
-      <circle cx="236" cy="196" r="164" fill="#e8f0ea"/>
-      <g class="art-board">
-      <rect x="140" y="72" width="184" height="252" rx="16" fill="#fff" stroke="#1f5b43" stroke-width="4"/>
-      <rect x="194" y="56" width="76" height="32" rx="9" fill="#1f5b43"/>
-      <circle cx="232" cy="72" r="5" fill="#fff"/>
-      <rect x="164" y="113" width="30" height="30" rx="7" fill="#e8f0ea" stroke="#1f5b43" stroke-width="3.5"/><path d="M212 124h86M212 136h54" stroke="#c9d3c9" stroke-width="6" stroke-linecap="round"/><path class="art-check art-c1" pathLength="1" d="M171 128l7 8 14-17" fill="none" stroke="#1f5b43" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="164" y="163" width="30" height="30" rx="7" fill="#e8f0ea" stroke="#1f5b43" stroke-width="3.5"/><path d="M212 174h86M212 186h54" stroke="#c9d3c9" stroke-width="6" stroke-linecap="round"/><path class="art-check art-c2" pathLength="1" d="M171 178l7 8 14-17" fill="none" stroke="#1f5b43" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="164" y="213" width="30" height="30" rx="7" fill="#e8f0ea" stroke="#1f5b43" stroke-width="3.5"/><path d="M212 224h86M212 236h54" stroke="#c9d3c9" stroke-width="6" stroke-linecap="round"/><path class="art-check art-c3" pathLength="1" d="M171 228l7 8 14-17" fill="none" stroke="#1f5b43" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="164" y="263" width="30" height="30" rx="7" fill="#e8f0ea" stroke="#1f5b43" stroke-width="3.5"/><path d="M212 274h86M212 286h54" stroke="#c9d3c9" stroke-width="6" stroke-linecap="round"/><path class="art-check art-c4" pathLength="1" d="M171 278l7 8 14-17" fill="none" stroke="#1f5b43" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-      </g>
-      <g class="art-thermo">
-      <rect x="358" y="104" width="30" height="156" rx="15" fill="#fff" stroke="#1f5b43" stroke-width="4"/>
-      <circle cx="373" cy="278" r="25" fill="#fff" stroke="#1f5b43" stroke-width="4"/>
-      <rect class="art-merc" x="367" y="196" width="12" height="82" rx="6" fill="#e0a43a"/>
-      <circle cx="373" cy="278" r="16" fill="#e0a43a"/>
-      <path d="M388 136h10M388 166h10M388 196h10M388 226h10" stroke="#1f5b43" stroke-width="3" stroke-linecap="round"/>
-      </g>
-      <g class="art-b1">
-      <path d="M40 98h76a16 16 0 0 1 16 16v28a16 16 0 0 1-16 16H74l-14 14v-14H40a16 16 0 0 1-16-16v-28a16 16 0 0 1 16-16z" fill="#1f5b43"/>
-      <text x="78" y="139" font-size="30" text-anchor="middle" fill="#fff">가</text>
-      </g>
-      <g class="art-b2">
-      <path d="M58 188h76a16 16 0 0 1 16 16v28a16 16 0 0 1-16 16h-20v14l-14-14H58a16 16 0 0 1-16-16v-28a16 16 0 0 1 16-16z" fill="#fff" stroke="#1f5b43" stroke-width="4" stroke-linejoin="round"/>
-      <text x="96" y="229" font-size="30" text-anchor="middle" fill="#1f5b43">A</text>
-      </g>
-      <path class="art-spark" d="M352 52l5 12 12 5-12 5-5 12-5-12-12-5 12-5z" fill="#e0a43a"/>
-      </svg>
+      <aside class="side-panel" aria-label="Deadlines and updates">
+        {%- assign now_s = site.time | date: '%s' | plus: 0 -%}{%- assign until_s = site.data.site.deadline.until | date: '%s' | plus: 0 -%}
+        {%- if now_s < until_s %}
+        <div class="panel steel" data-until="{{ site.data.site.deadline.until }}">
+          <h2>Next deadline</h2>
+          <p><span class="date">December 31, 2026</span><br>FDA food facility registration renewal. There is no fee.</p>
+          <p><a href="/guide/fda-registration-renewal/" lang="ko">Renewal steps (in Korean)</a></p>
+        </div>
+        {%- endif %}
+        <p class="side-note">We consult in English or Korean and prepare documents in the English inspectors read.</p>
+      </aside>
     </div>
   </section>
 
-  <section class="alt why" aria-labelledby="why-title">
-    <div class="wrap">
+  <section class="why" aria-labelledby="why-title">
+    <div class="wrap about">
       <div class="section-head">
         <h2 id="why-title">Built for owners, inspectors and the people on the floor</h2>
         <p>Regulations are written in English, many owners prefer Korean, and every facility works differently. We connect all three.</p>
       </div>
-      <div class="grid grid-3">
-        <div class="card">
-          <div class="card-top"><span class="pict" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#i-languages"/></svg></span><span class="num">01</span></div>
-          <h3>Consultation in Korean or English</h3>
-          <p>We explain FDA rules and certification requirements in the language you are most comfortable with: what to do, why, and in what order.</p>
-        </div>
-        <div class="card">
-          <div class="card-top"><span class="pict" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#i-file-check"/></svg></span><span class="num">02</span></div>
-          <h3>Documents inspectors can read</h3>
-          <p>Food safety plans and record forms are written in English for inspections and audits, with a Korean summary for owners when needed.</p>
-        </div>
-        <div class="card">
-          <div class="card-top"><span class="pict" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#i-graduation-cap"/></svg></span><span class="num">03</span></div>
-          <h3>Training built around your facility</h3>
-          <p>GMP, sanitation (SSOP), allergen and temperature control training in English and Korean, with signed training records ready for inspection.</p>
-        </div>
-      </div>
+      <ul class="creds">
+        <li><strong>Consultation in Korean or English</strong><span>We explain FDA rules and certification requirements in the language you are most comfortable with: what to do, why, and in what order.</span></li>
+        <li><strong>Documents inspectors can read</strong><span>Food safety plans and record forms are written in English for inspections and audits, with a Korean summary for owners when needed.</span></li>
+        <li><strong>Training built around your facility</strong><span>GMP, sanitation (SSOP), allergen and temperature control training in English and Korean, with signed training records ready for inspection.</span></li>
+      </ul>
     </div>
   </section>
 
-  <section id="services" aria-labelledby="services-title">
+  <section class="alt" id="services" aria-labelledby="services-title">
     <div class="wrap">
       <div class="section-head">
         <h2 id="services-title">Services</h2>
@@ -155,7 +111,7 @@
     </div>
   </section>
 
-  <section class="alt" id="process" aria-labelledby="process-title">
+  <section id="process" aria-labelledby="process-title">
     <div class="wrap">
       <div class="section-head">
         <h2 id="process-title">How it works</h2>
@@ -195,21 +151,14 @@
         <p>Call, text or email. We visit facilities in New York City and Long Island.</p>
       </div>
       <div class="contact-grid">
-        <div class="card"><span class="label"><svg class="ico" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#i-phone"/></svg>Phone and text</span><a href="tel:+13479323693">(347) 932-3693</a></div>
-        <div class="card"><span class="label"><svg class="ico" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#i-mail"/></svg>Email</span><a href="mailto:info@bareunfood.com">info@bareunfood.com</a></div>
-        <div class="card"><span class="label"><svg class="ico" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#i-languages"/></svg>Languages</span><p style="font-size:20px;font-weight:700;color:var(--ink)">English · <span lang="ko">한국어</span></p></div>
+        <div class="card"><span class="label"><svg class="ico" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#i-phone"/></svg>Phone and text</span><a href="tel:{{ site.data.site.phone_tel }}">{{ site.data.site.phone_display }}</a></div>
+        <div class="card"><span class="label"><svg class="ico" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#i-mail"/></svg>Email</span><a href="mailto:{{ site.data.site.email }}">{{ site.data.site.email }}</a></div>
+        <div class="card"><span class="label"><svg class="ico" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#i-languages"/></svg>Languages</span><p class="langs">English · <span lang="ko">한국어</span></p></div>
       </div>
     </div>
   </section>
 </main>
 
-<footer class="site">
-  <div class="wrap">
-    <p class="foot-links"><a href="privacy/">Privacy Notice</a> · <a href="ask/">Ask a free question</a> · <a href="qna/">Questions and answers</a> · <a href="self-check/">Online self-check</a></p>
-    <p><strong>Bareun Food Compliance</strong> · New York</p>
-    <p>Information on this website is general guidance, not legal advice. We are not affiliated with the FDA or any certification body and do not guarantee certification or inspection outcomes.</p>
-    <p>© 2026 Bareun Food Compliance</p>
-  </div>
-</footer>
+{% include footer.html %}
 </body>
 </html>

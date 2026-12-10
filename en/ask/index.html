@@ -1,3 +1,5 @@
+---
+---
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,44 +7,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ask Us a Question | Bareun Food Compliance</title>
 <meta name="description" content="Stuck on a food safety question? Send it to us. Our founder reads every one and answers by email, free of charge.">
-<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
-<link rel="canonical" href="https://bareunfood.com/en/ask/">
-<link rel="alternate" hreflang="ko" href="https://bareunfood.com/ask/">
-<link rel="alternate" hreflang="en" href="https://bareunfood.com/en/ask/">
-<link rel="alternate" hreflang="x-default" href="https://bareunfood.com/ask/">
 <meta property="og:title" content="Ask Us a Question | Bareun Food Compliance">
 <meta property="og:description" content="Send us your question and our founder will answer by email.">
-<meta property="og:url" content="https://bareunfood.com/en/ask/">
-<link rel="stylesheet" href="../../assets/site.css">
-<script src="../../assets/motion.js" defer></script>
+{% include head-common.html %}
 <link rel="stylesheet" href="../../assets/consult.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="site">
-  <div class="wrap">
-    <a class="brand" href="../" aria-label="Bareun Food Compliance home">
-      <span class="brand-mark" aria-hidden="true">B</span>
-      <span>Bareun Food Compliance<small lang="ko">바른 푸드 컴플라이언스</small></span>
-    </a>
-    <nav class="main" aria-label="Main">
-      <a href="../services/">Services</a>
-      <a href="../#process">How it works</a>
-      <a href="../#about">About</a>
-      <a href="../contact/">Contact</a>
-      <a href="../news/">News</a>
-      <a class="lang" href="../../ask/" lang="ko" hreflang="ko">한국어</a>
-      <a class="nav-cta" href="../contact/">Free consultation</a>
-    </nav>
-  </div>
-</header>
+{% include header.html %}
 
 <main id="main">
   <section class="page-head">
     <div class="wrap">
       <span class="pict" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#i-circle-help"/></svg></span>
-      <p class="eyebrow">Ask us a question, free</p>
       <h1>Tell us what you are stuck on</h1>
       <p class="lede">Inspections, supplier documents, labels, staff training: any food safety question is fine. Our founder reads every one and answers by email. There is no charge.</p>
     </div>
@@ -52,7 +30,7 @@
     <div class="wrap">
       <div class="ask-notes">
         <p><strong>Answers:</strong> by email, in the order we receive them. Questions that need some looking into can take a little longer.</p>
-        <p><strong>Urgent:</strong> if an inspector is on site or your inspection is tomorrow, call or text <a href="tel:+13479323693">(347) 932-3693</a> right away.</p>
+        <p><strong>Urgent:</strong> if an inspector is on site or your inspection is tomorrow, call or text <a href="tel:{{ site.data.site.phone_tel }}">{{ site.data.site.phone_display }}</a> right away.</p>
         <p><strong>Privacy:</strong> your question is not shown to anyone else. Only if you allow it below, our founder may edit it, remove your business name and anything that could identify you, and post it with the answer in our <a href="../qna/">Q&amp;A</a>.</p>
       </div>
 
@@ -60,8 +38,8 @@
             data-msg-wait="Please wait a moment and press again. The spam check has not finished yet."
             data-msg-sending="Sending…"
             data-msg-ok="Thank you, we have it. Our founder will read it and answer by email."
-            data-msg-fail="That did not go through. Please try again in a moment, or email info@bareunfood.com."
-            data-msg-not-ready="Online questions open soon. For now, please email info@bareunfood.com or call or text (347) 932-3693.">
+            data-msg-fail="That did not go through. Please try again in a moment, or email {{ site.data.site.email }}."
+            data-msg-not-ready="Online questions open soon. For now, please email {{ site.data.site.email }} or call or text {{ site.data.site.phone_display }}.">
         <input type="hidden" name="form_type" value="question">
         <input type="hidden" name="lang" value="en">
 
@@ -164,14 +142,7 @@
   </section>
 </main>
 
-<footer class="site">
-  <div class="wrap">
-    <p class="foot-links"><a href="../privacy/">Privacy Notice</a> · <a href="./" aria-current="page">Ask a free question</a> · <a href="../qna/">Questions and answers</a> · <a href="../self-check/">Online self-check</a></p>
-    <p><strong>Bareun Food Compliance</strong> · New York</p>
-    <p>Information on this website is general guidance, not legal advice. We are not affiliated with the FDA or any certification body and do not guarantee certification or inspection outcomes.</p>
-    <p>© 2026 Bareun Food Compliance</p>
-  </div>
-</footer>
+{% include footer.html %}
 <script src="../../assets/form-config.js"></script>
 <script src="../../assets/consult.js"></script>
 </body>

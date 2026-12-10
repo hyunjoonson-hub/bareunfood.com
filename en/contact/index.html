@@ -1,3 +1,5 @@
+---
+---
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,44 +7,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Request a Consultation | Bareun Food Compliance</title>
 <meta name="description" content="Tell us what you are worried about. We reach out within two business days, and the first 30-minute call is free. Consultations in Korean and English.">
-<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
-<link rel="canonical" href="https://bareunfood.com/en/contact/">
-<link rel="alternate" hreflang="ko" href="https://bareunfood.com/contact/">
-<link rel="alternate" hreflang="x-default" href="https://bareunfood.com/contact/">
-<link rel="alternate" hreflang="en" href="https://bareunfood.com/en/contact/">
 <meta property="og:title" content="Request a Consultation | Bareun Food Compliance">
 <meta property="og:description" content="Tell us what you are worried about. We reach out within two business days.">
-<meta property="og:url" content="https://bareunfood.com/en/contact/">
-<link rel="stylesheet" href="../../assets/site.css">
-<script src="../../assets/motion.js" defer></script>
+{% include head-common.html %}
 <link rel="stylesheet" href="../../assets/consult.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="site">
-  <div class="wrap">
-    <a class="brand" href="../" aria-label="Bareun Food Compliance home">
-      <span class="brand-mark" aria-hidden="true">B</span>
-      <span>Bareun Food Compliance<small lang="ko">바른 푸드 컴플라이언스</small></span>
-    </a>
-    <nav class="main" aria-label="Main">
-      <a href="../services/">Services</a>
-      <a href="../#process">How it works</a>
-      <a href="../#about">About</a>
-      <a href="./" aria-current="page">Contact</a>
-      <a href="../news/">News</a>
-      <a class="lang" href="../../contact/" lang="ko" hreflang="ko">한국어</a>
-      <a class="nav-cta" href="#consult-form">Free consultation</a>
-    </nav>
-  </div>
-</header>
+{% include header.html %}
 
 <main id="main">
   <section class="page-head">
     <div class="wrap">
       <span class="pict" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#i-messages-square"/></svg></span>
-      <p class="eyebrow">Request a consultation</p>
       <h1>What are you worried about?</h1>
       <p class="lede">You can pick just one. Our founder will contact you personally within two business days. The first 30-minute call is free, and we send a quote only when there is work to do.</p>
     </div>
@@ -53,7 +31,7 @@
       <div class="doors">
         <div class="card">
           <span class="label"><svg class="ico" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#i-phone"/></svg>Phone and text</span>
-          <a class="big" href="tel:+13479323693">(347) 932-3693</a>
+          <a class="big" href="tel:{{ site.data.site.phone_tel }}">{{ site.data.site.phone_display }}</a>
         </div>
         <!-- TODO: KakaoTalk channel. Replace this card with the line below once the company channel exists:
         <div class="card"><span class="label"><svg class="ico" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#i-message-circle"/></svg>KakaoTalk</span><a class="big" href="KAKAO_CHANNEL_URL">Message us on KakaoTalk</a></div>
@@ -64,7 +42,7 @@
         </div>
         <div class="card">
           <span class="label"><svg class="ico" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#i-mail"/></svg>Email</span>
-          <a class="big" href="mailto:info@bareunfood.com">info@bareunfood.com</a>
+          <a class="big" href="mailto:{{ site.data.site.email }}">{{ site.data.site.email }}</a>
         </div>
       </div>
 
@@ -74,11 +52,11 @@
             data-msg-wait="Please wait a moment and press again. The spam check has not finished yet."
             data-msg-sending="Sending…"
             data-msg-ok="Thank you, we have it. We will reach out within two business days."
-            data-msg-fail="That did not go through. Please try again in a moment, or call or text (347) 932-3693, or email info@bareunfood.com."
+            data-msg-fail="That did not go through. Please try again in a moment, or call or text {{ site.data.site.phone_display }}, or email {{ site.data.site.email }}."
             data-msg-need-contact="Please leave a phone number or an email so we can reach you."
             data-msg-need-phone="To hear from us by call, text or KakaoTalk, please leave a phone number."
             data-msg-need-email="To hear from us by email, please leave an email address."
-            data-msg-not-ready="Online requests open soon. For now, please call or text (347) 932-3693, or email info@bareunfood.com.">
+            data-msg-not-ready="Online requests open soon. For now, please call or text {{ site.data.site.phone_display }}, or email {{ site.data.site.email }}.">
         <input type="hidden" name="form_type" value="consultation">
         <input type="hidden" name="lang" value="en">
 
@@ -207,14 +185,7 @@
   </section>
 </main>
 
-<footer class="site">
-  <div class="wrap">
-    <p class="foot-links"><a href="../privacy/">Privacy Notice</a> · <a href="../ask/">Ask a free question</a> · <a href="../qna/">Questions and answers</a> · <a href="../self-check/">Online self-check</a></p>
-    <p><strong>Bareun Food Compliance</strong> · New York</p>
-    <p>Information on this website is general guidance, not legal advice. We are not affiliated with the FDA or any certification body and do not guarantee certification or inspection outcomes.</p>
-    <p>© 2026 Bareun Food Compliance</p>
-  </div>
-</footer>
+{% include footer.html %}
 <script src="../../assets/form-config.js"></script>
 <script src="../../assets/consult.js"></script>
 </body>

@@ -1,3 +1,5 @@
+---
+---
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -5,33 +7,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FDA 식품 시설 등록 갱신, 올해는 12월 31일까지 | 바른 푸드 컴플라이언스</title>
 <meta name="description" content="김치·반찬·떡 공장과 식품 창고는 FDA 식품 시설 등록을 2026년 12월 31일까지 갱신해야 합니다. 수수료는 없습니다. 대상인지 보는 법과 갱신하는 순서를 한국어로 정리했습니다.">
-<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
-<link rel="canonical" href="https://bareunfood.com/guide/fda-registration-renewal/">
 <meta property="og:title" content="FDA 식품 시설 등록 갱신, 올해는 12월 31일까지">
 <meta property="og:description" content="FDA 식품 시설 등록 갱신은 12월 31일까지, 수수료는 없습니다. 대상인지 보는 법과 갱신하는 순서를 한국어로 정리했습니다.">
-<meta property="og:url" content="https://bareunfood.com/guide/fda-registration-renewal/">
-<link rel="stylesheet" href="../../assets/site.css">
+{% include head-common.html %}
 <link rel="stylesheet" href="../../assets/guide.css">
 </head>
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
 
-<header class="site">
-  <div class="wrap">
-    <a class="brand" href="../../" aria-label="바른 푸드 컴플라이언스 처음으로">
-      <span class="brand-mark" aria-hidden="true">바</span>
-      <span>바른 푸드 컴플라이언스<small>Bareun Food Compliance</small></span>
-    </a>
-    <nav class="main" aria-label="주요 메뉴">
-      <a href="../../services/">서비스</a>
-      <a href="../../#process">진행 방식</a>
-      <a href="../../#about">소개</a>
-      <a href="../../contact/">상담 신청</a>
-      <a href="../../news/">소식</a>
-      <a class="nav-cta" href="../../self-check/">무료 자가진단</a>
-    </nav>
-  </div>
-</header>
+{% include header.html %}
 
 <main id="main" class="guide">
   <div class="guide-head">
@@ -116,8 +100,8 @@
         <p>던스 번호 확인부터 FDA 갱신 화면까지 한국어로 같이 봐 드립니다. 30분 상담은 무료입니다.</p>
         <p>저희는 FDA와 관련 없는 민간 업체이고, 갱신은 사장님이 직접 하셔도 됩니다.</p>
         <ul>
-          <li>전화·문자: <a href="tel:+13479323693">(347) 932-3693</a></li>
-          <li>이메일: <a href="mailto:info@bareunfood.com">info@bareunfood.com</a></li>
+          <li>전화·문자: <a href="tel:{{ site.data.site.phone_tel }}">{{ site.data.site.phone_display }}</a></li>
+          <li>이메일: <a href="mailto:{{ site.data.site.email }}">{{ site.data.site.email }}</a></li>
         </ul>
       </div>
     </div>
@@ -133,13 +117,6 @@
   </section>
 </main>
 
-<footer class="site">
-  <div class="wrap">
-    <p class="foot-links"><a href="../../privacy/">개인정보 안내</a> · <a href="../../ask/">무료로 질문하기</a> · <a href="../../qna/">질문과 답변</a> · <a href="../../self-check/">온라인 자가진단</a></p>
-    <p><strong>바른 푸드 컴플라이언스</strong> (Bareun Food Compliance) · New York</p>
-    <p>이 웹사이트의 내용은 일반적인 안내이며 법률 자문이 아닙니다. 저희는 FDA나 인증기관과 관련이 없으며, 인증 통과나 점검 결과를 보장하지 않습니다.</p>
-    <p>© 2026 Bareun Food Compliance</p>
-  </div>
-</footer>
+{% include footer.html %}
 </body>
 </html>

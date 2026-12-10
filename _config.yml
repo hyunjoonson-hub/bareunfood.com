@@ -5,3 +5,6 @@ exclude:
   - docs/
   - scripts/
   - README.md
+  - DESIGN.md
+
+timezone: America/New_York

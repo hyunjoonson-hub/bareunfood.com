@@ -1,3 +1,5 @@
+---
+---
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -5,43 +7,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>온라인 자가진단 | 바른 푸드 컴플라이언스</title>
 <meta name="description" content="FDA 점검관이 가장 먼저 보는 12가지로 우리 공장의 점검 준비 상태를 5분 만에 확인해 보세요. 점수와 먼저 챙길 3가지를 바로 알려 드립니다.">
-<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="canonical" href="https://bareunfood.com/self-check/">
-<link rel="alternate" hreflang="ko" href="https://bareunfood.com/self-check/">
-<link rel="alternate" hreflang="en" href="https://bareunfood.com/en/self-check/">
 <meta property="og:title" content="우리 공장, FDA 점검 준비됐을까요?">
 <meta property="og:description" content="FDA 점검관이 가장 먼저 보는 12가지로 우리 공장의 점검 준비 상태를 5분 만에 확인해 보세요. 점수와 먼저 챙길 3가지를 바로 알려 드립니다.">
-<meta property="og:url" content="https://bareunfood.com/self-check/">
-<link rel="stylesheet" href="../assets/site.css">
-<script src="../assets/motion.js" defer></script>
+{% include head-common.html %}
 <link rel="stylesheet" href="self-check.css">
 </head>
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
 
-<header class="site">
-  <div class="wrap">
-    <a class="brand" href="../" aria-label="바른 푸드 컴플라이언스 처음으로">
-      <span class="brand-mark" aria-hidden="true">바</span>
-      <span>바른 푸드 컴플라이언스<small>Bareun Food Compliance</small></span>
-    </a>
-    <nav class="main" aria-label="주요 메뉴">
-      <a href="../services/">서비스</a>
-      <a href="../#process">진행 방식</a>
-      <a href="../#about">소개</a>
-      <a href="../contact/">상담 신청</a>
-      <a href="../news/">소식</a>
-      <a class="lang" href="../en/self-check/" lang="en" hreflang="en">EN</a>
-      <a class="nav-cta" href="tel:+13479323693">전화 상담</a>
-    </nav>
-  </div>
-</header>
+{% include header.html %}
 
 <main id="main">
   <section class="sc-hero">
     <div class="wrap">
       <span class="pict" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#i-clipboard-check"/></svg></span>
-      <p class="eyebrow">무료 온라인 자가진단</p>
       <h1>우리 공장, FDA 점검 준비됐을까요?</h1>
       <p class="lede">점검관이 가장 먼저 확인하는 12가지만 골랐습니다. 5분이면 끝나고, 점수와 먼저 챙길 3가지를 바로 알려 드립니다.</p>
       <p class="sc-note"><strong>답하는 방법:</strong> 지금 바로 서류나 기록으로 보여 줄 수 있을 때만 “예”를 고르세요. 점검에서는 “하고 있어요”보다 “기록이 있어요”가 중요합니다. 점수는 이 화면 안에서만 계산되고, 아래에서 따로 신청하지 않으면 저희에게 보내지지 않습니다.</p>
@@ -236,7 +215,7 @@
         <div class="sc-request">
           <h3>결과 설명을 무료로 받아 보시겠어요? (선택)</h3>
           <p>원하시는 분만 적어 주세요. 결과를 함께 보고 무엇부터 할지 30분 무료 상담으로 정해 드립니다. 전화나 이메일 중 하나만 있으면 됩니다.</p>
-          <p class="sc-closed" id="sc-request-closed">온라인 신청은 준비 중입니다. 결과 설명을 원하시면 전화·문자 <a href="tel:+13479323693">(347) 932-3693</a> 이나 <a href="mailto:info@bareunfood.com">info@bareunfood.com</a> 으로 점수를 알려 주세요.</p>
+          <p class="sc-closed" id="sc-request-closed">온라인 신청은 준비 중입니다. 결과 설명을 원하시면 전화·문자 <a href="tel:{{ site.data.site.phone_tel }}">{{ site.data.site.phone_display }}</a> 이나 <a href="mailto:{{ site.data.site.email }}">{{ site.data.site.email }}</a> 으로 점수를 알려 주세요.</p>
           <form id="sc-request-form" novalidate hidden>
             <div class="sc-fields">
               <div class="sc-field"><label for="sc-business">업체 이름</label><input id="sc-business" name="business" type="text" maxlength="100" autocomplete="organization"></div>
@@ -277,15 +256,8 @@
   </section>
 </main>
 
-<footer class="site">
-  <div class="wrap">
-    <p class="foot-links"><a href="../privacy/">개인정보 안내</a> · <a href="../ask/">무료로 질문하기</a> · <a href="../qna/">질문과 답변</a> · <a href="./" aria-current="page">온라인 자가진단</a></p>
-    <p><strong>바른 푸드 컴플라이언스</strong> (Bareun Food Compliance) · New York</p>
-    <p>이 웹사이트의 내용은 일반적인 안내이며 법률 자문이 아닙니다. 저희는 FDA나 인증기관과 관련이 없으며, 인증 통과나 점검 결과를 보장하지 않습니다.</p>
-    <p>© 2026 Bareun Food Compliance</p>
-  </div>
-</footer>
+{% include footer.html %}
 <script src="../assets/form-config.js"></script>
-<script src="self-check.js"></script>
+<script data-phone="{{ site.data.site.phone_display }}" data-email="{{ site.data.site.email }}" src="self-check.js"></script>
 </body>
 </html>
