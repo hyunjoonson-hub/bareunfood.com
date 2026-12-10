@@ -379,3 +379,55 @@ section.alt .card .pict { background: var(--white); border: 1px solid var(--line
   .page-head { padding: var(--s4) 0 var(--s3); }
   .home-first { padding-top: var(--s4); }
 }
+
+/* ==========================================================================
+   알림 줄과 "지금 확인할 소식" (내용: _data/notices.yml)
+   ========================================================================== */
+.alertbar { display: block; background: var(--red); color: var(--white); text-decoration: none; }
+.alertbar .wrap { display: flex; align-items: center; gap: var(--s2); min-height: 56px; padding-top: var(--s1); padding-bottom: var(--s1); }
+.alertbar:hover, .alertbar:hover .alert-go { color: var(--white); }
+.alertbar:hover .alert-text strong { text-decoration: underline; }
+.alertbar:focus-visible { outline: 3px solid var(--orange); outline-offset: -3px; }
+.alert-text { flex: 1; font-size: var(--size-3); line-height: 1.4; }
+.alert-text strong { font-weight: 700; margin-right: var(--s1); }
+.alert-go { font-weight: 700; font-size: 15px; white-space: nowrap; border-bottom: 2px solid var(--white); }
+.tag { display: inline-block; font-size: 15px; font-weight: 700; line-height: 1.4; padding: 2px 10px; border-radius: 4px; white-space: nowrap; color: var(--green); background: var(--white); border: 1px solid var(--green); text-align: center; }
+.tag-recall { color: var(--red); border-color: var(--red); }
+.tag-due { color: var(--white); background: var(--red); border-color: var(--red); }
+.alertbar .tag { color: var(--red); background: var(--white); border-color: var(--white); }
+.alertbar .tag b:not(:empty)::before { content: " "; white-space: pre; }
+
+.board { padding: var(--s4) 0; background: var(--orange-soft); }
+.board-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s2); margin-bottom: var(--s2); }
+.board-head h2 { margin: 0; font-size: var(--size-2); }
+.board-head a { white-space: nowrap; }
+.board ul { list-style: none; margin: 0; padding: 0; border-top: var(--rule); background: var(--white); }
+.board li { border-bottom: 1px solid var(--line); }
+.board li > a { display: grid; grid-template-columns: 56px 120px minmax(0, 1fr) auto; gap: var(--s2); align-items: center; padding: var(--s2); color: var(--ink); text-decoration: none; }
+.board li > a:hover { background: var(--steel); }
+.board .when { font-size: 15px; color: var(--gray); }
+.board .is-due .when { color: var(--red); font-weight: 700; }
+.board .count { display: block; font-size: 23px; line-height: 1.25; }
+.board .count:empty { display: none; }
+.board .what strong { display: block; font-size: 18px; line-height: 1.4; }
+.board .what > span { display: block; font-size: 15px; line-height: 1.55; color: var(--gray); }
+.board .go { font-size: 15px; font-weight: 700; color: var(--green); border-bottom: 2px solid var(--orange); white-space: nowrap; }
+.home-first.no-side > .wrap { grid-template-columns: 1fr; }
+nav.main .has-new::after { content: ""; display: inline-block; width: 8px; height: 8px; margin-left: 4px; border-radius: 50%; background: var(--red); vertical-align: top; }
+@media (max-width: 640px) {
+  .alertbar .wrap { flex-wrap: wrap; justify-content: space-between; gap: 4px var(--s1); }
+  .alert-text { order: 3; flex: 1 0 100%; }
+  .alert-text strong { margin-right: 4px; }
+  .alert-text > span { font-size: 15px; white-space: nowrap; }
+  .alertbar + .topbar { display: none; } /* the language link is in the phone menu */
+  .board { padding: var(--s3) 0; }
+  .board li > a { grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 12px; padding: 12px var(--s2); }
+  .board .when { display: flex; align-items: baseline; gap: var(--s1); }
+  .board .count { display: inline; font-size: var(--size-3); white-space: nowrap; }
+  .board .count:not(:empty) + time { display: none; } /* the date is in the red bar above */
+  .board .what { grid-column: 1 / -1; order: 4; }
+  .board .what strong { font-size: var(--size-3); }
+  .board li:not(.is-due) .what > span { display: none; }
+  .board .go { font-size: var(--size-4); }
+}
+@media print { .alertbar { display: none; } }

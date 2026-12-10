@@ -54,6 +54,14 @@
     if (!isNaN(until) && Date.now() >= until) dls[i].hidden = true;
   }
 
+  // 2b. Days left, counted in New York dates: "22일 남음", "오늘 마감".
+  var ny = new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
+  var dues = doc.querySelectorAll('[data-due]');
+  for (var k = 0; k < dues.length; k++) {
+    var left = Math.round((Date.parse(dues[k].getAttribute('data-due')) - Date.parse(ny)) / 864e5);
+    if (left >= 0) dues[k].textContent = left === 0 ? '오늘' : left + '일 남음';
+  }
+
   // 3. Home checklist: tick the boxes once on first view.
   var list = doc.querySelector('.checklist');
   var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;

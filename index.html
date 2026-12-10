@@ -17,7 +17,9 @@
 {% include header.html %}
 
 <main id="main">
-  <section class="home-first" id="top" aria-labelledby="first-title">
+  {% include notice-board.html %}
+
+  <section class="home-first no-side" id="top" aria-labelledby="first-title">
     <div class="wrap">
       <div>
         <h1 id="first-title">걱정되는 일 하나만 고르세요</h1>
@@ -36,22 +38,6 @@
           <a href="assets/fda-self-check.pdf" download>종이로 하려면 자가진단표 PDF</a>
         </div>
       </div>
-      <aside class="side-panel" aria-label="마감과 새 안내">
-        {%- assign now_s = site.time | date: '%s' | plus: 0 -%}{%- assign until_s = site.data.site.deadline.until | date: '%s' | plus: 0 -%}
-        {%- if now_s < until_s %}
-        <div class="panel steel" data-until="{{ site.data.site.deadline.until }}">
-          <h2>다음 마감</h2>
-          <p><span class="date">2026년 12월 31일</span><br>FDA 식품 시설 등록 갱신. 수수료는 없습니다.</p>
-          <p><a href="guide/fda-registration-renewal/">갱신 순서 보기</a></p>
-        </div>
-        {%- endif %}
-        <div class="panel lined">
-          <h2>자료실 새 글</h2>
-          <p><a href="guide/fda-registration-renewal/"><strong>FDA 식품 시설 등록 갱신</strong></a></p>
-          <p class="small">2026년 12월 5일에 FDA 자료로 확인</p>
-        </div>
-        <p class="side-note">상담은 한국어로, 서류는 점검관이 읽는 영어로 준비합니다.</p>
-      </aside>
     </div>
   </section>
 

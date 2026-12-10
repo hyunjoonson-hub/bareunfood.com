@@ -1,0 +1,25 @@
+{%- comment -%} 첫 화면의 "지금 확인할 소식". 내용은 _data/notices.yml {%- endcomment -%}
+{%- assign now_n = site.time | date: '%s' | plus: 0 %}
+  <section class="board" id="news" aria-labelledby="board-title">
+    <div class="wrap">
+      <div class="board-head">
+        <h2 id="board-title">지금 확인할 소식</h2>
+        <a class="link-strong" href="/news/">소식 모두 보기</a>
+      </div>
+      <ul>
+        {%- for n in site.data.notices -%}
+        {%- assign end_n = n.until | date: '%s' | plus: 0 -%}
+        {%- if n.approved and now_n < end_n %}
+        <li data-until="{{ n.until }}"{% if n.due %} class="is-due"{% endif %}>
+          <a href="{{ n.url }}">
+            <span class="tag{% if n.due %} tag-due{% elsif n.kind == '회수' %} tag-recall{% endif %}">{{ n.kind }}</span>
+            <span class="when">{% if n.due %}<b class="count" data-due="{{ n.due }}"></b>{% endif %}<time datetime="{{ n.date }}">{{ n.date_text }}</time></span>
+            <span class="what"><strong>{{ n.title }}</strong><span>{{ n.todo }}</span></span>
+            <span class="go">{{ n.link }}</span>
+          </a>
+        </li>
+        {%- endif -%}
+        {%- endfor %}
+      </ul>
+    </div>
+  </section>

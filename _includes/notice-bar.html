@@ -1,0 +1,16 @@
+{%- comment -%} 모든 화면 맨 위 알림 한 줄. 내용은 _data/notices.yml {%- endcomment -%}
+{%- assign shown = false -%}
+{%- assign now_n = site.time | date: '%s' | plus: 0 -%}
+{%- for n in site.data.notices -%}
+{%- assign end_n = n.until | date: '%s' | plus: 0 -%}
+{%- if shown == false and n.approved and n.bar and now_n < end_n -%}
+{%- assign shown = true %}
+<a class="alertbar" href="{{ n.url }}" data-until="{{ n.until }}">
+  <span class="wrap">
+    <span class="tag tag-due">{{ n.kind }}<b data-due="{{ n.due }}"></b></span>
+    <span class="alert-text"><strong>{{ n.title }}</strong> <span>{{ n.bar_text }}</span></span>
+    <span class="alert-go">{{ n.link }}</span>
+  </span>
+</a>
+{%- endif -%}
+{%- endfor %}

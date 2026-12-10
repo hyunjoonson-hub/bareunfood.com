@@ -20,9 +20,10 @@
 {%- if other_found == 0 -%}{%- if en -%}{%- assign other_url = '/' -%}{%- else -%}{%- assign other_url = '/en/' -%}{%- endif -%}{%- endif -%}
 {%- assign now_s = site.time | date: '%s' | plus: 0 -%}
 {%- assign until_s = site.data.site.deadline.until | date: '%s' | plus: 0 -%}
+{%- unless en -%}{% include notice-bar.html %}{%- endunless %}
 <div class="topbar">
   <div class="wrap">
-    {%- if now_s < until_s %}
+    {%- if en and now_s < until_s %}
     <a class="deadline" href="{{ d.url }}" data-until="{{ site.data.site.deadline.until }}"><strong>{{ d.label }}</strong><span>{{ d.text }}</span></a>
     {%- else %}
     <span></span>
@@ -39,7 +40,7 @@
       {%- if en -%}
         {%- assign items = "services/|Services;self-check/|Self-check;faq/|Common questions;guide/|Guides;#about|About" | split: ';' -%}
       {%- else -%}
-        {%- assign items = "services/|서비스;self-check/|자가진단;faq/|자주 묻는 질문;guide/|자료실;#about|소개" | split: ';' -%}
+        {%- assign items = "services/|서비스;self-check/|자가진단;faq/|자주 묻는 질문;guide/|자료실;news/|소식;#about|소개" | split: ';' -%}
       {%- endif -%}
       {%- for it in items -%}
         {%- assign parts = it | split: '|' -%}
