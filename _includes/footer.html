@@ -11,8 +11,10 @@
         {%- assign items = "services/|서비스;self-check/|온라인 자가진단;faq/|자주 묻는 질문;guide/|자료실;ask/|무료 고민 상담;qna/|질문과 답변;contact/|상담 신청;changes/|고친 기록;privacy/|개인정보 안내" | split: ';' -%}
       {%- endif -%}
       {%- for it in items -%}
-        {%- assign parts = it | split: '|' -%}{%- assign href = base | append: parts[0] %}
+        {%- assign parts = it | split: '|' -%}{%- assign href = base | append: parts[0] -%}
+        {%- unless parts[0] == 'qna/' and site.data.site.qna_open == false %}
       <a href="{{ href }}"{% if page.url == href %} aria-current="page"{% endif %}>{{ parts[1] }}</a>
+      {%- endunless -%}
       {%- endfor %}
     </p>
     {%- if en %}
@@ -28,8 +30,11 @@
 <nav class="callbar" aria-label="{% if en %}Contact{% else %}연락{% endif %}">
   <a class="btn" href="tel:{{ site.data.site.phone_tel }}">{% if en %}Call{% else %}전화하기{% endif %}</a>
   {%- assign contact_url = base | append: 'contact/' -%}
+  {%- assign self_url = base | append: 'self-check/' -%}{%- assign ask_url = base | append: 'ask/' -%}
   {%- if page.url == contact_url %}
-  <a class="btn" href="mailto:{{ site.data.site.email }}">{% if en %}Email{% else %}이메일{% endif %}</a>
+  <a class="btn" href="sms:{{ site.data.site.phone_tel }}">{% if en %}Text{% else %}문자 보내기{% endif %}</a>
+  {%- elsif page.url == base or page.url == self_url or page.url == ask_url %}
+  <a class="btn" href="{{ contact_url }}">{% if en %}Consultation{% else %}상담 신청{% endif %}</a>
   {%- else %}
   <a class="btn btn-primary" href="{{ contact_url }}">{% if en %}Consultation{% else %}상담 신청{% endif %}</a>
   {%- endif %}

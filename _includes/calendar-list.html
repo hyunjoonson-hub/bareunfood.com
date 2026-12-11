@@ -1,0 +1,30 @@
+{%- comment -%}
+  Calendar rows from _data/calendar.yml, oldest first.
+  {% assign cal_limit = 3 %}{% include calendar-list.html %} shows the next dated rows only (no row already in force);
+  without cal_limit it shows every row. Rows past `until` are left out and also hide themselves in the browser.
+{%- endcomment -%}
+{%- assign now_c = site.time | date: '%s' | plus: 0 -%}
+{%- assign shown = 0 %}
+<ul class="cal">
+  {%- for c in site.data.calendar -%}
+  {%- assign live = true -%}
+  {%- if c.until -%}{%- assign until_c = c.until | date: '%s' | plus: 0 -%}{%- if now_c > until_c -%}{%- assign live = false -%}{%- endif -%}{%- endif -%}
+  {%- if cal_limit -%}{%- if c.status == 'now' -%}{%- assign live = false -%}{%- endif -%}{%- if shown == cal_limit -%}{%- assign live = false -%}{%- endif -%}{%- endif -%}
+  {%- assign state = c.status -%}
+  {%- assign start_c = c.start | date: '%s' | plus: 0 -%}
+  {%- if state == 'set' and start_c < now_c -%}{%- unless c.until -%}{%- assign state = 'now' -%}{%- endunless -%}{%- endif -%}
+  {%- if live %}
+  {%- assign shown = shown | plus: 1 %}
+  <li id="{{ c.id }}"{% if c.until %} data-until="{{ c.until }}"{% endif %}>
+    <p class="day"><time datetime="{{ c.start }}">{{ c.date_ko }}</time><span class="state state-{{ state }}"{% if state == 'set' %}{% unless c.until %} data-start="{{ c.start }}"{% endunless %}{% endif %}>{% if state == 'now' %}시행 중{% elsif state == 'set' %}날짜 확정{% else %}바뀔 수 있음{% endif %}</span></p>
+    <div>
+      <h3>{{ c.title_ko }}</h3>
+      <p class="who">{{ c.who_ko }}</p>
+      <p>{{ c.todo_ko }}</p>
+      <p class="src">{% if c.guide %}<a class="link-strong" href="{{ c.guide }}">안내 글 보기</a> {% endif %}<a href="{{ c.source_url }}" rel="noopener">{{ c.source_ko }}</a></p>
+    </div>
+  </li>
+  {%- endif -%}
+  {%- endfor %}
+</ul>
+{%- assign cal_limit = nil %}

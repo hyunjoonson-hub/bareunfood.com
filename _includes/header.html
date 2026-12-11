@@ -38,20 +38,22 @@
     <nav class="main" id="site-menu" aria-label="{% if en %}Main menu{% else %}주요 메뉴{% endif %}">
       <button class="menu-close" type="button">{% if en %}Close{% else %}닫기{% endif %}</button>
       {%- if en -%}
-        {%- assign items = "services/|Services;self-check/|Self-check;faq/|Common questions;guide/|Guides;#about|About" | split: ';' -%}
+        {%- assign items = "services/|Services;self-check/|Self-check;faq/|FAQ;guide/|Guides;#about|About" | split: ';' -%}
       {%- else -%}
         {%- assign items = "services/|서비스;self-check/|자가진단;faq/|자주 묻는 질문;guide/|자료실;news/|소식;#about|소개" | split: ';' -%}
       {%- endif -%}
       {%- for it in items -%}
         {%- assign parts = it | split: '|' -%}
-        {%- assign href = base | append: parts[0] %}
+        {%- assign href = base | append: parts[0] -%}
+        {%- unless parts[0] == 'news/' and site.data.site.news_open == false %}
       <a href="{{ href }}"{% if page.url == href %} aria-current="page"{% endif %}>{{ parts[1] }}</a>
+      {%- endunless -%}
       {%- endfor %}
       <a class="tel" href="tel:{{ site.data.site.phone_tel }}">{{ site.data.site.phone_display }}</a>
       {%- assign contact_url = base | append: 'contact/' %}
       {%- comment -%} One orange button per screen: home and contact have their own, so the header button stays quiet there. {%- endcomment -%}
       {%- if page.url == base or page.url == contact_url -%}{%- assign head_btn = 'btn' -%}{%- else -%}{%- assign head_btn = 'btn btn-primary' -%}{%- endif %}
-      <a class="{{ head_btn }}" href="{{ contact_url }}"{% if page.url == contact_url %} aria-current="page"{% endif %}>{% if en %}Request a consultation{% else %}상담 신청{% endif %}</a>
+      <a class="{{ head_btn }}" href="{{ contact_url }}"{% if page.url == contact_url %} aria-current="page"{% endif %}>{% if en %}Consultation{% else %}상담 신청{% endif %}</a>
       <a class="lang" href="{{ other_url }}" lang="{{ other_lang }}" hreflang="{{ other_lang }}">{{ other_label }}</a>
     </nav>
     <div class="scrim"></div>

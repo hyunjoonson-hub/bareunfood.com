@@ -104,7 +104,7 @@ header.site .wrap { display: flex; align-items: center; justify-content: space-b
 .brand small { font-weight: 400; font-size: var(--size-4); color: var(--gray); }
 .brand:hover { color: var(--ink); }
 nav.main { display: flex; align-items: center; gap: var(--s3); font-size: 15px; }
-nav.main a { color: var(--ink); text-decoration: none; }
+nav.main a { color: var(--ink); text-decoration: none; white-space: nowrap; }
 nav.main a:hover { color: var(--green); }
 nav.main a[aria-current="page"] { color: var(--green); font-weight: 700; }
 nav.main .tel { font-weight: 700; white-space: nowrap; }
@@ -116,7 +116,7 @@ nav.main .lang { display: none; }
 .menu-btn .bars i { display: block; height: 2px; background: currentColor; border-radius: 1px; }
 .scrim { display: none; }
 
-@media (max-width: 900px) {
+@media (max-width: 1120px) {
   .menu-btn { display: inline-flex; }
   nav.main { position: fixed; top: 0; right: 0; bottom: 0; width: min(320px, 86vw); flex-direction: column; align-items: stretch; gap: 0; background: var(--white); border-left: var(--rule); padding: var(--s6) var(--s3) var(--s3); transform: translateX(100%); visibility: hidden; z-index: 30; font-size: var(--size-3); overflow-y: auto; }
   nav.main a { padding: 12px 0; border-bottom: 1px solid var(--line); }
@@ -126,7 +126,7 @@ nav.main .lang { display: none; }
   .menu-close { display: inline-flex; position: absolute; top: var(--s2); right: var(--s2); }
   .scrim.is-open { display: block; position: fixed; inset: 0; background: rgba(20, 33, 28, .4); z-index: 25; }
 }
-@media (prefers-reduced-motion: no-preference) and (max-width: 900px) {
+@media (prefers-reduced-motion: no-preference) and (max-width: 1120px) {
   nav.main { transition: transform 280ms var(--ease-out), visibility 0s linear 280ms; }
   nav.main.is-open { transition: transform 280ms var(--ease-out), visibility 0s; }
 }
@@ -163,7 +163,7 @@ section.alt { background: var(--steel); }
 .section-head { max-width: var(--measure); margin-bottom: var(--s4); }
 .section-head h2 { font-size: var(--size-2); line-height: 1.35; letter-spacing: -0.01em; margin: 0 0 var(--s1); }
 .section-head p { color: var(--gray); margin: 0; }
-.eyebrow { font-size: var(--size-4); color: var(--gray); font-weight: 500; margin: 0 0 var(--s1); }
+.eyebrow { font-size: var(--size-4); color: var(--gray); font-weight: 400; margin: 0 0 var(--s1); }
 .lede { color: var(--gray); max-width: var(--measure); }
 
 .page-head { padding: var(--s5) 0 var(--s4); border-bottom: 1px solid var(--line); }
@@ -180,22 +180,14 @@ section.alt { background: var(--steel); }
 .card h3 { margin: 0 0 var(--s1); font-size: var(--size-3); line-height: 1.45; }
 .card p { margin: 0; color: var(--gray); }
 .card ul { margin: 12px 0 0; padding-left: 18px; color: var(--gray); }
-.card .tag { display: inline-block; font-size: var(--size-4); font-weight: 500; color: var(--green); background: var(--steel); border-radius: var(--radius); padding: 0 var(--s1); margin-bottom: 12px; }
+.card .tag { display: inline-block; font-size: var(--size-4); font-weight: 400; color: var(--green); background: var(--steel); border-radius: var(--radius); padding: 0 var(--s1); margin-bottom: 12px; }
 .card.soon { border-style: dashed; }
-
-/* Process: a real sequence, so it keeps its numbers */
-ol.steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--s2); counter-reset: s; }
-ol.steps li { counter-increment: s; border-top: var(--rule); padding-top: var(--s2); }
-ol.steps li::before { content: counter(s); display: block; font-weight: 700; color: var(--green); font-size: var(--size-4); margin-bottom: 4px; }
-ol.steps strong { display: block; margin-bottom: 4px; }
-ol.steps span { color: var(--gray); font-size: 15px; }
-ol.steps .free { color: var(--green); font-weight: 700; font-size: var(--size-4); }
-ol.steps .pict-s { display: none; }
-@media (max-width: 860px) { ol.steps { grid-template-columns: 1fr; } }
 
 /* About */
 .about { display: grid; grid-template-columns: 1.1fr 1fr; gap: var(--s5); align-items: start; }
 .about p { max-width: var(--measure); }
+.about .section-head { margin-bottom: 0; }
+.about > div > p:first-child { margin-top: 0; }
 @media (max-width: 860px) { .about { grid-template-columns: 1fr; gap: var(--s4); } }
 .creds { list-style: none; padding: 0; margin: 0; border-top: var(--rule); }
 .creds li { padding: var(--s2) 0; border-bottom: 1px solid var(--line); }
@@ -211,21 +203,13 @@ ol.steps .pict-s { display: none; }
 .cta-band .cta-ico { display: none; }
 @media (max-width: 860px) { .cta-band { grid-template-columns: 1fr; } }
 
-/* Contact */
-.contact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s3); }
-@media (max-width: 860px) { .contact-grid { grid-template-columns: 1fr; } }
-.contact-grid .card a { font-size: 20px; font-weight: 700; text-decoration: none; }
-.contact-grid .label { font-size: var(--size-4); color: var(--gray); font-weight: 500; margin-bottom: 4px; display: flex; align-items: center; gap: 6px; }
-.contact-grid .label .ico, .doors .label .ico { width: 16px; height: 16px; color: var(--green); }
-.contact-grid .langs { font-size: 20px; font-weight: 700; color: var(--ink); }
-
 /* ==========================================================================
    6. Home: checklist first screen
    ========================================================================== */
 .home-first { padding: var(--s5) 0 var(--s6); }
 .home-first > .wrap { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: var(--s5); align-items: start; }
 @media (max-width: 960px) { .home-first > .wrap { grid-template-columns: 1fr; } }
-.sheet-label { font-size: var(--size-4); color: var(--gray); font-weight: 500; margin: 0 0 var(--s1); }
+.sheet-label { font-size: var(--size-4); color: var(--gray); font-weight: 400; margin: 0 0 var(--s1); }
 .home-first h2 { font-size: var(--size-2); line-height: 1.35; letter-spacing: -0.01em; margin: 0 0 var(--s1); }
 .intro { padding: var(--s5) 0 var(--s4); }
 .intro h1 { font-size: var(--size-1); line-height: 1.25; letter-spacing: -0.02em; margin: 0 0 var(--s1); }
@@ -271,7 +255,7 @@ ol.steps .pict-s { display: none; }
 footer.site { padding: var(--s4) 0 var(--s5); border-top: var(--rule); color: var(--gray); font-size: var(--size-4); }
 footer.site p { margin: 0 0 var(--s1); max-width: 60em; }
 footer.site .foot-links { margin-bottom: var(--s2); display: flex; flex-wrap: wrap; gap: var(--s1) var(--s3); }
-footer.site .foot-links a { color: var(--ink); text-decoration: none; font-weight: 500; }
+footer.site .foot-links a { color: var(--ink); text-decoration: none; font-weight: 400; }
 footer.site .foot-links a:hover { color: var(--green); text-decoration: underline; }
 footer.site .foot-links a[aria-current="page"] { color: var(--gray); font-weight: 400; }
 
@@ -288,7 +272,6 @@ section.alt .card .pict { background: var(--white); border: 1px solid var(--line
 .page-head .pict, .sc-hero .pict, .policy > .pict { margin-bottom: var(--s2); }
 .sc-group h2 .pict { width: 32px; height: 32px; margin: 0 12px 0 0; vertical-align: middle; }
 .sc-group h2 .pict .ico { width: 20px; height: 20px; }
-.doors .label .ico { margin-right: 6px; vertical-align: -0.18em; }
 
 /* Training topics inside a card */
 .topics { list-style: none; padding: 0; margin: var(--s2) 0 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--s1); }
@@ -299,15 +282,7 @@ section.alt .card .pict { background: var(--white); border: 1px solid var(--line
 /* ==========================================================================
    9. Motion: one moment on load, plus motion that answers a press
    ========================================================================== */
-@keyframes bf-tick { 0% { opacity: 1; stroke-dasharray: 24; stroke-dashoffset: 24; } 30% { stroke-dashoffset: 0; } 80% { opacity: 1; stroke-dashoffset: 0; } 100% { opacity: 0; stroke-dasharray: 24; stroke-dashoffset: 0; } }
 @media (prefers-reduced-motion: no-preference) {
-  /* The checklist ticks its boxes once, top to bottom, then clears them for the visitor. Done within 2 seconds. */
-  .checklist.play li .box svg { animation: bf-tick 1100ms var(--ease-out) backwards; }
-  .checklist.play li:nth-child(2) .box svg { animation-delay: 150ms; }
-  .checklist.play li:nth-child(3) .box svg { animation-delay: 300ms; }
-  .checklist.play li:nth-child(4) .box svg { animation-delay: 450ms; }
-  .checklist.play li:nth-child(5) .box svg { animation-delay: 600ms; }
-  .checklist.play li:nth-child(6) .box svg { animation-delay: 750ms; }
   .checklist li > a, .btn { transition: background-color var(--motion-quick) var(--ease-out); }
 }
 
@@ -322,7 +297,7 @@ section.alt .card .pict { background: var(--white); border: 1px solid var(--line
    ========================================================================== */
 /* A short row of links to the parts of a long page */
 .jump { list-style: none; margin: 0 0 var(--s5); padding: 0; display: flex; flex-wrap: wrap; gap: var(--s1) var(--s3); font-size: var(--size-4); }
-.jump a { font-weight: 500; }
+.jump a { font-weight: 400; }
 
 /* Label and text pairs inside one item */
 .facts { display: grid; grid-template-columns: 9em minmax(0, 1fr); gap: var(--s1) var(--s3); margin: var(--s3) 0 0; max-width: var(--measure-wide); }
@@ -356,7 +331,10 @@ section.alt .card .pict { background: var(--white); border: 1px solid var(--line
 /* Home: service names with one line each */
 .svc-index { list-style: none; margin: 0; padding: 0; border-top: var(--rule); }
 .svc-index li { display: grid; grid-template-columns: 16em minmax(0, 1fr); gap: var(--s1) var(--s3); padding: var(--s2) 0; border-bottom: 1px solid var(--line); }
+.svc-index li { position: relative; }
+.svc-index li:hover { background: var(--steel); }
 .svc-index a { font-weight: 700; }
+.svc-index a::after { content: ""; position: absolute; inset: 0; }
 .svc-index span { color: var(--gray); }
 .svc-more { margin: var(--s3) 0 0; max-width: var(--measure); }
 .svc-more + p { margin: var(--s1) 0 0; }
@@ -376,8 +354,6 @@ section.alt .card .pict { background: var(--white); border: 1px solid var(--line
 .list-more + p { margin: var(--s2) 0 0; }
 
 /* Contact page: two ways to reach us once the KakaoTalk card is gone */
-.doors.doors-2 { grid-template-columns: repeat(2, 1fr); }
-@media (max-width: 860px) { .doors.doors-2 { grid-template-columns: 1fr; } }
 
 /* ==========================================================================
    11. Small phones
@@ -447,3 +423,98 @@ nav.main .has-new::after { content: ""; display: inline-block; width: 8px; heigh
   .board .go { font-size: var(--size-4); }
 }
 @media print { .alertbar { display: none; } }
+
+/* ==========================================================================
+   12. Process sheet: the one scene on the site. Boxes tick and the gauge rises as far as the visitor scrolls.
+   Without support, or with reduced motion, the finished sheet is simply there.
+   ========================================================================== */
+.proc { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: var(--s3); max-width: var(--measure-wide); }
+.proc ol { list-style: none; margin: 0; padding: 0; border-top: var(--rule); }
+.proc li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: var(--s2); padding: var(--s3) 0; border-bottom: 1px solid var(--line); }
+.proc li.last-free { border-bottom: 2px solid var(--green); padding-bottom: var(--s2); }
+.proc .box { width: 24px; height: 24px; margin-top: 2px; border: 2px solid var(--green); border-radius: 4px; display: grid; place-items: center; background: var(--white); }
+.proc .box svg { width: 15px; height: 15px; fill: none; stroke: var(--green); stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 24; }
+.proc p { margin: 4px 0 0; color: var(--gray); }
+.proc .free { margin-left: var(--s1); font-size: var(--size-4); font-weight: 700; color: var(--green); }
+.proc .free-line { margin-top: var(--s2); font-size: var(--size-4); font-weight: 700; color: var(--green); }
+.gauge { display: flex; flex-direction: column; align-items: center; padding: 0 0 var(--s1); }
+.gauge .end { font-size: var(--size-4); font-weight: 700; color: var(--gray); line-height: 1.3; text-align: center; }
+.gauge .tube { flex: 1; width: 16px; margin-top: var(--s1); border: 2px solid var(--green); border-bottom: 0; border-radius: 8px 8px 0 0; background: var(--white); overflow: hidden; display: flex; }
+.gauge .tube i { flex: 1; background: var(--green); transform-origin: bottom; }
+.gauge .bulb { width: 30px; height: 30px; margin: -3px 0 var(--s1); border-radius: 50%; background: var(--green); }
+@media (max-width: 640px) { .proc { grid-template-columns: 36px minmax(0, 1fr); gap: var(--s2); } }
+/* Away from the home page the sheet is plain: empty boxes, no gauge, so nothing looks finished */
+.proc:not(.proc-scene) { grid-template-columns: minmax(0, 1fr); }
+.proc:not(.proc-scene) .gauge, .proc:not(.proc-scene) .box svg { display: none; }
+@keyframes proc-rise { from { transform: scaleY(.04); } to { transform: none; } }
+@keyframes proc-tick { from { stroke-dashoffset: 24; } to { stroke-dashoffset: 0; } }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .proc-scene { view-timeline: --proc block; view-timeline-inset: 40% 60%; }
+    .proc-scene .tube i { animation: proc-rise linear both; animation-timeline: --proc; }
+    .proc-scene li { view-timeline: --row block; view-timeline-inset: 40% 60%; }
+    .proc-scene .box svg { animation: proc-tick linear both; animation-timeline: --row; animation-range: cover 0% cover 45%; }
+  }
+}
+@media print { .proc-scene .box svg, .proc-scene .tube i { animation: none; } }
+
+/* ==========================================================================
+   13. Ways to reach us: one ruled list, every row ends in what happens when pressed
+   ========================================================================== */
+.reach { list-style: none; margin: 0 0 var(--s4); padding: 0; border-top: var(--rule); max-width: var(--measure-wide); }
+.reach li { display: grid; grid-template-columns: 8em minmax(0, 1fr) auto; gap: var(--s1) var(--s2); align-items: center; padding: var(--s2) 0; border-bottom: 1px solid var(--line); }
+.reach .label { font-size: var(--size-4); color: var(--gray); }
+.reach .big { font-size: 20px; font-weight: 700; text-decoration: none; color: var(--ink); }
+.reach .do { display: flex; gap: var(--s1); }
+@media (max-width: 640px) { .reach li { grid-template-columns: 1fr; } .reach .do .btn { flex: 1; } }
+/* The same deadline is already in the red bar above: do not say it twice on a phone's first screen */
+@media (max-width: 640px) { .board .is-due { display: none; } }
+
+/* ==========================================================================
+   14. Regulation calendar
+   ========================================================================== */
+.cal { list-style: none; margin: 0; padding: 0; border-top: var(--rule); }
+.cal li { display: grid; grid-template-columns: 13em minmax(0, 1fr); gap: var(--s1) var(--s4); padding: var(--s3) 0; border-bottom: 1px solid var(--line); scroll-margin-top: var(--s2); }
+.cal h3 { margin: 0; font-size: var(--size-3); line-height: 1.45; }
+.cal p { margin: 4px 0 0; max-width: var(--measure); }
+.cal .day { margin: 0; font-weight: 700; }
+.cal .day time { display: block; }
+.cal .state { display: inline-block; margin-top: 4px; padding: 0 var(--s1); border-radius: var(--radius); border: 1px solid var(--line); font-size: var(--size-4); }
+.cal .state-now { background: var(--green); border-color: var(--green); color: var(--white); }
+.cal .state-set { border-color: var(--green); color: var(--green); }
+.cal .state-watch { border: 1px dashed var(--field); color: var(--gray); }
+.cal .who { color: var(--gray); font-size: var(--size-4); }
+.cal .src { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s3); margin-top: 12px; font-size: var(--size-4); }
+@media (max-width: 640px) {
+  .cal li { grid-template-columns: 1fr; }
+  .cal .day { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1); }
+  .cal .state { margin-top: 0; }
+}
+.list-title { font-size: var(--size-2); line-height: 1.35; margin: 0 0 var(--s3); }
+.rlist h3 { margin: 0; font-size: var(--size-3); }
+
+/* ==========================================================================
+   15. Document specimen on the home page: the English record and what it means in Korean
+   ========================================================================== */
+.spec { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: var(--s4) var(--s5); margin-top: var(--s4); align-items: start; }
+.spec .doc { border: 1px solid var(--field); border-top: 6px solid var(--ink); padding: var(--s3); background: var(--white); line-height: 1.5; }
+.spec .doc h3 { margin: 0; font-size: 20px; }
+.spec .doc dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px var(--s2); margin: var(--s2) 0; font-size: var(--size-4); }
+.spec .doc dt { color: var(--gray); }
+.spec .doc dd { margin: 0; }
+.spec table { width: 100%; border-collapse: collapse; font-size: var(--size-4); font-variant-numeric: tabular-nums; }
+.spec th, .spec td { text-align: left; vertical-align: top; padding: var(--s1) var(--s1) var(--s1) 0; border-top: 1px solid var(--line); }
+.spec th { color: var(--gray); }
+.spec .doc { overflow-wrap: normal; word-break: normal; }
+.spec td:not(:nth-child(3)), .spec th { white-space: nowrap; }
+.spec > div > h3 { margin: 0 0 var(--s2); font-size: var(--size-3); }
+.spec .doc > h3 { margin: 0; font-size: 20px; }
+.spec .over { color: var(--red); font-weight: 700; }
+.spec .mark { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--green); color: var(--white); font-size: var(--size-4); font-weight: 700; line-height: 1; }
+.spec .read { list-style: none; margin: 0; padding: 0; border-top: var(--rule); }
+.spec .read li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 12px; padding: var(--s2) 0; border-bottom: 1px solid var(--line); }
+.spec .read .mark { margin-top: 4px; }
+.spec .read strong { display: block; }
+.spec .read span span { color: var(--gray); }
+.spec .made-up { grid-column: 1 / -1; margin: 0; font-size: var(--size-4); color: var(--gray); }
+@media (max-width: 860px) { .spec { grid-template-columns: 1fr; } }

@@ -1,0 +1,10 @@
+{
+  // Cloudflare Workers settings. The build command makes _site; this file only says how to serve it.
+  "name": "bareunfood",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./_site",
+    // Without this a wrong address shows a blank page instead of 404.html.
+    "not_found_handling": "404-page"
+  }
+}

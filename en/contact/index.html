@@ -6,7 +6,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Request a Consultation | Bareun Food Compliance</title>
-<meta name="description" content="Pick what worries you and send it in. Our founder contacts you personally within two business days, and the first 30 minutes are free. Consultations in Korean or English.">
+<meta name="description" content="Call, text or email us in Korean or English. Our founder replies to texts and emails within two business days. The first 30 minutes are free.">
 <meta property="og:title" content="Request a consultation: the first 30 minutes are free">
 <meta property="og:description" content="Our founder contacts you personally within two business days. You get a quote only when there is work to do.">
 {% include head-common.html %}
@@ -20,7 +20,6 @@
 <main id="main">
   <section class="page-head">
     <div class="wrap">
-      <span class="pict" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#i-messages-square"/></svg></span>
       <h1>Request a consultation</h1>
       <p class="lede">{% if site.data.site.forms_open %}One worry is enough to start. Our founder will contact you personally within two business days. The first 30 minutes are free, and you get a quote only when there is work to do.{% else %}Call, text or email us. The first 30 minutes are free, and you get a quote only when there is work to do.{% endif %}</p>
     </div>
@@ -28,21 +27,10 @@
 
   <section aria-label="Ways to reach us and request form">
     <div class="wrap">
-      <p class="picked" hidden data-subject="Consultation: ">You chose: <strong></strong><br><span class="picked-tip">Tap the email address below. The service name will already be in the subject line.</span></p>
+      <p class="picked" hidden data-subject="Consultation: ">You chose: <strong></strong><br><span class="picked-tip">Press the text or email button below. The service name will already be filled in.</span></p>
       <div id="topic-names" hidden><span data-topic="gap" data-concern="other">Gap assessment</span><span data-topic="plan" data-concern="supplier_docs">Food safety plan writing</span><span data-topic="label" data-concern="label">Label review</span><span data-topic="mock" data-concern="inspection">Mock inspection</span><span data-topic="inspection" data-concern="inspection">Inspection-day support</span><span data-topic="training" data-concern="training">Staff training kit and videos</span><span data-topic="monthly" data-concern="other">Monthly support</span></div>
-      <div class="doors doors-2">
-        <div class="card">
-          <span class="label"><svg class="ico" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#i-phone"/></svg>Call or text</span>
-          <a class="big" href="tel:{{ site.data.site.phone_tel }}">{{ site.data.site.phone_display }}</a>
-        </div>
-        <!-- TODO: KakaoTalk channel. Replace this card with the line below once the company channel exists:
-        <div class="card"><span class="label"><svg class="ico" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#i-message-circle"/></svg>KakaoTalk</span><a class="big" href="KAKAO_CHANNEL_URL">Message us on KakaoTalk</a></div>
-        -->
-        <div class="card">
-          <span class="label"><svg class="ico" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#i-mail"/></svg>Email</span>
-          <a class="big" href="mailto:{{ site.data.site.email }}">{{ site.data.site.email }}</a>
-        </div>
-      </div>
+      {% include contact-list.html %}
+      <!-- KakaoTalk channel: add one more row to _includes/contact-list.html once the company channel exists. -->
 
       <p class="note-line" style="margin:0 0 24px">If you have just one question and do not need a consultation, send it through <a href="../ask/">Free question by email</a>. We answer by email.</p>
 
@@ -177,12 +165,7 @@
       <div class="section-head">
         <h2 id="next-title">What happens next</h2>
       </div>
-      <ol class="after-steps">
-        <li><strong>We get in touch</strong>Our founder contacts you personally within two business days.</li>
-        <li><strong>Free 30-minute consultation</strong>We hear where things stand, look at your self-check result if you have one, and sort out what is urgent.</li>
-        <li><strong>Quote</strong>If there is work to do, we send you a quote. If the consultation is all you need, that is fine too.</li>
-        <li><strong>Start</strong>We begin once you have seen the quote and decided.</li>
-      </ol>
+      {% include process.html %}
       <p class="note-line">If you have not done the self-check yet, the <a href="../self-check/">5-minute self-check</a> is a good place to start. To see what we do, visit <a href="../services/">Services</a>.</p>
     </div>
   </section>

@@ -1,0 +1,100 @@
+# 규정 달력. 자료실의 달력(_includes/calendar-list.html)이 이 파일을 쓴다. 날짜순으로 적는다.
+# status: now 이미 시행 중 / set 날짜 확정 / watch 바뀔 수 있음
+# until: 이 날부터 화면에서 숨는다. 시작한 뒤 계속되는 의무에는 쓰지 않는다. 시작일이 지나면 set은 저절로 "시행 중"으로 보인다.
+# guide: 자세한 안내 글이 있을 때만 적는다. 근거는 docs/facts-2026-12.md.
+- id: ny-allergen-label
+  start: "2026-11-12"
+  status: now
+  date_ko: "2026년 11월 12일부터"
+  title_ko: "뉴욕주, 매장에서 미리 포장해 파는 음식에 알레르기 표시"
+  who_ko: "만든 음식을 미리 포장해 그 자리에서 파는 반찬가게, 델리, 베이커리, 푸드트럭, 소매점"
+  todo_ko: "음식마다 알레르기 유발 성분 9가지가 들었는지 확인하고, 든 것을 포장이나 라벨에 적으세요. 가게가 작아도 지켜야 합니다."
+  source_url: "https://agriculture.ny.gov/allergen-law-guidance"
+  source_ko: "뉴욕주 농업시장부 안내 (영어)"
+  checked: "2026-12-10"
+  guide: "/guide/ny-allergen-label/"
+- id: fda-renewal-2026
+  start: "2026-12-31"
+  until: "2027-01-01"
+  status: set
+  date_ko: "2026년 12월 31일까지"
+  title_ko: "FDA(미국 식품의약국) 식품 시설 등록 갱신 마감"
+  who_ko: "FDA에 등록한 식품 공장과 창고"
+  todo_ko: "던스(DUNS) 번호가 있는지부터 확인하고 FDA 화면에서 갱신하세요. 수수료는 없습니다."
+  source_url: "https://www.fda.gov/food/hfp-constituent-updates/fda-reminds-food-facilities-biennial-renewal-requirements"
+  source_ko: "FDA 2년 갱신 안내 (영어)"
+  checked: "2026-12-10"
+  guide: "/guide/fda-registration-renewal/"
+- id: sqf-edition-10
+  start: "2027-01-01"
+  status: set
+  date_ko: "2027년 1월 1일부터"
+  title_ko: "SQF(식품 안전 인증 기준), 10판으로 심사 시작"
+  who_ko: "SQF 인증을 받았거나 준비하는 업체. 법이 아니라 민간 인증입니다."
+  todo_ko: "다음 심사 날짜를 확인하세요. 1월 1일 전에 받는 심사는 9판, 그날부터 받는 심사는 10판으로 합니다."
+  source_url: "https://www.sqfi.com/news/blog/view/sqfi-blog/2026/12/02/sqf-edition-10-earns-gfsi-recognition.-audits-begin-january-1--2027"
+  source_ko: "SQF 인증 운영 기관(SQFI) 발표 (영어)"
+  checked: "2026-12-10"
+- id: ca-ab418
+  start: "2027-01-01"
+  status: set
+  date_ko: "2027년 1월 1일부터"
+  title_ko: "캘리포니아주, 식품 첨가물 4가지 금지"
+  who_ko: "캘리포니아로 식품을 파는 업체만"
+  todo_ko: "원재료에 적색 3호(Red 3), 브롬산칼륨, 프로필파라벤, 브롬화 식물성 기름이 있는지 보세요. 하나라도 있으면 캘리포니아에서 팔 수 없습니다."
+  source_url: "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=HSC&sectionNum=109025"
+  source_ko: "캘리포니아 보건안전법 109025 (영어)"
+  checked: "2026-12-10"
+- id: nyc-allergy-notice
+  start: "2027-01-01"
+  status: set
+  date_ko: "2027년 1월부터 (며칠인지는 발표되지 않음)"
+  title_ko: "뉴욕시, 알레르기 안내문과 메뉴 문구가 없으면 벌금 통지서를 받을 수 있음"
+  who_ko: "뉴욕시의 식당과 케이터링 업체"
+  todo_ko: "직원이 보는 곳에 안내문을 붙이고 메뉴에 알레르기 문구를 넣으세요. 의무는 이미 시행 중이고, 벌금은 100달러입니다."
+  source_url: "https://www.nyc.gov/site/doh/business/food-operators/required-signs.page"
+  source_ko: "뉴욕시 보건국 안내 (영어)"
+  checked: "2026-12-10"
+  guide: "/guide/ny-allergen-label/"
+- id: fda-red-3
+  start: "2027-01-15"
+  status: set
+  date_ko: "2027년 1월 15일"
+  title_ko: "식품에 적색 3호(FD&C Red No. 3) 사용 금지"
+  who_ko: "식품이나 건강보조식품을 만드는 곳, 수입업체"
+  todo_ko: "사탕, 과자, 케이크 장식, 색소의 원재료에 Red 3가 있는지 보고, 있으면 공급업체에 Red 3를 뺀 제품으로 바뀌는지 물어보세요. 이날 전에 만든 제품은 그 뒤에도 시장에 남아 있을 수 있습니다."
+  source_url: "https://www.fda.gov/industry/color-additives/fdc-red-no-3"
+  source_ko: "FDA 적색 3호 안내 (영어)"
+  checked: "2026-12-10"
+- id: fda-healthy
+  start: "2028-02-25"
+  status: set
+  date_ko: "2028년 2월 25일"
+  title_ko: "포장에 \"healthy\"라고 쓰려면 새 기준에 맞아야 함"
+  who_ko: "포장에 \"healthy\"라는 말을 쓰는 제품만"
+  todo_ko: "이 말을 쓰는 제품이 있는지 보세요. 있으면 포장을 새로 인쇄하기 전에 새 기준에 맞는지 확인하세요."
+  source_url: "https://www.federalregister.gov/documents/2024/12/27/2024-29957/food-labeling-nutrient-content-claims-definition-of-term-healthy"
+  source_ko: "연방 관보 (영어)"
+  checked: "2026-12-10"
+- id: fsma-204
+  start: "2028-07-20"
+  status: watch
+  date_ko: "2028년 7월 20일 전에는 집행 안 함"
+  title_ko: "식품 추적 기록 규정 (FSMA 204)"
+  who_ko: "신선한 오이·고추·잎채소, 껍질째 파는 달걀, 생물이나 냉동 생선·새우, 굴처럼 FDA 목록에 있는 식품을 다루는 곳. 면제되는 곳도 있습니다."
+  todo_ko: "의회가 이날 전에는 집행하지 말라고 했고, FDA는 따르겠다고 했습니다. 우리가 다루는 식품이 목록에 있는지만 먼저 확인해 두세요."
+  source_url: "https://www.fda.gov/food/food-safety-modernization-act-fsma/fsma-final-rule-requirements-additional-traceability-records-certain-foods"
+  source_ko: "FDA 추적 기록 규정 안내 (영어)"
+  checked: "2026-12-10"
+- id: fda-renewal-2028
+  start: "2028-10-01"
+  until: "2029-01-01"
+  status: set
+  date_ko: "2028년 10월 1일~12월 31일"
+  title_ko: "FDA 식품 시설 등록, 다음 갱신 기간"
+  who_ko: "FDA에 등록한 식품 공장과 창고"
+  todo_ko: "짝수 해마다 이 기간에 갱신합니다. 그 전에 주소나 담당자가 바뀌면 60일 안에 등록을 고치세요."
+  source_url: "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-1/subpart-H"
+  source_ko: "연방 규정 21편 1부 H절 (영어)"
+  checked: "2026-12-10"
+  guide: "/guide/fda-registration-renewal/"
