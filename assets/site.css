@@ -100,7 +100,9 @@ h1, h2, h3 { font-weight: 700; color: var(--ink); }
 
 header.site { position: sticky; top: 0; z-index: 10; background: var(--white); border-bottom: var(--rule); }
 header.site .wrap { display: flex; align-items: center; justify-content: space-between; min-height: 64px; gap: var(--s2); }
-.brand { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 12px; text-decoration: none; color: var(--ink); font-weight: 700; font-size: 19px; line-height: 1.25; }
+.brand { display: flex; align-items: center; column-gap: 10px; text-decoration: none; color: var(--ink); font-weight: 700; font-size: 19px; line-height: 1.25; }
+.brand-mark { width: 30px; height: 30px; flex: none; }
+.brand-name { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 12px; }
 .brand small { font-weight: 400; font-size: var(--size-4); color: var(--gray); }
 .brand:hover { color: var(--ink); }
 nav.main { display: flex; align-items: center; gap: var(--s3); font-size: 15px; }
@@ -365,6 +367,7 @@ section.alt .card .pict { background: var(--white); border: 1px solid var(--line
   .brand small, .topbar .meta-text { display: none; }
   .topbar .meta { flex-shrink: 0; }
   .brand { font-size: 17px; }
+  .brand-mark { width: 26px; height: 26px; }
   .page-head { padding: var(--s4) 0 var(--s3); }
   .home-first { padding-top: var(--s4); }
   .intro { padding: var(--s3) 0; }
