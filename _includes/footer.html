@@ -4,7 +4,7 @@
 {%- if head4 == '/en/' -%}{%- assign en = true -%}{%- assign base = '/en/' -%}{%- else -%}{%- assign base = '/' -%}{%- endif -%}
 <footer class="site">
   <div class="wrap">
-    <p class="foot-links">
+    <nav class="foot-links" aria-label="{% if en %}Site pages{% else %}사이트 안내{% endif %}">
       {%- if en -%}
         {%- assign items = "services/|Services;self-check/|Online self-check;faq/|Common questions;guide/|Guides;ask/|Free question by email;qna/|Questions and answers;contact/|Request a consultation;changes/|Change log;privacy/|Privacy notice" | split: ';' -%}
       {%- else -%}
@@ -16,7 +16,7 @@
       <a href="{{ href }}"{% if page.url == href %} aria-current="page"{% endif %}>{{ parts[1] }}</a>
       {%- endunless -%}
       {%- endfor %}
-    </p>
+    </nav>
     {%- if en %}
     <p><strong>Bareun Food Compliance</strong> · New York · <a href="tel:{{ site.data.site.phone_tel }}">{{ site.data.site.phone_display }}</a> · <a href="mailto:{{ site.data.site.email }}">{{ site.data.site.email }}</a></p>
     <p>Everything on this site is general guidance, not legal advice. Bareun Food Compliance is a private business with no connection to the FDA or any certification body, and we do not guarantee certification or inspection results.</p>
@@ -39,4 +39,4 @@
   <a class="btn btn-primary" href="{{ contact_url }}">{% if en %}Consultation{% else %}상담 신청{% endif %}</a>
   {%- endif %}
 </nav>
-<script src="/assets/site.js" defer></script>
+<script src="/assets/site.js?v={{ site.time | date: '%s' }}" defer></script>

@@ -1,5 +1,9 @@
 # GitHub Pages: files that should not be published as web pages.
 # (Form code, notes and the news script stay in the repository but are not served.)
+# _headers (security headers and cache rules for Cloudflare) starts with "_", which Jekyll skips by default.
+include:
+  - _headers
+
 exclude:
   - apps-script/
   - docs/

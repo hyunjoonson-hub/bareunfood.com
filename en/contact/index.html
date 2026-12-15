@@ -10,7 +10,7 @@
 <meta property="og:title" content="Request a consultation: the first 30 minutes are free">
 <meta property="og:description" content="Our founder contacts you personally within two business days. You get a quote only when there is work to do.">
 {% include head-common.html %}
-<link rel="stylesheet" href="../../assets/consult.css">
+<link rel="stylesheet" href="../../assets/consult.css?v={{ site.time | date: '%s' }}">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -172,7 +172,7 @@
 </main>
 
 {% include footer.html %}
-<script src="../../assets/form-config.js"></script>
-<script src="../../assets/consult.js"></script>
+<script src="../../assets/form-config.js?v={{ site.time | date: '%s' }}"></script>
+<script src="../../assets/consult.js?v={{ site.time | date: '%s' }}"></script>
 </body>
 </html>
