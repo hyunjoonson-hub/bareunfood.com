@@ -523,3 +523,17 @@ nav.main .has-new::after { content: ""; display: inline-block; width: 8px; heigh
 .spec .read span span { color: var(--gray); }
 .spec .made-up { grid-column: 1 / -1; margin: 0; font-size: var(--size-4); color: var(--gray); }
 @media (max-width: 860px) { .spec { grid-template-columns: 1fr; } }
+/* Sample work page: wide documents stack above their explanation */
+.spec.wide { grid-template-columns: 1fr; }
+.spec.wide > div:not(.doc) { max-width: var(--measure-wide); }
+.spec.wide td, .spec.wide th { white-space: normal; }
+.spec.wide tbody th { color: var(--ink); font-weight: 700; }
+.spec .scroll { overflow-x: auto; }
+.spec .scroll:focus-visible { outline-offset: 4px; }
+.spec.wide table { min-width: 720px; }
+.spec .label-cap { margin: var(--s3) 0 var(--s1); font-size: var(--size-4); font-weight: 700; color: var(--gray); }
+.spec .sample-label { border: 2px solid var(--ink); border-radius: var(--radius); padding: var(--s2); max-width: 32em; font-size: var(--size-4); text-transform: none; }
+.spec .sample-label p { margin: 0 0 var(--s1); }
+.spec .sample-label p:last-child { margin: 0; }
+.spec .sample-label .name { font-size: var(--size-3); font-weight: 700; }
+
