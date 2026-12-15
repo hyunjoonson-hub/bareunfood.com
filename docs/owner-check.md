@@ -45,6 +45,7 @@
 |---|---|---|---|
 | 17 | `changes/index.html`, `en/changes/index.html` | "2026년 12월 6일 사이트를 열었습니다." 등 두 줄 | 이 작업을 합치는 날(사이트를 실제로 연 날)로 날짜를 맞춤 |
 | 18 | `privacy/index.html`, `en/privacy/index.html` | "최종 수정일: 2026년 12월 6일" / "Last updated: December 6, 2026" | 합치는 날로 맞춤 |
+| 18-1 | `_data/guides.yml` (세 줄), `guide/food-safety-plan-who-needs/index.html`, `guide/ny-allergen-label/index.html` (맨 위 `updated`) | `updated: "2027-01-01" # 합치는 날로 맞춥니다` 다섯 곳. 1월 갱신 문구 변경 요청(#14)에서 생김 | #14를 1월 1일이 아닌 날 합치면 다섯 곳 모두 그날로 맞춤. 검색 엔진에 알리는 고친 날짜가 됨 |
 
 ## 3. 참고로 볼 것 (사실 확인 메모에서 옮김, 고치지 않음)
 
