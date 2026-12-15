@@ -1,0 +1,49 @@
+{%- comment -%} Sample gap assessment table for /examples/ and /en/examples/. Same made-up plant as specimen.html.
+  The English document is the same on both pages; the explanation follows the page language.
+  Fact-checked against the rule text on 2026-12-15 (see the thread notes). {%- endcomment -%}
+{%- assign en = false -%}
+{%- assign head4 = page.url | slice: 0, 4 -%}
+{%- if head4 == '/en/' -%}{%- assign en = true -%}{%- endif %}
+<div class="spec wide">
+  <div class="doc" lang="en">
+    <h3>Gap Assessment Results</h3>
+    <dl>
+      <dt>Plant</dt><dd>Example Kimchi Plant (made-up name)</dd>
+      <dt>Products</dt><dd>Napa cabbage kimchi, radish kimchi, seasoned side dishes</dd>
+      <dt>Rule checked</dt><dd>21 CFR Part 117, Current Good Manufacturing Practice, Hazard Analysis, and Risk-Based Preventive Controls for Human Food</dd>
+      <dt>Qualified facility?</dt><dd>No (checked against 21 CFR 117.3)</dd>
+      <dt>Visit date</dt><dd>11/17/2026</dd>
+    </dl>
+    <div class="scroll" role="region" aria-label="{% if en %}Gap assessment table (scrolls sideways){% else %}갭 진단 결과표 (옆으로 밀어 보기){% endif %}" tabindex="0">
+    <table>
+      <thead><tr><th scope="col">Area</th><th scope="col">What the rule asks</th><th scope="col">What we found</th><th scope="col">What to do</th><th scope="col">Priority</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Food safety plan</th><td>A written food safety plan, including a written hazard analysis for each product. 21 CFR 117.126(a)(1), (b); 117.130 <b class="mark">1</b></td><td>No written plan. Steps are known by the owner and staff but not written down. No hazard analysis.</td><td>Write the hazard analysis for each product first, then the food safety plan built on it.</td><td>Fix first</td></tr>
+        <tr><th scope="row">Person who prepares the plan</th><td>The plan is prepared, or its preparation overseen, by a preventive controls qualified individual (PCQI), with training records. 21 CFR 117.126(a)(2); 117.180</td><td>No one at the plant has PCQI training. No one is named in charge of the plan.</td><td>Have a PCQI prepare or oversee the plan. Name that person in the plan and keep the training certificate on file.</td><td>Fix first</td></tr>
+        <tr><th scope="row">Cooler temperature records</th><td>Monitoring records with the actual reading, the date and time, and the initials of the person who took it. 21 CFR 117.145; 117.305</td><td>Cooler No. 1 log has blank days in the last two weeks. Most entries say "OK" instead of a temperature. No initials. <b class="mark">2</b></td><td>Write the actual reading each time, with the time and initials. Fill it in at each check, not at the end of the day.</td><td>Fix first</td></tr>
+        <tr><th scope="row">Allergen labeling</th><td>Labels declare each major food allergen, naming the species of fish and crustacean shellfish. 21 U.S.C. 343(w); allergen controls include label checks, 21 CFR 117.135(c)(2)(ii)</td><td>Kimchi labels list fish sauce and salted shrimp but do not declare anchovy (fish) or shrimp (crustacean shellfish). No label check before packing.</td><td>Correct the labels (see the separate label fix list). <b class="mark">4</b> Add a label check to the start of each packing run.</td><td>Fix first</td></tr>
+        <tr><th scope="row">Supplier approval</th><td>If the hazard analysis finds a hazard that a supplier controls before the ingredient arrives, approve suppliers in writing and follow written receiving procedures. 21 CFR 117.405; 117.410(d); 117.420</td><td>No list of approved suppliers. Ingredients are bought from whichever supplier has stock.</td><td>Decide after the hazard analysis whether any ingredient needs this. If so, approve and list those suppliers and write how deliveries are received.</td><td>After the hazard analysis <b class="mark">3</b></td></tr>
+        <tr><th scope="row">Staff training records</th><td>Everyone who handles food is trained in food hygiene and food safety, including employee health and personal hygiene, and the training is recorded. 21 CFR 117.4(b)(2), (d)</td><td>New staff are shown the job on the first day. No training records.</td><td>Train each person and keep a sign-in sheet with the date, topic, trainer and each person's signature.</td><td>Fix next</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+  <div>
+    <h3>{% if en %}How we explain it{% else %}사장님께는 이렇게 설명해 드립니다{% endif %}</h3>
+    <ol class="read">
+      {%- if en %}
+      <li><b class="mark" aria-hidden="true">1</b><span><strong>Each row names the rule.</strong> <span>The reason to do something is the rule itself, not our opinion. If an inspector asks about it, you can look up that section together.</span></span></li>
+      <li><b class="mark" aria-hidden="true">2</b><span><strong>"What we found" lists only what we actually saw.</strong> <span>If the log said "OK," that is what we write. No guesses. That way you know ahead of time what an inspector would see in the same records.</span></span></li>
+      <li><b class="mark" aria-hidden="true">3</b><span><strong>The order has a reason.</strong> <span>Whether you need a supplier program depends on the hazard analysis (finding the hazards in each product). So that row says "After the hazard analysis," not "Fix first."</span></span></li>
+      <li><b class="mark" aria-hidden="true">4</b><span><strong>Bigger fixes get their own document.</strong> <span>Labels are one of them. The table only points to the label fix list, and we write up the fixes for each label separately, as in the example below.</span></span></li>
+      {%- else %}
+      <li><b class="mark" aria-hidden="true">1</b><span><strong>줄마다 규정 조항을 붙입니다.</strong> <span>왜 해야 하는지를 대표의 의견이 아니라 규정 원문으로 보여 드립니다. 점검관이 같은 것을 물으면 그 조항을 점검관과 함께 찾아보시면 됩니다.</span></span></li>
+      <li><b class="mark" aria-hidden="true">2</b><span><strong>"What we found" 칸에는 저희가 실제로 본 것만 적습니다.</strong> <span>기록지에 "OK"만 적혀 있었다면 그대로 적고, 짐작한 것은 적지 않습니다. 그래서 점검관이 같은 서류에서 무엇을 보게 될지 미리 아실 수 있습니다.</span></span></li>
+      <li><b class="mark" aria-hidden="true">3</b><span><strong>순서에는 이유가 있습니다.</strong> <span>공급업체 관리가 필요한지는 위해요소 분석(제품마다 어떤 위험이 있는지 찾는 일)을 해 봐야 알 수 있습니다. 그래서 이 줄의 순서는 "Fix first"가 아니라 "After the hazard analysis"입니다.</span></span></li>
+      <li><b class="mark" aria-hidden="true">4</b><span><strong>손볼 것이 많은 일은 따로 서류로 드립니다.</strong> <span>라벨이 그렇습니다. 이 표에는 "라벨 고칠 목록을 보라"고만 적고, 고칠 곳은 아래 예시처럼 라벨마다 따로 정리합니다.</span></span></li>
+      {%- endif %}
+    </ol>
+  </div>
+  {%- capture r %}https://www.ecfr.gov/current/title-21/section-{% endcapture %}
+  <p class="made-up">{% if en %}This example is made up to show the idea. The plant and what we found are not real. It is the same made-up plant as the temperature log on our home page. Doing everything on this table does not decide how an inspection turns out. Basis: 21 CFR <a href="{{ r }}117.126" rel="noopener">117.126</a> (food safety plan), <a href="{{ r }}117.130" rel="noopener">117.130</a> (hazard analysis), <a href="{{ r }}117.180" rel="noopener">117.180</a> (preventive controls qualified individual), <a href="{{ r }}117.145" rel="noopener">117.145</a> and <a href="{{ r }}117.305" rel="noopener">117.305</a> (records), <a href="{{ r }}117.135" rel="noopener">117.135</a> (allergen controls), <a href="{{ r }}117.405" rel="noopener">117.405</a> to <a href="{{ r }}117.420" rel="noopener">117.420</a> (supplier program), <a href="{{ r }}117.4" rel="noopener">117.4</a> (training), and <a href="https://www.fda.gov/industry/fda-basics-industry/do-allergen-labeling-requirements-fdc-act-provide-specific-direction-declaring-presence-ingredients" rel="noopener">21 U.S.C. 343(w)</a> (allergen labeling).{% else %}설명을 위해 지어낸 예시입니다. 공장 이름과 찾은 내용은 실제 것이 아닙니다. 홈 화면의 온도 기록지에 나오는 공장과 같은 공장입니다. 표에 적힌 일을 다 해도 점검 결과가 정해지는 것은 아닙니다. 근거: 연방 규정 21편 <a href="{{ r }}117.126" rel="noopener">117.126</a>(식품안전계획), <a href="{{ r }}117.130" rel="noopener">117.130</a>(위해요소 분석), <a href="{{ r }}117.180" rel="noopener">117.180</a>(예방통제 자격자), <a href="{{ r }}117.145" rel="noopener">117.145</a>·<a href="{{ r }}117.305" rel="noopener">117.305</a>(기록), <a href="{{ r }}117.135" rel="noopener">117.135</a>(알레르기 관리), <a href="{{ r }}117.405" rel="noopener">117.405</a>~<a href="{{ r }}117.420" rel="noopener">117.420</a>(공급업체 관리), <a href="{{ r }}117.4" rel="noopener">117.4</a>(직원 교육), 연방 식품·의약품·화장품법 403(w)(<a href="https://www.fda.gov/industry/fda-basics-industry/do-allergen-labeling-requirements-fdc-act-provide-specific-direction-declaring-presence-ingredients" rel="noopener">21 U.S.C. 343(w)</a>, 알레르기 표시){% endif %}</p>
+</div>

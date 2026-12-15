@@ -1,0 +1,73 @@
+---
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accessibility | Bareun Food Compliance</title>
+<meta name="description" content="What we have done so everyone can use this site, where it still falls short, and how to tell us about a problem.">
+<meta property="og:title" content="Accessibility">
+<meta property="og:description" content="What we have done, where the site falls short, and how to tell us">
+{% include head-common.html %}
+<style>
+  .policy { max-width: 46em; }
+  .policy h1 { font-size: var(--size-1); letter-spacing: -0.02em; line-height: 1.25; margin: 0 0 8px; }
+  .policy .updated { color: var(--muted); font-size: 15px; margin: 0 0 32px; }
+  .policy h2 { font-size: 21px; letter-spacing: -0.01em; margin: 40px 0 10px; }
+  .policy p, .policy li { color: var(--ink); }
+  .policy ul { padding-left: 20px; }
+  .policy li { margin-bottom: 6px; }
+  .policy .summary { background: var(--accent-soft); border-radius: var(--radius); padding: 20px 24px; }
+  .policy .summary p { margin: 0 0 6px; }
+  .policy .summary p:last-child { margin: 0; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+{% include header.html %}
+
+<main id="main">
+  <section>
+    <div class="wrap policy">
+      <h1>Accessibility</h1>
+      <!-- 합치는 날: 최종 수정일을 이 작업을 합치는 날로 맞춥니다. -->
+      <p class="updated">Last updated: December 15, 2026</p>
+      <p>We want this site to work for people who have trouble seeing the screen or using a mouse. Here is what we have done and where the site still falls short.</p>
+
+      <h2>The standard we aim for</h2>
+      {% comment %}대표 확인: 외부 접근성 점검을 받은 적이 없는지. 받은 적이 있으면 둘째 문장을 고칩니다.{% endcomment %}
+      <p>We aim to meet level AA of WCAG 2.1 (the Web Content Accessibility Guidelines), the international standard for web accessibility. No outside organization has checked that every page meets it.</p>
+
+      <h2>What we have done</h2>
+      <ul>
+        <li><strong>Text color:</strong> We do not use faint text. Body text and smaller notes are all dark enough against the background to meet the standard.</li>
+        <li><strong>Text size:</strong> Even the smallest text on the site is at least 14 pixels.</li>
+        <li><strong>Keyboard:</strong> You can move through links, buttons and form fields with the Tab key, without a mouse, and a thick outline (green on most of the page) shows where you are. Each page starts with a "Skip to content" link.</li>
+        <li><strong>Screen readers:</strong> Every picture comes with a written name, and pictures that are only decoration are hidden from screen readers. Menus and lists are labeled so you can tell what they are.</li>
+        <li><strong>Reduced motion:</strong> If you turn on "reduce motion" on your phone or computer, nothing on this site moves. All content is still there without the motion.</li>
+        <li><strong>No add-on accessibility tool:</strong> We do not add an outside tool that sits on top of the page to change text size or colors. We fix the pages themselves instead.</li>
+      </ul>
+
+      <h2>Where the site falls short</h2>
+      <ul>
+        <li><strong>Printable self-check PDF:</strong> It is built with structure for screen readers, but we have not tested it with a screen reader. The same questions are in the <a href="../self-check/">online self-check</a>.</li>
+        <li><strong>Spam check on forms:</strong> The consultation, question and self-check result forms use a spam check run by a company called Cloudflare. It is an outside service we cannot change. If it stops you, call, text or email us instead (below).</li>
+        <li><strong>Other websites:</strong> We link to outside sites such as the FDA, New York State and the federal rules. We cannot change how those sites work.</li>
+      </ul>
+
+      <h2>Tell us about a problem</h2>
+      <p>If something on this site is hard to use, please let us know. Our founder replies to texts and emails within two business days.</p>
+      <ul>
+        <li>Phone and text: <a href="tel:{{ site.data.site.phone_tel }}">{{ site.data.site.phone_display }}</a></li>
+        <li>Email: <a href="mailto:{{ site.data.site.email }}">{{ site.data.site.email }}</a></li>
+      </ul>
+      <p>It helps to tell us which page, what you were trying to do, and what device and software you were using. If you need what is on that page, tell us how you would like to receive it.</p>
+    </div>
+  </section>
+</main>
+
+{% include footer.html %}
+</body>
+</html>
