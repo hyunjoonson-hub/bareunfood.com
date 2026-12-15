@@ -10,7 +10,7 @@
 <meta property="og:title" content="무료 고민 상담: 적어 보내면 대표가 이메일로 답합니다">
 <meta property="og:description" content="점검, 납품 서류, 라벨, 직원 교육 등 식품 안전 일이면 무엇이든 괜찮습니다.">
 {% include head-common.html %}
-<link rel="stylesheet" href="../assets/consult.css">
+<link rel="stylesheet" href="../assets/consult.css?v={{ site.time | date: '%s' }}">
 </head>
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -147,7 +147,7 @@
 </main>
 
 {% include footer.html %}
-<script src="../assets/form-config.js"></script>
-<script src="../assets/consult.js"></script>
+<script src="../assets/form-config.js?v={{ site.time | date: '%s' }}"></script>
+<script src="../assets/consult.js?v={{ site.time | date: '%s' }}"></script>
 </body>
 </html>

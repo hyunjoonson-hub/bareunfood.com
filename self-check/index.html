@@ -10,7 +10,7 @@
 <meta property="og:title" content="점검 때 보여 줄 기록이 있는지 12가지로 확인하기">
 <meta property="og:description" content="예·아니요로 답하면 5분쯤 걸립니다. 점수와 먼저 챙길 세 가지가 바로 나와요.">
 {% include head-common.html %}
-<link rel="stylesheet" href="self-check.css">
+<link rel="stylesheet" href="self-check.css?v={{ site.time | date: '%s' }}">
 </head>
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -260,7 +260,7 @@
 </main>
 
 {% include footer.html %}
-<script src="../assets/form-config.js"></script>
-<script data-phone="{{ site.data.site.phone_display }}" data-email="{{ site.data.site.email }}" src="self-check.js"></script>
+<script src="../assets/form-config.js?v={{ site.time | date: '%s' }}"></script>
+<script data-phone="{{ site.data.site.phone_display }}" data-email="{{ site.data.site.email }}" src="self-check.js?v={{ site.time | date: '%s' }}"></script>
 </body>
 </html>
