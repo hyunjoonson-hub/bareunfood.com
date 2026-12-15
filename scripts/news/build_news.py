@@ -644,7 +644,7 @@ noindex: true
 <meta property="og:title" content="{e(og_title)}">
 <meta property="og:description" content="{e(t['desc'])}">
 {{% include head-common.html %}}
-<link rel="stylesheet" href="{t['css']}news.css">
+<link rel="stylesheet" href="{t['css']}news.css?v={{{{ site.time | date: '%s' }}}}">
 </head>
 <body>
 <a class="skip" href="#main">{e(t['skip'])}</a>
