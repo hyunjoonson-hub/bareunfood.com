@@ -1,7 +1,20 @@
+# Response headers for Cloudflare static assets. Published because _config.yml lists it under `include`.
 /*
+  Strict-Transport-Security: max-age=31536000
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()
+  Cross-Origin-Opener-Policy: same-origin
+
+/assets/*
+  Cache-Control: public, max-age=86400
+
+/self-check/*.css
+  Cache-Control: public, max-age=86400
+
+/self-check/*.js
+  Cache-Control: public, max-age=86400
 
 https://:project.pages.dev/*
   X-Robots-Tag: noindex

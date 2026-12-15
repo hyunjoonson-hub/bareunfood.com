@@ -16,8 +16,10 @@ layout: null
   {%- if last1 == '/' or last5 == '.html' %}
   <url>
     <loc>https://bareunfood.com{{ p.url | xml_escape }}</loc>
-{%- if p.updated %}
-    <lastmod>{{ p.updated }}</lastmod>
+{%- assign lm = p.updated -%}
+{%- unless lm -%}{%- assign g = site.data.guides | where: 'url', p.url | first -%}{%- if g -%}{%- assign lm = g.updated -%}{%- endif -%}{%- endunless -%}
+{%- if lm %}
+    <lastmod>{{ lm }}</lastmod>
 {%- endif %}
   </url>
   {%- endif -%}
