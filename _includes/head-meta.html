@@ -29,7 +29,21 @@
 {%- if en -%}{%- assign og_image = root | append: '/assets/og-en.png' -%}{%- else -%}{%- assign og_image = root | append: '/assets/og-ko.png' -%}{%- endif -%}
 {%- assign og_type = 'website' -%}
 {%- assign guide = false -%}
-{%- for g in site.data.guides -%}{%- if g.url == page.url -%}{%- assign guide = g -%}{%- assign og_type = 'article' -%}{%- endif -%}{%- endfor %}
+{%- comment -%} A guide's English version lives at /en + its Korean address and is matched only when title_en is set. {%- endcomment -%}
+{%- for g in site.data.guides -%}
+  {%- if en -%}
+    {%- if g.title_en and g.url == ko_url -%}{%- assign guide = g -%}{%- assign og_type = 'article' -%}{%- endif -%}
+  {%- elsif g.url == page.url -%}{%- assign guide = g -%}{%- assign og_type = 'article' -%}{%- endif -%}
+{%- endfor -%}
+{%- if guide -%}
+  {%- if en -%}
+    {%- assign g_title = guide.title_en -%}{%- assign g_lang = 'en' -%}{%- assign g_pub = guide.published_en -%}{%- assign g_mod = guide.updated_en -%}
+    {%- assign g_home = 'Bareun Food Compliance' -%}{%- assign g_list = 'Guides' -%}{%- assign g_list_url = '/en/guide/' -%}{%- assign g_home_url = '/en/' -%}
+  {%- else -%}
+    {%- assign g_title = guide.title_ko -%}{%- assign g_lang = 'ko' -%}{%- assign g_pub = guide.published -%}{%- assign g_mod = guide.updated -%}
+    {%- assign g_home = '바른 푸드 컴플라이언스' -%}{%- assign g_list = '자료실' -%}{%- assign g_list_url = '/guide/' -%}{%- assign g_home_url = '/' -%}
+  {%- endif -%}
+{%- endif %}
 {%- if page.noindex %}
 <meta name="robots" content="noindex, follow">
 {%- endif %}
@@ -108,24 +122,24 @@
   "@graph": [
     {
       "@type": "Article",
-      "headline": {{ guide.title_ko | jsonify }},
+      "headline": {{ g_title | jsonify }},
       {%- if page.description %}
       "description": {{ page.description | jsonify }},
       {%- endif %}
-      "inLanguage": "ko",
-      "datePublished": {{ guide.published | jsonify }},
-      "dateModified": {{ guide.updated | jsonify }},
+      "inLanguage": {{ g_lang | jsonify }},
+      "datePublished": {{ g_pub | jsonify }},
+      "dateModified": {{ g_mod | jsonify }},
       "mainEntityOfPage": {{ root | append: page.url | jsonify }},
-      "image": {{ root | append: '/assets/og-ko.png' | jsonify }},
+      "image": {{ og_image | jsonify }},
       "author": {"@type": "Organization", "@id": {{ root | append: '/#organization' | jsonify }}, "name": "바른 푸드 컴플라이언스", "url": {{ root | append: '/' | jsonify }}},
       "publisher": {"@type": "Organization", "@id": {{ root | append: '/#organization' | jsonify }}, "name": "바른 푸드 컴플라이언스", "url": {{ root | append: '/' | jsonify }}, "logo": {{ root | append: '/assets/logo-512.png' | jsonify }}}
     },
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        {"@type": "ListItem", "position": 1, "name": "바른 푸드 컴플라이언스", "item": {{ root | append: '/' | jsonify }}},
-        {"@type": "ListItem", "position": 2, "name": "자료실", "item": {{ root | append: '/guide/' | jsonify }}},
-        {"@type": "ListItem", "position": 3, "name": {{ guide.title_ko | jsonify }}, "item": {{ root | append: page.url | jsonify }}}
+        {"@type": "ListItem", "position": 1, "name": {{ g_home | jsonify }}, "item": {{ root | append: g_home_url | jsonify }}},
+        {"@type": "ListItem", "position": 2, "name": {{ g_list | jsonify }}, "item": {{ root | append: g_list_url | jsonify }}},
+        {"@type": "ListItem", "position": 3, "name": {{ g_title | jsonify }}, "item": {{ root | append: page.url | jsonify }}}
       ]
     }
   ]
