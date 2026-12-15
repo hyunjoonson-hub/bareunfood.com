@@ -10,7 +10,7 @@
 <meta property="og:title" content="상담 신청: 첫 30분은 무료">
 <meta property="og:description" content="영업일 기준 이틀 안에 대표가 직접 연락드립니다. 견적은 일이 필요할 때만 드립니다.">
 {% include head-common.html %}
-<link rel="stylesheet" href="../assets/consult.css">
+<link rel="stylesheet" href="../assets/consult.css?v={{ site.time | date: '%s' }}">
 </head>
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -172,7 +172,7 @@
 </main>
 
 {% include footer.html %}
-<script src="../assets/form-config.js"></script>
-<script src="../assets/consult.js"></script>
+<script src="../assets/form-config.js?v={{ site.time | date: '%s' }}"></script>
+<script src="../assets/consult.js?v={{ site.time | date: '%s' }}"></script>
 </body>
 </html>
