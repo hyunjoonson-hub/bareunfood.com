@@ -34,3 +34,5 @@
 .sample-label { border: 2px solid var(--ink); padding: var(--s2) var(--s3); margin: var(--s2) 0; max-width: 28em; line-height: 1.5; background: var(--white); }
 .sample-label p { margin: 0 0 var(--s1); }
 .sample-label p:last-child { margin: 0; }
+.guide sup.fn { font-size: 0.7em; line-height: 0; margin-left: 2px; }
+.guide sup.fn a { text-decoration: none; }
