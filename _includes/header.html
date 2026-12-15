@@ -20,17 +20,19 @@
 {%- if other_found == 0 -%}{%- if en -%}{%- assign other_url = '/' -%}{%- else -%}{%- assign other_url = '/en/' -%}{%- endif -%}{%- endif -%}
 {%- assign now_s = site.time | date: '%s' | plus: 0 -%}
 {%- assign until_s = site.data.site.deadline.until | date: '%s' | plus: 0 -%}
+<aside class="top-notes" aria-label="{% if en %}Notices and language{% else %}알림과 언어 선택{% endif %}">
 {%- unless en -%}{% include notice-bar.html %}{%- endunless %}
 <div class="topbar">
   <div class="wrap">
     {%- if en and now_s < until_s %}
-    <a class="deadline" href="{{ d.url }}" data-until="{{ site.data.site.deadline.until }}"><strong>{{ d.label }}</strong><span>{{ d.text }}</span></a>
+    <a class="deadline" href="{{ d.url }}"{% if en %} hreflang="ko"{% endif %} data-until="{{ site.data.site.deadline.until }}"><strong>{{ d.label }}</strong><span>{{ d.text }}</span></a>
     {%- else %}
     <span></span>
     {%- endif %}
     <span class="meta"><span class="meta-text">{% if en %}Talk with us in Korean or English · Documents in English{% else %}상담은 한국어 · 서류는 영어{% endif %} &nbsp;|&nbsp; </span><a href="{{ other_url }}" lang="{{ other_lang }}" hreflang="{{ other_lang }}">{{ other_label }}</a></span>
   </div>
 </div>
+</aside>
 <header class="site">
   <div class="wrap">
     <a class="brand" href="{{ base }}"><svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="6" y="14" width="30" height="30" rx="4" fill="none" stroke="#14211C" stroke-width="4"/><path d="M13 29l7 7L42 8" fill="none" stroke="#0F5A42" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-name">{% if en %}Bareun Food Compliance<small>New York</small>{% else %}바른 푸드 컴플라이언스<small>Bareun Food Compliance · 뉴욕</small>{% endif %}</span></a>
