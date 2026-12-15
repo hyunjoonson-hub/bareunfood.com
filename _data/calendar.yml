@@ -25,6 +25,18 @@
   source_ko: "FDA 2년 갱신 안내 (영어)"
   checked: "2026-12-10"
   guide: "/guide/fda-registration-renewal/"
+- id: fda-qualified-facility-attestation-2026
+  start: "2026-12-31"
+  until: "2027-01-01"
+  status: set
+  date_ko: "2026년 12월 31일까지"
+  title_ko: "FDA 소규모 자격 업체 신고 마감"
+  who_ko: "매출이 작아 식품안전계획 대신 신고를 내는 FDA 등록 식품 공장"
+  todo_ko: "소규모 자격 업체(2023~2025년 매출 기준)라면 등록 갱신과 같은 기간에 FDA에 신고를 내세요."
+  source_url: "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-117/subpart-D/section-117.201"
+  source_ko: "연방 규정 117.201 (영어)"
+  checked: "2026-12-15"
+  guide: "/guide/food-safety-plan-who-needs/"
 - id: sqf-edition-10
   start: "2027-01-01"
   status: set
