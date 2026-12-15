@@ -6,7 +6,7 @@
   who_ko: "김치·반찬·떡·소스 공장, 식품 창고처럼 FDA(미국 식품의약국)에 등록한 식품 시설"
   worry_ko: "점검 대비"
   published: "2026-12-15"
-  updated: "2027-01-01"
+  updated: "2027-01-01" # 합치는 날로 맞춥니다
   checked: "2026-12-15"
   checked_ko: "2026년 12월 15일"
 - url: "/guide/fda-inspection-visit/"
@@ -22,7 +22,7 @@
   who_ko: "반찬가게, 델리, 베이커리, 푸드트럭처럼 만든 음식을 미리 포장해 그 자리에서 파는 곳"
   worry_ko: "라벨"
   published: "2026-12-10"
-  updated: "2026-12-10"
+  updated: "2027-01-01" # 합치는 날로 맞춥니다
   checked: "2026-12-10"
   checked_ko: "2026년 12월 10일"
 - url: "/guide/fda-registration-renewal/"
@@ -30,6 +30,6 @@
   who_ko: "김치·반찬·떡 공장, 식품 창고처럼 FDA(미국 식품의약국)에 등록한 식품 시설"
   worry_ko: "점검 대비"
   published: "2026-12-09"
-  updated: "2027-01-01"
+  updated: "2027-01-01" # 합치는 날로 맞춥니다
   checked: "2026-12-05"
   checked_ko: "2026년 12월 5일"
