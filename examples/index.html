@@ -1,0 +1,57 @@
+---
+---
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>작업 예시: 갭 진단 결과표와 라벨 고칠 목록 | 바른 푸드 컴플라이언스</title>
+<meta name="description" content="일을 맡기시면 어떤 서류를 받으시는지, 지어낸 김치 공장을 예로 들어 미리 보여 드립니다. 점검관이 읽을 수 있게 영어로 쓴 서류와 사장님께 드리는 한국어 설명을 함께 실었습니다.">
+<meta property="og:title" content="작업 예시: 맡기시면 받게 되는 서류">
+<meta property="og:description" content="지어낸 김치 공장을 예로 들어 갭 진단 결과표와 라벨 고칠 목록을 보여 드립니다.">
+{% include head-common.html %}
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+{% include header.html %}
+
+<main id="main">
+  <section class="page-head">
+    <div class="wrap">
+      <h1>맡기시면 받게 되는 서류</h1>
+      <p class="lede">아래 서류는 모두 지어낸 김치 공장의 것입니다. 점검관이 읽을 수 있게 영어로 쓴 서류와, 그 서류를 사장님께 어떻게 설명해 드리는지를 함께 실었습니다.</p>
+    </div>
+  </section>
+
+  <section id="gap" aria-labelledby="gap-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="gap-title">갭 진단 결과표</h2>
+        <p>지금 있는 서류와 작업장을 규정과 견주어 본 뒤 드리는 표입니다. 빠진 것과 채울 순서가 한 장에 들어갑니다.</p>
+      </div>
+      {% include example-gap.html %}
+    </div>
+  </section>
+
+  <section class="alt" id="label" aria-labelledby="label-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="label-title">라벨 고칠 목록</h2>
+        <p>레시피와 지금 라벨을 견주어 본 뒤 드리는 목록입니다. 고칠 곳마다 고쳐 쓸 문구와 근거 규정을 붙입니다.</p>
+      </div>
+      {% include example-label.html %}
+    </div>
+  </section>
+
+  <section aria-label="더 보기">
+    <div class="wrap prose">
+      <p>같은 공장의 <a href="../#why-title">냉장고 온도 기록지 예시</a>는 홈 화면에 있습니다. 위 갭 진단 결과표의 세 번째 줄(냉장고 온도 기록)을 고친 뒤의 모습입니다.</p>
+      <p>사장님 공장의 서류로 이런 표를 받아 보시려면, <a href="../contact/">상담 화면</a>에 있는 전화나 문자, 이메일로 걱정되는 일 하나만 알려 주세요.</p>
+    </div>
+  </section>
+</main>
+
+{% include footer.html %}
+</body>
+</html>

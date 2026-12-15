@@ -1,0 +1,72 @@
+---
+---
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>접근성 안내 | 바른 푸드 컴플라이언스</title>
+<meta name="description" content="누구나 이 사이트를 쓸 수 있게 해 둔 일과 아직 부족한 곳, 불편한 점을 알려 주시는 방법을 적었습니다.">
+<meta property="og:title" content="접근성 안내">
+<meta property="og:description" content="해 둔 일과 아직 부족한 곳, 불편한 점을 알려 주시는 방법">
+{% include head-common.html %}
+<style>
+  .policy { max-width: 46em; }
+  .policy h1 { font-size: var(--size-1); letter-spacing: -0.02em; line-height: 1.25; margin: 0 0 8px; }
+  .policy .updated { color: var(--muted); font-size: 15px; margin: 0 0 32px; }
+  .policy h2 { font-size: 21px; letter-spacing: -0.01em; margin: 40px 0 10px; }
+  .policy p, .policy li { color: var(--ink); }
+  .policy ul { padding-left: 20px; }
+  .policy li { margin-bottom: 6px; }
+  .policy .summary { background: var(--accent-soft); border-radius: var(--radius); padding: 20px 24px; }
+  .policy .summary p { margin: 0 0 6px; }
+  .policy .summary p:last-child { margin: 0; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+{% include header.html %}
+
+<main id="main">
+  <section>
+    <div class="wrap policy">
+      <h1>접근성 안내</h1>
+      {% comment %}합치는 날: 최종 수정일을 이 작업을 합치는 날로 맞춥니다.{% endcomment %}
+      <p class="updated">최종 수정일: 2026년 12월 15일</p>
+      <p>눈이 잘 보이지 않거나 마우스를 쓰기 어려운 분도 이 사이트를 쓰실 수 있게 만들고 있습니다. 해 둔 일과 아직 부족한 곳을 그대로 적습니다.</p>
+
+      <h2>지키려는 기준</h2>
+      <p>웹 접근성 국제 기준인 WCAG 2.1(웹 콘텐츠 접근성 지침)에서 AA 등급을 지키는 것이 목표입니다. 지금까지는 저희가 직접 확인했고, 외부 기관의 점검은 받지 않았습니다.</p>
+
+      <h2>해 둔 일</h2>
+      <ul>
+        <li><strong>글자 색:</strong> 흐린 글자를 쓰지 않습니다. 본문과 보조 설명 모두 바탕색과 잘 구별되도록 기준 이상으로 진하게 맞췄습니다.</li>
+        <li><strong>글자 크기:</strong> 글자는 가장 작아도 14픽셀입니다.</li>
+        <li><strong>키보드:</strong> 마우스 없이 Tab 키로 링크, 버튼, 입력칸을 차례로 옮겨 다닐 수 있습니다. 지금 있는 곳은 굵은 테두리(대부분 초록)로 보입니다. 화면마다 맨 앞에 "본문으로 건너뛰기" 링크가 있습니다.</li>
+        <li><strong>화면 읽기 프로그램(화면의 글을 소리로 읽어 주는 프로그램):</strong> 그림에는 늘 글로 된 이름을 함께 붙이고, 꾸밈으로만 넣은 그림은 읽지 않게 했습니다. 메뉴와 목록에도 무엇인지 알 수 있는 이름을 붙였습니다.</li>
+        <li><strong>움직임 줄이기:</strong> 휴대폰이나 컴퓨터에서 "움직임 줄이기"를 켜 두시면 이 사이트에서는 아무것도 움직이지 않습니다. 움직임이 없어도 내용은 모두 보입니다.</li>
+        <li><strong>덧씌우는 접근성 도구를 쓰지 않습니다:</strong> 화면 위에 버튼을 얹어 글자 크기나 색을 바꿔 주는 외부 프로그램은 쓰지 않습니다. 화면 자체를 고쳐서 맞춥니다.</li>
+      </ul>
+
+      <h2>아직 부족한 곳</h2>
+      <ul>
+        <li><strong>종이 자가진단표 PDF:</strong> 화면 읽기 프로그램이 읽을 수 있는 구조는 넣어 두었지만, 실제 화면 읽기 프로그램으로 시험해 보지는 않았습니다. 같은 문항을 <a href="../self-check/">온라인 자가진단</a>에서도 답하실 수 있습니다.</li>
+        {% if site.data.site.forms_open %}<li><strong>양식의 스팸 확인:</strong> 상담 신청, 무료 고민 상담, 자가진단 결과 보내기 양식에는 Cloudflare라는 회사의 스팸 확인 기능이 붙어 있습니다. 저희가 고칠 수 없는 외부 서비스입니다. 여기서 막히시면 양식 대신 아래 전화나 문자, 이메일로 연락 주세요.</li>{% endif %}
+        <li><strong>바깥 사이트:</strong> 안내 글에 링크한 FDA, 뉴욕주, 연방 규정 원문 같은 바깥 사이트는 저희가 고칠 수 없습니다.</li>
+      </ul>
+
+      <h2>불편한 점 알려 주기</h2>
+      <p>쓰기 어려운 곳이 있으면 알려 주세요. 문자나 이메일을 남기시면 영업일 기준 이틀 안에 대표가 직접 답합니다.</p>
+      <ul>
+        <li>전화·문자: <a href="tel:{{ site.data.site.phone_tel }}">{{ site.data.site.phone_display }}</a></li>
+        <li>이메일: <a href="mailto:{{ site.data.site.email }}">{{ site.data.site.email }}</a></li>
+      </ul>
+      <p>어느 화면에서, 무엇을 하려다 막혔는지, 어떤 기기와 프로그램을 쓰셨는지 적어 주시면 문제를 빨리 찾을 수 있습니다. 그 화면의 내용이 필요하시면 어떤 방법으로 받고 싶으신지도 함께 알려 주세요.</p>
+    </div>
+  </section>
+</main>
+
+{% include footer.html %}
+</body>
+</html>
