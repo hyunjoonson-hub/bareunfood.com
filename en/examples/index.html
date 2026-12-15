@@ -1,0 +1,57 @@
+---
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample Work: Gap Table and Label Fix List | Bareun Food Compliance</title>
+<meta name="description" content="See what you get from us, using a made-up kimchi plant: the English document an inspector reads, and how we explain it to you.">
+<meta property="og:title" content="Sample work: what you get from us">
+<meta property="og:description" content="A gap assessment table and a label fix list for a made-up kimchi plant.">
+{% include head-common.html %}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+{% include header.html %}
+
+<main id="main">
+  <section class="page-head">
+    <div class="wrap">
+      <h1>What you get from us</h1>
+      <p class="lede">Everything below is made up, for a kimchi plant that does not exist. Each example shows the document in English, the language inspectors read, and then how we explain it to you.</p>
+    </div>
+  </section>
+
+  <section id="gap" aria-labelledby="gap-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="gap-title">Gap assessment table</h2>
+        <p>After we compare your records and workplace with the rules, you get this table. It shows what is missing and what to fix first, on one page.</p>
+      </div>
+      {% include example-gap.html %}
+    </div>
+  </section>
+
+  <section class="alt" id="label" aria-labelledby="label-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="label-title">Label fix list</h2>
+        <p>After we compare your recipe with your current label, you get this list. Each fix comes with the wording to use and the rule behind it.</p>
+      </div>
+      {% include example-label.html %}
+    </div>
+  </section>
+
+  <section aria-label="More">
+    <div class="wrap prose">
+      <p>The <a href="../#why-title">cooler temperature log</a> for the same plant is on our home page. It shows the log after the third row of the gap assessment table (cooler temperature records) was fixed.</p>
+      <p>If you would like a table like this for your own plant, call, text or email us about one thing that worries you. The details are on the <a href="../contact/">contact page</a>.</p>
+    </div>
+  </section>
+</main>
+
+{% include footer.html %}
+</body>
+</html>
