@@ -11,7 +11,7 @@
       <dt>Plant</dt><dd>Example Kimchi Plant (made-up name)</dd>
       <dt>Product</dt><dd><span lang="ko">맛김치</span>, cut napa cabbage kimchi (made-up label)</dd>
       <dt>Sold to</dt><dd>Grocery stores (federal labeling rules apply)</dd>
-      <dt>Reviewed</dt><dd>11/24/2026</dd>
+      <dt>Reviewed</dt><dd>09/22/2026</dd>
     </dl>
     <p class="label-cap">Label as we received it</p>
     <div class="sample-label">
@@ -25,10 +25,10 @@
       <thead><tr><th scope="col">Item</th><th scope="col">Problem</th><th scope="col">Fix</th><th scope="col">Rule</th></tr></thead>
       <tbody>
         <tr><th scope="row">Product name</th><td>The name is in Korean only.</td><td>Add an English name that says what the food is, such as "Cut Napa Cabbage Kimchi."</td><td>21 CFR 101.3; 101.15(c)(1)</td></tr>
-        <tr><th scope="row">Korean on the label <b class="mark">3</b></th><td>Once a label has Korean on it, every required item must also appear in Korean. Here only the name is in Korean.</td><td>Add every required item in Korean too (in this example: the ingredient list, allergen statement and net weight), or take the Korean name off.</td><td>21 CFR 101.15(c)(2)</td></tr>
-        <tr><th scope="row">Ingredient order <b class="mark">4</b></th><td>Garlic is listed before radish and red pepper powder, but the recipe uses more of both.</td><td>List ingredients by weight in the recipe, heaviest first.</td><td>21 CFR 101.4(a)(1)</td></tr>
-        <tr><th scope="row">Fish sauce and salted shrimp <b class="mark">2</b></th><td>Each is made of more than one ingredient, but only the name is listed.</td><td>List what each is made of in parentheses, copied from the supplier's own ingredient list: FISH SAUCE (ANCHOVY EXTRACT, SALT), SALTED SHRIMP (SHRIMP, SALT).</td><td>21 CFR 101.4(b)(2)</td></tr>
-        <tr><th scope="row">Allergens <b class="mark">1</b></th><td>No allergen statement. Fish sauce contains anchovy (a fish) and salted shrimp contains shrimp (a crustacean shellfish). The species of fish and crustacean shellfish must be named; "fish" alone is not enough.</td><td>Add: CONTAINS: FISH (ANCHOVY), SHRIMP</td><td>21 U.S.C. 343(w)(1), (w)(2)</td></tr>
+        <tr><th scope="row">Korean on the label <b class="mark">1</b></th><td>Once a label has Korean on it, every required item must also appear in Korean. Here only the name is in Korean.</td><td>Add every required item in Korean too (in this example: the ingredient list, allergen statement and net weight), or take the Korean name off.</td><td>21 CFR 101.15(c)(2)</td></tr>
+        <tr><th scope="row">Ingredient order <b class="mark">2</b></th><td>Garlic is listed before radish and red pepper powder, but the recipe uses more of both.</td><td>List ingredients by weight in the recipe, heaviest first.</td><td>21 CFR 101.4(a)(1)</td></tr>
+        <tr><th scope="row">Fish sauce and salted shrimp <b class="mark">3</b></th><td>Each is made of more than one ingredient, but only the name is listed.</td><td>List what each is made of in parentheses, copied from the supplier's own ingredient list: FISH SAUCE (ANCHOVY EXTRACT, SALT), SALTED SHRIMP (SHRIMP, SALT).</td><td>21 CFR 101.4(b)(2)</td></tr>
+        <tr><th scope="row">Allergens <b class="mark">4</b></th><td>"Fish sauce" does not name the fish. The species of fish must be named, in the ingredient list or in a "Contains" statement; "fish" alone is not enough. Shrimp is already named ("salted shrimp").</td><td>Naming the anchovy in the ingredient list (row above) is enough. We also suggest a "Contains" line so buyers see it at a glance: CONTAINS: FISH (ANCHOVY), SHRIMP</td><td>21 U.S.C. 343(w)(1), (w)(2)</td></tr>
         <tr><th scope="row">Net weight</th><td>Weight is in grams only; ounces are required.</td><td>Show U.S. units as well: NET WT 14.1 OZ (400 g).</td><td>21 CFR 101.7; 15 U.S.C. 1453(a)(2)</td></tr>
       </tbody>
     </table>
@@ -45,15 +45,15 @@
     <h3>{% if en %}How we explain it{% else %}사장님께는 이렇게 설명해 드립니다{% endif %}</h3>
     <ol class="read">
       {%- if en %}
-      <li><b class="mark" aria-hidden="true">1</b><span><strong>Name the species of fish and shellfish.</strong> <span>Fish sauce contains anchovy and salted shrimp contains shrimp, so the label says "ANCHOVY" and "SHRIMP," not just "FISH." This is often missing on kimchi labels, and products have been recalled for it.</span></span></li>
-      <li><b class="mark" aria-hidden="true">2</b><span><strong>For ingredients you buy, copy their packaging.</strong> <span>For something made of several ingredients, like fish sauce or salted shrimp, list what is in it in parentheses after the name. That is why we ask for the ingredient lists from the packaging of what you buy.</span></span></li>
-      <li><b class="mark" aria-hidden="true">3</b><span><strong>If the label has Korean, every required item needs Korean too.</strong> <span>A Korean name alone is not enough. You choose whether to add Korean throughout or keep the label in English only, and we give you the wording for that choice.</span></span></li>
-      <li><b class="mark" aria-hidden="true">4</b><span><strong>Ingredient order follows the recipe by weight.</strong> <span>Heaviest first, not what looks like the most. So we ask for a recipe that gives the weight of each ingredient.</span></span></li>
+      <li><b class="mark" aria-hidden="true">1</b><span><strong>If the label has Korean, every required item needs Korean too.</strong> <span>A Korean name alone is not enough. You choose whether to add Korean throughout or keep the label in English only, and we give you the wording for that choice.</span></span></li>
+      <li><b class="mark" aria-hidden="true">2</b><span><strong>Ingredient order follows the recipe by weight.</strong> <span>Heaviest first, not what looks like the most. So we ask for a recipe that gives the weight of each ingredient.</span></span></li>
+      <li><b class="mark" aria-hidden="true">3</b><span><strong>For ingredients you buy, copy their packaging.</strong> <span>For something made of several ingredients, like fish sauce or salted shrimp, list what is in it in parentheses after the name. That is why we ask for the ingredient lists from the packaging of what you buy.</span></span></li>
+      <li><b class="mark" aria-hidden="true">4</b><span><strong>Name the kind of fish.</strong> <span>"Fish sauce" alone does not say which fish, so the label has to name it ("ANCHOVY"), either in the ingredient list or in a "Contains" line. Kimchi has been <a href="https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/ocinet-inc-recalls-and-kimchi-branded-sliced-kimchi-because-product-contains-undeclared-fish" rel="noopener">recalled for undeclared fish</a>.</span></span></li>
       {%- else %}
-      <li><b class="mark" aria-hidden="true">1</b><span><strong>생선과 새우는 종류 이름까지 적습니다.</strong> <span>액젓에는 멸치가, 새우젓에는 새우가 들어 있으니 "FISH"만 쓰지 않고 "ANCHOVY", "SHRIMP"처럼 적습니다. 김치 라벨에서 자주 빠져 리콜로 이어진 사례도 있는 곳입니다.</span></span></li>
-      <li><b class="mark" aria-hidden="true">2</b><span><strong>사다 쓰는 재료는 그 포장의 성분표를 그대로 옮깁니다.</strong> <span>액젓과 새우젓처럼 여러 재료로 만든 것은 이름 뒤 괄호 안에 풀어 씁니다. 그래서 준비하실 자료에 원재료 포장의 성분표를 넣어 두었습니다.</span></span></li>
-      <li><b class="mark" aria-hidden="true">3</b><span><strong>라벨에 한국어를 넣으면, 꼭 들어갈 내용은 모두 한국어로도 적습니다.</strong> <span>제품 이름만 한국어로 적어서는 안 됩니다. 한국어를 모두 넣을지, 영어로만 만들지 사장님이 고르시면 거기에 맞춰 문구를 드립니다.</span></span></li>
-      <li><b class="mark" aria-hidden="true">4</b><span><strong>원재료는 레시피에 들어가는 무게 순서로 적습니다.</strong> <span>눈으로 보기에 많은 순서가 아니라 무거운 순서입니다. 그래서 원재료마다 무게를 적은 레시피를 여쭙습니다.</span></span></li>
+      <li><b class="mark" aria-hidden="true">1</b><span><strong>라벨에 한국어를 넣으면, 꼭 들어갈 내용은 모두 한국어로도 적습니다.</strong> <span>제품 이름만 한국어로 적어서는 안 됩니다. 한국어를 모두 넣을지, 영어로만 만들지 사장님이 고르시면 거기에 맞춰 문구를 드립니다.</span></span></li>
+      <li><b class="mark" aria-hidden="true">2</b><span><strong>원재료는 레시피에 들어가는 무게 순서로 적습니다.</strong> <span>눈으로 보기에 많은 순서가 아니라 무거운 순서입니다. 그래서 원재료마다 무게를 적은 레시피를 여쭙습니다.</span></span></li>
+      <li><b class="mark" aria-hidden="true">3</b><span><strong>사다 쓰는 재료는 그 포장의 성분표를 그대로 옮깁니다.</strong> <span>액젓과 새우젓처럼 여러 재료로 만든 것은 이름 뒤 괄호 안에 풀어 씁니다. 그래서 준비하실 자료에 원재료 포장의 성분표를 넣어 두었습니다.</span></span></li>
+      <li><b class="mark" aria-hidden="true">4</b><span><strong>생선은 종류 이름까지 적습니다.</strong> <span>"FISH SAUCE(액젓)"만으로는 어떤 생선인지 알 수 없어서 "ANCHOVY(멸치)"를 원재료 목록이나 "Contains" 줄에 적어야 합니다. 김치 라벨에서 자주 빠지는 곳이고, 이것 때문에 <a href="https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/ocinet-inc-recalls-and-kimchi-branded-sliced-kimchi-because-product-contains-undeclared-fish" rel="noopener">리콜된 김치</a>도 있습니다.</span></span></li>
       {%- endif %}
     </ol>
   </div>
