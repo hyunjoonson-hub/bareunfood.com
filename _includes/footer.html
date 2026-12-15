@@ -39,4 +39,4 @@
   <a class="btn btn-primary" href="{{ contact_url }}">{% if en %}Consultation{% else %}상담 신청{% endif %}</a>
   {%- endif %}
 </nav>
-<script src="/assets/site.js" defer></script>
+<script src="/assets/site.js?v={{ site.time | date: '%s' }}" defer></script>
