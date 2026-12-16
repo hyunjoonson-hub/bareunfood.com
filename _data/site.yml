@@ -24,5 +24,5 @@ forms_open: true
 
 # Links to pages that are still empty. Turn on when the page has real content, and remove
 # `sitemap: false` and `noindex: true` from that page (news: from scripts/news/build_news.py too).
-news_open: false   # /news/: menu and the home board link
+news_open: true    # /news/: menu and the home board link (daily posting on since 2026-12-16)
 qna_open: false    # /qna/: footer link
