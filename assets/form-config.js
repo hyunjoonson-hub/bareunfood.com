@@ -9,6 +9,6 @@
  * 2. TURNSTILE_SITE_KEY: Cloudflare Turnstile 사이트 키 (공개용 키입니다. 비밀 키는 여기에 넣지 않습니다.)
  */
 window.BAREUN_FORMS = {
-  ENDPOINT: 'PASTE_APPS_SCRIPT_WEB_APP_URL_HERE',
-  TURNSTILE_SITE_KEY: 'PASTE_TURNSTILE_SITE_KEY_HERE'
+  ENDPOINT: 'https://script.google.com/macros/s/AKfycby4_r0jLXrSaQcPD8FA4O6_LUjwbFoSEYcthKOBoSNyfdQSmotqhtaz4ARw7z5AbH7k/exec',
+  TURNSTILE_SITE_KEY: '0x4AAAAAAGzRWVznavjMPLcN'
 };
