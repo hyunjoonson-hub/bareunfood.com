@@ -1,0 +1,43 @@
+---
+noindex: true
+---
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>사이트 검색 | 바른 푸드 컴플라이언스</title>
+<meta name="description" content="자료실 글, 자주 묻는 질문, 서비스 안내에서 찾고 싶은 말을 검색합니다.">
+{% include head-common.html %}
+<link rel="stylesheet" href="/pagefind/pagefind-ui.css">
+<link rel="stylesheet" href="../assets/search.css?v={{ site.time | date: '%s' }}">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+{% include header.html %}
+
+<main id="main">
+  <section class="page-head">
+    <div class="wrap">
+      <h1>사이트 검색</h1>
+      <p class="lede">자료실 글, 자주 묻는 질문, 서비스 안내에서 찾습니다. 예: 알레르기, 라벨, 리콜, 등록 갱신</p>
+    </div>
+  </section>
+
+  <section aria-label="검색">
+    <div class="wrap">
+      <div id="search" class="site-search"
+           data-placeholder="찾고 싶은 말을 적어 주세요"
+           data-fail="검색을 불러오지 못했습니다. 자료실이나 자주 묻는 질문에서 찾아 주세요."></div>
+      <noscript><p>검색은 자바스크립트가 켜져 있어야 합니다. <a href="../guide/">자료실</a>이나 <a href="../faq/">자주 묻는 질문</a>에서 찾아 주세요.</p></noscript>
+      <p class="list-more">찾는 것이 없으면 <a href="../ask/">무료 고민 상담</a>에 적어 보내 주세요. 대표가 직접 읽고 이메일로 답합니다.</p>
+    </div>
+  </section>
+</main>
+
+{% include footer.html %}
+<script src="/pagefind/pagefind-ui.js" defer></script>
+<script src="../assets/search.js?v={{ site.time | date: '%s' }}" defer></script>
+</body>
+</html>

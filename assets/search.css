@@ -1,0 +1,38 @@
+/* Site search page: Pagefind's search box, dressed in the site's tokens (DESIGN.md).
+   Rules start with #search so they win over Pagefind's own, more specific class selectors. */
+.site-search {
+  --pagefind-ui-scale: 1;
+  --pagefind-ui-primary: var(--green);
+  --pagefind-ui-text: var(--ink);
+  --pagefind-ui-background: var(--white);
+  --pagefind-ui-border: var(--field);
+  --pagefind-ui-tag: var(--steel);
+  --pagefind-ui-border-width: 1px;
+  --pagefind-ui-border-radius: var(--radius);
+  --pagefind-ui-font: var(--font);
+  max-width: var(--measure-wide);
+  margin-bottom: var(--s5);
+}
+#search .pagefind-ui__search-input { font-size: var(--size-3); font-weight: 400; height: 56px; }
+#search .pagefind-ui__search-input::placeholder { color: var(--gray); opacity: 1; }
+#search .pagefind-ui__search-clear { font-size: var(--size-4); color: var(--gray); }
+#search .pagefind-ui__message { font-size: var(--size-4); color: var(--gray); padding: var(--s2) 0; height: auto; }
+#search .pagefind-ui__results { border-top: var(--rule); margin-top: var(--s3); }
+#search .pagefind-ui__result { padding: var(--s3) 0; border-top: 1px solid var(--line); }
+#search .pagefind-ui__result:first-child { border-top: 0; }
+#search .pagefind-ui__result-title { font-size: var(--size-3); font-weight: 700; }
+#search .pagefind-ui__result-title .pagefind-ui__result-link { color: var(--green); }
+#search .pagefind-ui__result-excerpt { font-size: var(--size-3); color: var(--ink); margin-top: var(--s1); word-break: keep-all; }
+#search .pagefind-ui__result-nested { padding-left: var(--s3); padding-top: var(--s1); }
+#search .pagefind-ui__result-nested .pagefind-ui__result-link { font-size: var(--size-3); font-weight: 400; color: var(--green); }
+#search .pagefind-ui__result-nested .pagefind-ui__result-excerpt { font-size: var(--size-4); color: var(--gray); }
+#search mark { background: var(--orange-soft); color: inherit; }
+#search .pagefind-ui__button {
+  font-size: var(--size-3);
+  height: 48px;
+  margin-top: var(--s4);
+  color: var(--green);
+  border: 1px solid var(--green);
+  background: var(--white);
+}
+.search-fail { color: var(--ink); background: var(--orange-soft); padding: var(--s2); border-radius: var(--radius); }
