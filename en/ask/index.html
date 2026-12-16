@@ -35,51 +35,71 @@
       </div>
 
       {% if site.data.site.forms_open %}
-      <form class="consult-form" novalidate
-            data-msg-wait="The spam check is still running. Press again in a moment."
+      <form id="ask-form" class="consult-form" novalidate
+            data-msg-wait="The spam check is still running. If a check box appears below, tick it, then press send again in a moment."
             data-msg-sending="Sending…"
             data-msg-ok="Received. Our founder will read it and answer by email."
             data-msg-fail="Your question was not sent. Try again in a moment, or email it to {{ site.data.site.email }}."
+            data-msg-required="Please fill in this field."
+            data-msg-pick="Please choose one."
+            data-msg-email-format="Please check the email address, for example name@example.com."
+            data-msg-consent="To send this, please agree to the privacy notice."
+            data-msg-check="Please check the field marked in red."
+            data-msg-check-many="Please check the {n} fields marked in red."
             data-msg-not-ready="Online questions are not open yet. For now, email {{ site.data.site.email }}, or call or text {{ site.data.site.phone_display }}.">
         <input type="hidden" name="form_type" value="question">
         <input type="hidden" name="lang" value="en">
+        <p class="form-lead">Fields with an asterisk (<span class="req">*</span>) are required.</p>
 
-        <div class="field">
-          <label for="question">Your question<span class="req" aria-hidden="true">*</span><span class="hint">Tell us the product and when you need an answer, and we can give you a more precise one.</span></label>
-          <textarea id="question" name="question" required maxlength="4000" class="tall"></textarea>
-        </div>
-
-        <fieldset>
-          <legend>Topic<span class="hint">Leave it blank if you are not sure</span></legend>
-          <div class="choices">
-            <label class="choice"><input type="radio" name="concern" value="inspection"><span>Inspection prep<small>FDA or state inspections</small></span></label>
-            <label class="choice"><input type="radio" name="concern" value="supplier_docs"><span>Buyer paperwork<small>What stores and distributors ask for</small></span></label>
-            <label class="choice"><input type="radio" name="concern" value="label"><span>Labels<small>Allergens, Nutrition Facts</small></span></label>
-            <label class="choice"><input type="radio" name="concern" value="training"><span>Staff training<small>Hygiene training and records</small></span></label>
-            <label class="choice"><input type="radio" name="concern" value="certification"><span>Certification<small>SQF (Safe Quality Food) and other food safety certifications</small></span></label>
-            <label class="choice"><input type="radio" name="concern" value="other"><span>Something else</span></label>
-          </div>
-        </fieldset>
-
-        <div class="field">
-          <label for="email">Email for our answer<span class="req" aria-hidden="true">*</span></label>
-          <input type="email" id="email" name="email" autocomplete="email" required>
-        </div>
-
-        <div class="field-row">
+        <div class="form-part" role="group" aria-labelledby="part-question">
+          <h2 class="part-title" id="part-question">Your question</h2>
           <div class="field">
-            <label for="contact">Your name<span class="hint">Optional</span></label>
+            <label for="question">What would you like to ask?<span class="req" aria-hidden="true">*</span></label>
+            <p class="hint" id="question-hint">Tell us the product and when you need an answer, and we can give you a more precise one.</p>
+            <textarea id="question" name="question" required maxlength="4000" class="tall" aria-describedby="question-hint"></textarea>
+          </div>
+          <fieldset aria-describedby="topic-hint">
+            <legend>Topic<span class="opt"> (optional)</span></legend>
+            <p class="hint" id="topic-hint">Leave it blank if you are not sure.</p>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="concern" value="inspection"><span>Inspection prep<small>FDA or state inspections</small></span></label>
+              <label class="choice"><input type="radio" name="concern" value="supplier_docs"><span>Buyer paperwork<small>What stores and distributors ask for</small></span></label>
+              <label class="choice"><input type="radio" name="concern" value="label"><span>Labels<small>Allergens, Nutrition Facts</small></span></label>
+              <label class="choice"><input type="radio" name="concern" value="training"><span>Staff training<small>Hygiene training and records</small></span></label>
+              <label class="choice"><input type="radio" name="concern" value="certification"><span>Certification<small>SQF (Safe Quality Food) and other food safety certifications</small></span></label>
+              <label class="choice"><input type="radio" name="concern" value="other"><span>Something else</span></label>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="form-part" role="group" aria-labelledby="part-answer">
+          <h2 class="part-title" id="part-answer">Where to send the answer</h2>
+          <div class="field">
+            <label for="email">Email for our answer<span class="req" aria-hidden="true">*</span></label>
+            <input type="email" id="email" name="email" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="contact">Your name<span class="opt"> (optional)</span></label>
             <input type="text" id="contact" name="contact" autocomplete="name">
           </div>
-          <div class="field">
-            <label for="business">Business name<span class="hint">Optional</span></label>
-            <input type="text" id="business" name="business" autocomplete="organization">
-          </div>
+          <fieldset>
+            <legend>Answer in</legend>
+            <div class="choices small">
+              <label class="choice"><input type="radio" name="consult_lang" value="en" checked><span>English</span></label>
+              <label class="choice"><input type="radio" name="consult_lang" value="ko"><span lang="ko">한국어</span></label>
+            </div>
+          </fieldset>
         </div>
 
-        <div class="field-row">
+        <div class="form-part" role="group" aria-labelledby="part-business" aria-describedby="business-hint">
+          <h2 class="part-title" id="part-business">About your business</h2>
+          <p class="part-hint" id="business-hint">All optional. If you tell us, we can fit the answer to your kind of business.</p>
           <div class="field">
-            <label for="industry">Type of business</label>
+            <label for="business">Business name<span class="opt"> (optional)</span></label>
+            <input type="text" id="business" name="business" autocomplete="organization">
+          </div>
+          <div class="field">
+            <label for="industry">Type of business<span class="opt"> (optional)</span></label>
             <select id="industry" name="industry">
               <option value="">Prefer not to say</option>
               <option value="rte">Prepared foods (kimchi, banchan, rice cakes)</option>
@@ -92,7 +112,7 @@
             </select>
           </div>
           <div class="field">
-            <label for="region">Location</label>
+            <label for="region">Location<span class="opt"> (optional)</span></label>
             <select id="region" name="region">
               <option value="">Prefer not to say</option>
               <option value="nyc">New York City</option>
@@ -104,39 +124,39 @@
           </div>
         </div>
 
-        <fieldset>
-          <legend>Answer in</legend>
-          <div class="choices small">
-            <label class="choice"><input type="radio" name="consult_lang" value="en" checked><span>English</span></label>
-            <label class="choice"><input type="radio" name="consult_lang" value="ko"><span lang="ko">한국어</span></label>
-          </div>
-        </fieldset>
-
         <div class="hp" aria-hidden="true">
           <label for="website">Leave this field empty</label>
           <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
         </div>
 
-        <div class="field">
+        <div class="consent-box">
           <p class="consent-note">We use what you send only to answer you and to contact you about a consultation. We post it on the Questions and answers page only if you allow it below, and without your business name. We do not sell it or pass it to other companies. <a href="../privacy/">Privacy notice</a></p>
           <label class="consent">
             <input type="checkbox" name="consent" value="yes" required>
             <span>I have read the privacy notice and agree to send my information so you can contact me.<span class="req" aria-hidden="true">*</span></span>
           </label>
-          <label class="consent publish-ok">
+          <label class="consent">
             <input type="checkbox" name="publish_ok" value="yes">
             <span>(Optional) You may post my question and your answer on the Questions and answers page, without my business name or anything that identifies me.</span>
           </label>
         </div>
 
-        <!-- Spam check (Cloudflare Turnstile): the site key comes from assets/form-config.js. -->
-        <div class="turnstile-slot"><div class="cf-turnstile" data-sitekey="" data-language="en"></div></div>
+        <!-- Spam check (Cloudflare Turnstile): the site key comes from assets/form-config.js. It shows only when a click is needed; bareunTurnstileError is in consult.js. -->
+        <div class="turnstile-slot"><div class="cf-turnstile" data-sitekey="" data-language="en" data-appearance="interaction-only" data-size="flexible" data-error-callback="bareunTurnstileError"></div></div>
 
         <div class="form-actions">
           <button type="submit" class="btn btn-primary">Send question</button>
+          <small>We answer by email.</small>
         </div>
         <div class="form-status" role="status" aria-live="polite" tabindex="-1"></div>
       </form>
+      <div class="form-done" hidden>
+        <svg class="done-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect x="1" y="1" width="38" height="38" rx="6" fill="currentColor"/><path d="M11 20.5l6 6 12-13" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h2 tabindex="-1">We received your question</h2>
+        <p>Our founder will read it and answer at the email you gave. Questions that need some research can take a little longer.</p>
+        <p class="done-more">Meanwhile, <a href="../faq/">Common questions</a> may already cover something similar.</p>
+        <button type="button" class="btn" data-form-again>Send another question</button>
+      </div>
       {% else %}
       <p><a class="btn btn-primary" href="mailto:{{ site.data.site.email }}?subject=Free%20question">Email your question</a></p>
       {% endif %}

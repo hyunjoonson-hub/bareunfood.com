@@ -36,54 +36,52 @@
 
       {% if site.data.site.forms_open %}
       <form id="consult-form" class="consult-form" novalidate
-            data-msg-wait="스팸 확인이 아직 끝나지 않았습니다. 잠시 뒤 다시 눌러 주세요."
+            data-msg-wait="스팸 확인을 하는 중입니다. 아래에 확인 상자가 보이면 눌러 주시고, 잠시 뒤 다시 보내 주세요."
             data-msg-sending="보내는 중…"
             data-msg-ok="잘 받았습니다. 영업일 기준 이틀 안에 대표가 직접 연락드리겠습니다."
             data-msg-fail="보내지 못했습니다. 잠시 뒤 다시 보내 보시거나, 전화·문자({{ site.data.site.phone_display }})나 이메일({{ site.data.site.email }})로 연락 주세요."
+            data-msg-required="이 칸을 적어 주세요."
+            data-msg-pick="하나를 골라 주세요."
+            data-msg-email-format="이메일 주소를 다시 확인해 주세요. 예: name@example.com"
+            data-msg-consent="보내시려면 개인정보 안내에 동의해 주세요."
+            data-msg-check="빨간 글씨로 표시한 칸을 확인해 주세요."
+            data-msg-check-many="확인할 칸이 {n}개 있습니다. 빨간 글씨로 표시한 칸을 확인해 주세요."
             data-msg-need-contact="전화번호나 이메일 중 하나를 적어 주세요."
             data-msg-need-phone="전화·문자·카카오톡으로 연락받으시려면 전화번호를 적어 주세요."
             data-msg-need-email="이메일로 연락받으시려면 이메일 주소를 적어 주세요."
             data-msg-not-ready="온라인 신청은 아직 열지 않았습니다. 지금은 전화·문자({{ site.data.site.phone_display }})나 이메일({{ site.data.site.email }})로 연락 주세요.">
         <input type="hidden" name="form_type" value="consultation">
         <input type="hidden" name="lang" value="ko">
+        <p class="form-lead">별표(<span class="req">*</span>)가 붙은 칸은 꼭 적어 주세요.</p>
 
-        <fieldset>
-          <legend>걱정되는 것<span class="req" aria-hidden="true">*</span></legend>
-          <div class="choices">
-            <label class="choice"><input type="radio" name="concern" value="inspection" required><span>점검 대비<small>FDA(미국 식품의약국)·주 정부 점검</small></span></label>
-            <label class="choice"><input type="radio" name="concern" value="supplier_docs"><span>납품 서류<small>마트·유통사가 요구하는 서류</small></span></label>
-            <label class="choice"><input type="radio" name="concern" value="label"><span>라벨<small>알레르기 유발 성분·영양성분표</small></span></label>
-            <label class="choice"><input type="radio" name="concern" value="training"><span>직원 교육<small>위생 교육과 교육 기록</small></span></label>
-            <label class="choice"><input type="radio" name="concern" value="certification"><span>인증 준비<small>SQF(식품 안전 인증 기준) 같은 인증</small></span></label>
-            <label class="choice"><input type="radio" name="concern" value="other"><span>기타<small>아래에 적어 주세요</small></span></label>
+        <div class="form-part" role="group" aria-labelledby="part-need">
+          <h2 class="part-title" id="part-need">무엇을 도와드릴까요?</h2>
+          <fieldset>
+            <legend>걱정되는 것<span class="req" aria-hidden="true">*</span></legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="concern" value="inspection" required><span>점검 대비<small>FDA(미국 식품의약국)·주 정부 점검</small></span></label>
+              <label class="choice"><input type="radio" name="concern" value="supplier_docs"><span>납품 서류<small>마트·유통사가 요구하는 서류</small></span></label>
+              <label class="choice"><input type="radio" name="concern" value="label"><span>라벨<small>알레르기 유발 성분·영양성분표</small></span></label>
+              <label class="choice"><input type="radio" name="concern" value="training"><span>직원 교육<small>위생 교육과 교육 기록</small></span></label>
+              <label class="choice"><input type="radio" name="concern" value="certification"><span>인증 준비<small>SQF(식품 안전 인증 기준) 같은 인증</small></span></label>
+              <label class="choice"><input type="radio" name="concern" value="other"><span>기타<small>아래에 적어 주세요</small></span></label>
+            </div>
+          </fieldset>
+          <div class="field">
+            <label for="message">하실 말씀<span class="opt"> (선택)</span></label>
+            <p class="hint" id="message-hint">어떤 제품인지, 점검이나 납품 날짜가 정해져 있다면 그 날짜도 적어 주세요. 미리 준비해서 연락드릴 수 있습니다.</p>
+            <textarea id="message" name="message" maxlength="4000" aria-describedby="message-hint"></textarea>
           </div>
-        </fieldset>
+        </div>
 
-        <div class="field-row">
+        <div class="form-part" role="group" aria-labelledby="part-business">
+          <h2 class="part-title" id="part-business">업체 정보</h2>
           <div class="field">
             <label for="business">업체 이름<span class="req" aria-hidden="true">*</span></label>
             <input type="text" id="business" name="business" autocomplete="organization" required>
           </div>
           <div class="field">
-            <label for="contact">담당자 성함<span class="req" aria-hidden="true">*</span></label>
-            <input type="text" id="contact" name="contact" autocomplete="name" required>
-          </div>
-        </div>
-
-        <div class="field-row">
-          <div class="field">
-            <label for="phone">전화번호<span class="hint">전화번호나 이메일 중 하나는 꼭 적어 주세요</span></label>
-            <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel">
-          </div>
-          <div class="field">
-            <label for="email">이메일</label>
-            <input type="email" id="email" name="email" autocomplete="email">
-          </div>
-        </div>
-
-        <div class="field-row">
-          <div class="field">
-            <label for="industry">업종</label>
+            <label for="industry">업종<span class="opt"> (선택)</span></label>
             <select id="industry" name="industry">
               <option value="">고르지 않음</option>
               <option value="rte">김치·반찬·떡 같은 조리 식품 제조</option>
@@ -96,7 +94,7 @@
             </select>
           </div>
           <div class="field">
-            <label for="region">지역</label>
+            <label for="region">지역<span class="opt"> (선택)</span></label>
             <select id="region" name="region">
               <option value="">고르지 않음</option>
               <option value="nyc">뉴욕시</option>
@@ -108,28 +106,38 @@
           </div>
         </div>
 
-        {% comment %}대표 확인: 회사 카카오톡 채널이 없는 동안에도 "카카오톡"으로 연락받기를 고를 수 있게 둘지. 빼면 아래 data-msg-need-phone 문구의 "카카오톡"도 함께 뺌{% endcomment %}
-        <fieldset>
-          <legend>편한 연락 방법</legend>
-          <div class="choices small">
-            <label class="choice"><input type="radio" name="contact_by" value="phone" checked><span>전화</span></label>
-            <label class="choice"><input type="radio" name="contact_by" value="text"><span>문자</span></label>
-            <label class="choice"><input type="radio" name="contact_by" value="kakao"><span>카카오톡</span></label>
-            <label class="choice"><input type="radio" name="contact_by" value="email"><span>이메일</span></label>
+        <div class="form-part" role="group" aria-labelledby="part-reach">
+          <h2 class="part-title" id="part-reach">연락받으실 곳</h2>
+          <div class="field">
+            <label for="contact">담당자 성함<span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="contact" name="contact" autocomplete="name" required>
           </div>
-        </fieldset>
-
-        <fieldset>
-          <legend>상담 언어</legend>
-          <div class="choices small">
-            <label class="choice"><input type="radio" name="consult_lang" value="ko" checked><span>한국어</span></label>
-            <label class="choice"><input type="radio" name="consult_lang" value="en"><span lang="en">English</span></label>
+          {% comment %}대표 확인: 회사 카카오톡 채널이 없는 동안에도 "카카오톡"으로 연락받기를 고를 수 있게 둘지. 빼면 양식 맨 위 data-msg-need-phone 문구의 "카카오톡"도 함께 뺌{% endcomment %}
+          <fieldset>
+            <legend>편한 연락 방법</legend>
+            <div class="choices small">
+              <label class="choice"><input type="radio" name="contact_by" value="phone" checked><span>전화</span></label>
+              <label class="choice"><input type="radio" name="contact_by" value="text"><span>문자</span></label>
+              <label class="choice"><input type="radio" name="contact_by" value="kakao"><span>카카오톡</span></label>
+              <label class="choice"><input type="radio" name="contact_by" value="email"><span>이메일</span></label>
+            </div>
+          </fieldset>
+          <p class="part-hint" id="reach-hint">전화번호나 이메일 중 하나는 꼭 적어 주세요.<span class="req" aria-hidden="true">*</span></p>
+          <div class="field">
+            <label for="phone">전화번호</label>
+            <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" aria-describedby="reach-hint">
           </div>
-        </fieldset>
-
-        <div class="field">
-          <label for="message">하실 말씀<span class="hint">어떤 제품인지, 점검이나 납품 날짜가 정해져 있다면 그 날짜도 적어 주세요. 미리 준비해서 연락드릴 수 있습니다.</span></label>
-          <textarea id="message" name="message" maxlength="4000"></textarea>
+          <div class="field">
+            <label for="email">이메일</label>
+            <input type="email" id="email" name="email" autocomplete="email" aria-describedby="reach-hint">
+          </div>
+          <fieldset>
+            <legend>상담 언어</legend>
+            <div class="choices small">
+              <label class="choice"><input type="radio" name="consult_lang" value="ko" checked><span>한국어</span></label>
+              <label class="choice"><input type="radio" name="consult_lang" value="en"><span lang="en">English</span></label>
+            </div>
+          </fieldset>
         </div>
 
         <div class="hp" aria-hidden="true">
@@ -137,7 +145,7 @@
           <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
         </div>
 
-        <div class="field">
+        <div class="consent-box">
           <p class="consent-note">보내 주신 정보는 답변과 상담 연락에만 쓰고, 다른 회사에 팔거나 넘기지 않습니다. <a href="../privacy/">개인정보 안내</a></p>
           <label class="consent">
             <input type="checkbox" name="consent" value="yes" required>
@@ -145,8 +153,8 @@
           </label>
         </div>
 
-        <!-- Spam check (Cloudflare Turnstile): the site key comes from assets/form-config.js. -->
-        <div class="turnstile-slot"><div class="cf-turnstile" data-sitekey="" data-language="ko"></div></div>
+        <!-- Spam check (Cloudflare Turnstile): the site key comes from assets/form-config.js. It shows only when a click is needed; bareunTurnstileError is in consult.js. -->
+        <div class="turnstile-slot"><div class="cf-turnstile" data-sitekey="" data-language="ko" data-appearance="interaction-only" data-size="flexible" data-error-callback="bareunTurnstileError"></div></div>
 
         <div class="form-actions">
           <button type="submit" class="btn btn-primary">상담 신청 보내기</button>
@@ -154,6 +162,13 @@
         </div>
         <div class="form-status" role="status" aria-live="polite" tabindex="-1"></div>
       </form>
+      <div class="form-done" hidden>
+        <svg class="done-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect x="1" y="1" width="38" height="38" rx="6" fill="currentColor"/><path d="M11 20.5l6 6 12-13" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h2 tabindex="-1">상담 신청을 잘 받았습니다</h2>
+        <p>영업일 기준 이틀 안에 대표가 직접 연락드리겠습니다. 급한 일이면 전화나 문자(<a href="tel:{{ site.data.site.phone_tel }}">{{ site.data.site.phone_display }}</a>)로 바로 연락 주셔도 됩니다.</p>
+        <p class="done-more">기다리시는 동안 <a href="../self-check/">5분 자가진단</a>을 해 보시면, 지금 어디까지 준비되어 있는지 미리 보실 수 있습니다.</p>
+        <button type="button" class="btn" data-form-again>다른 내용 보내기</button>
+      </div>
       {% else %}
       <p class="note-line" style="margin:0">이메일에는 업체 이름, 만드는 제품, 걱정되는 일을 적어 주세요. 점검이나 납품 날짜가 정해져 있으면 그 날짜도 알려 주세요.</p>
       {% endif %}

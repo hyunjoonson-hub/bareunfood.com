@@ -35,51 +35,71 @@
       </div>
 
       {% if site.data.site.forms_open %}
-      <form class="consult-form" novalidate
-            data-msg-wait="스팸 확인이 아직 끝나지 않았습니다. 잠시 뒤 다시 눌러 주세요."
+      <form id="ask-form" class="consult-form" novalidate
+            data-msg-wait="스팸 확인을 하는 중입니다. 아래에 확인 상자가 보이면 눌러 주시고, 잠시 뒤 다시 보내 주세요."
             data-msg-sending="보내는 중…"
             data-msg-ok="잘 받았습니다. 대표가 읽고 이메일로 답해 드리겠습니다."
             data-msg-fail="보내지 못했습니다. 잠시 뒤 다시 보내 보시거나 이메일({{ site.data.site.email }})로 보내 주세요."
+            data-msg-required="이 칸을 적어 주세요."
+            data-msg-pick="하나를 골라 주세요."
+            data-msg-email-format="이메일 주소를 다시 확인해 주세요. 예: name@example.com"
+            data-msg-consent="보내시려면 개인정보 안내에 동의해 주세요."
+            data-msg-check="빨간 글씨로 표시한 칸을 확인해 주세요."
+            data-msg-check-many="확인할 칸이 {n}개 있습니다. 빨간 글씨로 표시한 칸을 확인해 주세요."
             data-msg-not-ready="온라인 고민 상담은 아직 열지 않았습니다. 지금은 이메일({{ site.data.site.email }})이나 전화·문자({{ site.data.site.phone_display }})로 보내 주세요.">
         <input type="hidden" name="form_type" value="question">
         <input type="hidden" name="lang" value="ko">
+        <p class="form-lead">별표(<span class="req">*</span>)가 붙은 칸은 꼭 적어 주세요.</p>
 
-        <div class="field">
-          <label for="question">물어보실 내용<span class="req" aria-hidden="true">*</span><span class="hint">어떤 제품인지, 언제까지 풀어야 하는 일인지 적어 주시면 더 정확히 답할 수 있습니다.</span></label>
-          <textarea id="question" name="question" required maxlength="4000" class="tall"></textarea>
-        </div>
-
-        <fieldset>
-          <legend>질문 분야<span class="hint">모르시면 비워 두셔도 됩니다</span></legend>
-          <div class="choices">
-            <label class="choice"><input type="radio" name="concern" value="inspection"><span>점검 대비<small>FDA·주 정부 점검</small></span></label>
-            <label class="choice"><input type="radio" name="concern" value="supplier_docs"><span>납품 서류<small>마트·유통사가 요구하는 서류</small></span></label>
-            <label class="choice"><input type="radio" name="concern" value="label"><span>라벨<small>알레르기 유발 성분·영양성분표</small></span></label>
-            <label class="choice"><input type="radio" name="concern" value="training"><span>직원 교육<small>위생 교육과 교육 기록</small></span></label>
-            <label class="choice"><input type="radio" name="concern" value="certification"><span>인증 준비<small>SQF(식품 안전 인증 기준) 같은 인증</small></span></label>
-            <label class="choice"><input type="radio" name="concern" value="other"><span>기타</span></label>
-          </div>
-        </fieldset>
-
-        <div class="field">
-          <label for="email">답을 받을 이메일<span class="req" aria-hidden="true">*</span></label>
-          <input type="email" id="email" name="email" autocomplete="email" required>
-        </div>
-
-        <div class="field-row">
+        <div class="form-part" role="group" aria-labelledby="part-question">
+          <h2 class="part-title" id="part-question">궁금하신 점</h2>
           <div class="field">
-            <label for="contact">성함<span class="hint">적지 않으셔도 됩니다</span></label>
+            <label for="question">물어보실 내용<span class="req" aria-hidden="true">*</span></label>
+            <p class="hint" id="question-hint">어떤 제품인지, 언제까지 풀어야 하는 일인지 적어 주시면 더 정확히 답할 수 있습니다.</p>
+            <textarea id="question" name="question" required maxlength="4000" class="tall" aria-describedby="question-hint"></textarea>
+          </div>
+          <fieldset aria-describedby="topic-hint">
+            <legend>질문 분야<span class="opt"> (선택)</span></legend>
+            <p class="hint" id="topic-hint">모르시면 비워 두셔도 됩니다.</p>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="concern" value="inspection"><span>점검 대비<small>FDA·주 정부 점검</small></span></label>
+              <label class="choice"><input type="radio" name="concern" value="supplier_docs"><span>납품 서류<small>마트·유통사가 요구하는 서류</small></span></label>
+              <label class="choice"><input type="radio" name="concern" value="label"><span>라벨<small>알레르기 유발 성분·영양성분표</small></span></label>
+              <label class="choice"><input type="radio" name="concern" value="training"><span>직원 교육<small>위생 교육과 교육 기록</small></span></label>
+              <label class="choice"><input type="radio" name="concern" value="certification"><span>인증 준비<small>SQF(식품 안전 인증 기준) 같은 인증</small></span></label>
+              <label class="choice"><input type="radio" name="concern" value="other"><span>기타</span></label>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="form-part" role="group" aria-labelledby="part-answer">
+          <h2 class="part-title" id="part-answer">답을 받을 곳</h2>
+          <div class="field">
+            <label for="email">답을 받을 이메일<span class="req" aria-hidden="true">*</span></label>
+            <input type="email" id="email" name="email" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="contact">성함<span class="opt"> (선택)</span></label>
             <input type="text" id="contact" name="contact" autocomplete="name">
           </div>
-          <div class="field">
-            <label for="business">업체 이름<span class="hint">적지 않으셔도 됩니다</span></label>
-            <input type="text" id="business" name="business" autocomplete="organization">
-          </div>
+          <fieldset>
+            <legend>답변 언어</legend>
+            <div class="choices small">
+              <label class="choice"><input type="radio" name="consult_lang" value="ko" checked><span>한국어</span></label>
+              <label class="choice"><input type="radio" name="consult_lang" value="en"><span lang="en">English</span></label>
+            </div>
+          </fieldset>
         </div>
 
-        <div class="field-row">
+        <div class="form-part" role="group" aria-labelledby="part-business" aria-describedby="business-hint">
+          <h2 class="part-title" id="part-business">업체 정보</h2>
+          <p class="part-hint" id="business-hint">모두 적지 않으셔도 됩니다. 알려 주시면 업종에 맞춰 답해 드릴 수 있습니다.</p>
           <div class="field">
-            <label for="industry">업종</label>
+            <label for="business">업체 이름<span class="opt"> (선택)</span></label>
+            <input type="text" id="business" name="business" autocomplete="organization">
+          </div>
+          <div class="field">
+            <label for="industry">업종<span class="opt"> (선택)</span></label>
             <select id="industry" name="industry">
               <option value="">고르지 않음</option>
               <option value="rte">김치·반찬·떡 같은 조리 식품 제조</option>
@@ -92,7 +112,7 @@
             </select>
           </div>
           <div class="field">
-            <label for="region">지역</label>
+            <label for="region">지역<span class="opt"> (선택)</span></label>
             <select id="region" name="region">
               <option value="">고르지 않음</option>
               <option value="nyc">뉴욕시</option>
@@ -104,39 +124,39 @@
           </div>
         </div>
 
-        <fieldset>
-          <legend>답변 언어</legend>
-          <div class="choices small">
-            <label class="choice"><input type="radio" name="consult_lang" value="ko" checked><span>한국어</span></label>
-            <label class="choice"><input type="radio" name="consult_lang" value="en"><span lang="en">English</span></label>
-          </div>
-        </fieldset>
-
         <div class="hp" aria-hidden="true">
           <label for="website">이 칸은 비워 두세요</label>
           <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
         </div>
 
-        <div class="field">
+        <div class="consent-box">
           <p class="consent-note">보내 주신 정보는 답변과 상담 연락에만 씁니다. 질문과 답변 화면에는 아래에서 허락하신 경우에만, 업체 이름을 빼고 올립니다. 다른 회사에 팔거나 넘기지 않습니다. <a href="../privacy/">개인정보 안내</a></p>
           <label class="consent">
             <input type="checkbox" name="consent" value="yes" required>
             <span>개인정보 안내를 읽었고, 연락받을 수 있도록 제 정보를 보내는 데 동의합니다.<span class="req" aria-hidden="true">*</span></span>
           </label>
-          <label class="consent publish-ok">
+          <label class="consent">
             <input type="checkbox" name="publish_ok" value="yes">
             <span>(선택) 제 질문과 답을 업체 이름과 알아볼 수 있는 내용을 빼고 질문과 답변 화면에 올려도 됩니다.</span>
           </label>
         </div>
 
-        <!-- Spam check (Cloudflare Turnstile): the site key comes from assets/form-config.js. -->
-        <div class="turnstile-slot"><div class="cf-turnstile" data-sitekey="" data-language="ko"></div></div>
+        <!-- Spam check (Cloudflare Turnstile): the site key comes from assets/form-config.js. It shows only when a click is needed; bareunTurnstileError is in consult.js. -->
+        <div class="turnstile-slot"><div class="cf-turnstile" data-sitekey="" data-language="ko" data-appearance="interaction-only" data-size="flexible" data-error-callback="bareunTurnstileError"></div></div>
 
         <div class="form-actions">
           <button type="submit" class="btn btn-primary">질문 보내기</button>
+          <small>답은 적어 주신 이메일로 드립니다.</small>
         </div>
         <div class="form-status" role="status" aria-live="polite" tabindex="-1"></div>
       </form>
+      <div class="form-done" hidden>
+        <svg class="done-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect x="1" y="1" width="38" height="38" rx="6" fill="currentColor"/><path d="M11 20.5l6 6 12-13" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h2 tabindex="-1">고민을 잘 받았습니다</h2>
+        <p>대표가 직접 읽고, 적어 주신 이메일로 답해 드리겠습니다. 알아봐야 하는 내용이면 조금 더 걸릴 수 있습니다.</p>
+        <p class="done-more">그동안 <a href="../faq/">자주 묻는 질문</a>에서 비슷한 질문을 찾아보셔도 좋습니다.</p>
+        <button type="button" class="btn" data-form-again>다른 질문 보내기</button>
+      </div>
       {% else %}
       <p><a class="btn btn-primary" href="mailto:{{ site.data.site.email }}?subject=%EB%AC%B4%EB%A3%8C%20%EA%B3%A0%EB%AF%BC%20%EC%83%81%EB%8B%B4">이메일로 질문 보내기</a></p>
       {% endif %}
