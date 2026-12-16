@@ -16,6 +16,10 @@
 #search .pagefind-ui__search-input { font-size: var(--size-3); font-weight: 400; height: 56px; }
 #search .pagefind-ui__search-input::placeholder { color: var(--gray); opacity: 1; }
 #search .pagefind-ui__search-clear { font-size: var(--size-4); color: var(--gray); }
+/* The box is 56px high (Pagefind's own is 64px), so the clear button and the magnifier are
+   resized to sit inside it; otherwise the button covers the box's bottom border. */
+#search .pagefind-ui__search-clear { top: 4px; right: 4px; height: 48px; }
+#search .pagefind-ui__form::before { top: 19px; }
 #search .pagefind-ui__message { font-size: var(--size-4); color: var(--gray); padding: var(--s2) 0; height: auto; }
 #search .pagefind-ui__results { border-top: var(--rule); margin-top: var(--s3); }
 #search .pagefind-ui__result { padding: var(--s3) 0; border-top: 1px solid var(--line); }
