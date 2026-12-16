@@ -40,9 +40,9 @@
     <nav class="main" id="site-menu" aria-label="{% if en %}Main menu{% else %}주요 메뉴{% endif %}">
       <button class="menu-close" type="button">{% if en %}Close{% else %}닫기{% endif %}</button>
       {%- if en -%}
-        {%- assign items = "services/|Services;self-check/|Self-check;faq/|FAQ;guide/|Guides;#about|About" | split: ';' -%}
+        {%- assign items = "services/|Services;self-check/|Self-check;faq/|FAQ;guide/|Guides;#about|About;search/|Search" | split: ';' -%}
       {%- else -%}
-        {%- assign items = "services/|서비스;self-check/|자가진단;faq/|자주 묻는 질문;guide/|자료실;news/|소식;#about|소개" | split: ';' -%}
+        {%- assign items = "services/|서비스;self-check/|자가진단;faq/|자주 묻는 질문;guide/|자료실;news/|소식;#about|소개;search/|검색" | split: ';' -%}
       {%- endif -%}
       {%- for it in items -%}
         {%- assign parts = it | split: '|' -%}

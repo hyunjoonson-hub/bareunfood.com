@@ -1,0 +1,43 @@
+---
+noindex: true
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Search the site | Bareun Food Compliance</title>
+<meta name="description" content="Search our guides, common questions and service pages.">
+{% include head-common.html %}
+<link rel="stylesheet" href="/pagefind/pagefind-ui.css">
+<link rel="stylesheet" href="../../assets/search.css?v={{ site.time | date: '%s' }}">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+{% include header.html %}
+
+<main id="main">
+  <section class="page-head">
+    <div class="wrap">
+      <h1>Search the site</h1>
+      <p class="lede">Search our guides, common questions and service pages. For example: allergen, label, recall, renewal.</p>
+    </div>
+  </section>
+
+  <section aria-label="Search">
+    <div class="wrap">
+      <div id="search" class="site-search"
+           data-placeholder="Type what you are looking for"
+           data-fail="Search could not be loaded. Please look in our guides or common questions."></div>
+      <noscript><p>Search needs JavaScript. Please look in our <a href="../guide/">guides</a> or <a href="../faq/">common questions</a>.</p></noscript>
+      <p class="list-more">Can't find it? Send us your question through <a href="../ask/">Free question by email</a>. Our founder reads it and answers by email.</p>
+    </div>
+  </section>
+</main>
+
+{% include footer.html %}
+<script src="/pagefind/pagefind-ui.js" defer></script>
+<script src="../../assets/search.js?v={{ site.time | date: '%s' }}" defer></script>
+</body>
+</html>
