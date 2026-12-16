@@ -18,7 +18,6 @@
       element: '#search',
       showImages: false,
       showSubResults: true,
-      autofocus: true,
       translations: { placeholder: box.getAttribute('data-placeholder') }
     });
     var q = new URLSearchParams(window.location.search).get('q');
