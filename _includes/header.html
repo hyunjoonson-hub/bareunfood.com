@@ -25,7 +25,7 @@
 <div class="topbar">
   <div class="wrap">
     {%- if en and now_s < until_s %}
-    <a class="deadline" href="{{ d.url }}"{% if en %} hreflang="ko"{% endif %} data-until="{{ site.data.site.deadline.until }}"><strong>{{ d.label }}</strong><span>{{ d.text }}</span></a>
+    <a class="deadline" href="{{ d.url }}" data-until="{{ site.data.site.deadline.until }}"><strong>{{ d.label }}</strong><span>{{ d.text }}</span></a>
     {%- else %}
     <span></span>
     {%- endif %}

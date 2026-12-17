@@ -14,8 +14,8 @@ deadline:
     url: "/guide/fda-registration-renewal/"
   en:
     label: "Next deadline"
-    text: "FDA food facility registration renewal, by December 31, 2026 · no fee (guide in Korean)"
-    url: "/guide/fda-registration-renewal/"
+    text: "FDA food facility registration renewal, by December 31, 2026 · no fee"
+    url: "/en/guide/fda-registration-renewal/"
 
 # Online forms on /contact/ and /ask/. While false, the forms are left out of the pages and
 # visitors see the phone number and email instead. Set to true only after both values in

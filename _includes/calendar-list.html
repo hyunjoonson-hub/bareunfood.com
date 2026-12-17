@@ -2,7 +2,11 @@
   Calendar rows from _data/calendar.yml, oldest first.
   {% assign cal_limit = 3 %}{% include calendar-list.html %} shows the next dated rows only (no row already in force);
   without cal_limit it shows every row. Rows past `until` are left out and also hide themselves in the browser.
+  Language comes from the address, as in header.html: pages under /en/ use the _en fields and link to the English guides.
 {%- endcomment -%}
+{%- assign cal_en = false -%}
+{%- assign cal_head4 = page.url | slice: 0, 4 -%}
+{%- if cal_head4 == '/en/' -%}{%- assign cal_en = true -%}{%- endif -%}
 {%- assign now_c = site.time | date: '%s' | plus: 0 -%}
 {%- assign shown = 0 %}
 <ul class="cal">
@@ -15,13 +19,24 @@
   {%- if state == 'set' and start_c < now_c -%}{%- unless c.until -%}{%- assign state = 'now' -%}{%- endunless -%}{%- endif -%}
   {%- if live %}
   {%- assign shown = shown | plus: 1 %}
+  {%- if cal_en -%}
+    {%- assign c_date = c.date_en -%}{%- assign c_title = c.title_en -%}{%- assign c_who = c.who_en -%}{%- assign c_todo = c.todo_en -%}{%- assign c_src = c.source_en -%}
+    {%- if state == 'now' -%}{%- assign c_state = 'In force' -%}{%- elsif state == 'set' -%}{%- assign c_state = 'Date set' -%}{%- else -%}{%- assign c_state = 'May change' -%}{%- endif -%}
+    {%- assign c_more = 'Read the guide' -%}
+    {%- if c.guide -%}{%- assign c_guide = '/en' | append: c.guide -%}{%- endif -%}
+  {%- else -%}
+    {%- assign c_date = c.date_ko -%}{%- assign c_title = c.title_ko -%}{%- assign c_who = c.who_ko -%}{%- assign c_todo = c.todo_ko -%}{%- assign c_src = c.source_ko -%}
+    {%- if state == 'now' -%}{%- assign c_state = '시행 중' -%}{%- elsif state == 'set' -%}{%- assign c_state = '날짜 확정' -%}{%- else -%}{%- assign c_state = '바뀔 수 있음' -%}{%- endif -%}
+    {%- assign c_more = '안내 글 보기' -%}
+    {%- assign c_guide = c.guide -%}
+  {%- endif %}
   <li id="{{ c.id }}"{% if c.until %} data-until="{{ c.until }}"{% endif %}>
-    <p class="day"><time datetime="{{ c.start }}">{{ c.date_ko }}</time><span class="state state-{{ state }}"{% if state == 'set' %}{% unless c.until %} data-start="{{ c.start }}"{% endunless %}{% endif %}>{% if state == 'now' %}시행 중{% elsif state == 'set' %}날짜 확정{% else %}바뀔 수 있음{% endif %}</span></p>
+    <p class="day"><time datetime="{{ c.start }}">{{ c_date }}</time><span class="state state-{{ state }}"{% if state == 'set' %}{% unless c.until %} data-start="{{ c.start }}"{% endunless %}{% endif %}>{{ c_state }}</span></p>
     <div>
-      <h3>{{ c.title_ko }}</h3>
-      <p class="who">{{ c.who_ko }}</p>
-      <p>{{ c.todo_ko }}</p>
-      <p class="src">{% if c.guide %}<a class="link-strong" href="{{ c.guide }}">안내 글 보기</a> {% endif %}<a href="{{ c.source_url }}" rel="noopener">{{ c.source_ko }}</a></p>
+      <h3>{{ c_title }}</h3>
+      <p class="who">{{ c_who }}</p>
+      <p>{{ c_todo }}</p>
+      <p class="src">{% if c.guide %}<a class="link-strong" href="{{ c_guide }}">{{ c_more }}</a> {% endif %}<a href="{{ c.source_url }}" rel="noopener">{{ c_src }}</a></p>
     </div>
   </li>
   {%- endif -%}
