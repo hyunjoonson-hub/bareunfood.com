@@ -1,7 +1,7 @@
 {%- comment -%}
   Calendar rows from _data/calendar.yml, oldest first.
   {% assign cal_limit = 3 %}{% include calendar-list.html %} shows the next dated rows only (no row already in force);
-  without cal_limit it shows every row. Rows past `until` are left out and also hide themselves in the browser.
+  without cal_limit it shows every row. A row with no `start` (date not confirmed) shows only in the full list. Rows past `until` are left out and also hide themselves in the browser.
   Language comes from the address, as in header.html: pages under /en/ use the _en fields and link to the English guides.
 {%- endcomment -%}
 {%- assign cal_en = false -%}
@@ -13,7 +13,7 @@
   {%- for c in site.data.calendar -%}
   {%- assign live = true -%}
   {%- if c.until -%}{%- assign until_c = c.until | date: '%s' | plus: 0 -%}{%- if now_c > until_c -%}{%- assign live = false -%}{%- endif -%}{%- endif -%}
-  {%- if cal_limit -%}{%- if c.status == 'now' -%}{%- assign live = false -%}{%- endif -%}{%- if shown == cal_limit -%}{%- assign live = false -%}{%- endif -%}{%- endif -%}
+  {%- if cal_limit -%}{%- if c.status == 'now' -%}{%- assign live = false -%}{%- endif -%}{%- unless c.start -%}{%- assign live = false -%}{%- endunless -%}{%- if shown == cal_limit -%}{%- assign live = false -%}{%- endif -%}{%- endif -%}
   {%- assign state = c.status -%}
   {%- assign start_c = c.start | date: '%s' | plus: 0 -%}
   {%- if state == 'set' and start_c < now_c -%}{%- unless c.until -%}{%- assign state = 'now' -%}{%- endunless -%}{%- endif -%}
@@ -31,7 +31,7 @@
     {%- assign c_guide = c.guide -%}
   {%- endif %}
   <li id="{{ c.id }}"{% if c.until %} data-until="{{ c.until }}"{% endif %}>
-    <p class="day"><time datetime="{{ c.start }}">{{ c_date }}</time><span class="state state-{{ state }}"{% if state == 'set' %}{% unless c.until %} data-start="{{ c.start }}"{% endunless %}{% endif %}>{{ c_state }}</span></p>
+    <p class="day">{% if c.start %}<time datetime="{{ c.start }}">{{ c_date }}</time>{% else %}<span class="nodate">{{ c_date }}</span>{% endif %}<span class="state state-{{ state }}"{% if state == 'set' %}{% unless c.until %} data-start="{{ c.start }}"{% endunless %}{% endif %}>{{ c_state }}</span></p>
     <div>
       <h3>{{ c_title }}</h3>
       <p class="who">{{ c_who }}</p>

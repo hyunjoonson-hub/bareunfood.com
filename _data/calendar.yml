@@ -1,4 +1,5 @@
 # 규정 달력. 자료실의 달력(_includes/calendar-list.html)이 이 파일을 쓴다. 날짜순으로 적는다.
+# 시작일이 확정되지 않은 항목은 start 없이 관련 항목 바로 뒤에 둔다.
 # status: now 이미 시행 중 / set 날짜 확정 / watch 바뀔 수 있음
 # until: 이 날부터 화면에서 숨는다. 시작한 뒤 계속되는 의무에는 쓰지 않는다. 시작일이 지나면 set은 저절로 "시행 중"으로 보인다.
 # guide: 자세한 안내 글이 있을 때만 적는다. 영어 달력(/en/guide/calendar/)은 /en 을 앞에 붙인 영어판으로 걸므로, 영어판이 있는 글만 적는다. 근거는 docs/facts-2026-12.md.
@@ -17,6 +18,22 @@
   who_en: "Banchan shops, delis, bakeries, food trucks and retail stores that make food, package it ahead of time and sell it on site"
   todo_en: "Check each food for the 9 major allergens, and list the ones it contains on the package or label. Small shops must follow this too."
   source_en: "New York State Department of Agriculture and Markets guidance"
+  checked: "2026-12-10"
+  guide: "/guide/ny-allergen-label/"
+- id: nyc-allergy-notice
+  # 시작일 미확정 (2026-12-17 대표 결정). start를 두지 않으면 날짜 칸이 비고, "다가오는 날짜" 목록에서 빠진다.
+  status: watch
+  date_ko: "시작일 미확정"
+  title_ko: "뉴욕시, 알레르기 안내문과 메뉴 문구가 없으면 벌금 통지서를 받을 수 있음"
+  who_ko: "뉴욕시의 식당과 케이터링 업체"
+  todo_ko: "직원이 보는 곳에 안내문을 붙이고 메뉴에 알레르기 문구를 넣으세요. 의무는 이미 시행 중이고, 벌금은 100달러입니다. 벌금을 언제부터 매기는지는 확정되지 않았으니, 아직 갖추지 않았다면 바로 갖추어 두세요."
+  source_url: "https://www.nyc.gov/site/doh/business/food-operators/required-signs.page"
+  source_ko: "뉴욕시 보건국 안내 (영어)"
+  date_en: "Start date not confirmed"
+  title_en: "New York City: restaurants without the allergy poster and menu statement can get a fine notice"
+  who_en: "Restaurants and caterers in New York City"
+  todo_en: "Put up the allergy poster where staff can see it and add the allergy statement to your menu. The requirement is already in effect, and the fine is $100. It is not confirmed when fines start, so if you have not done this yet, do it now."
+  source_en: "NYC Department of Health guidance"
   checked: "2026-12-10"
   guide: "/guide/ny-allergen-label/"
 - id: fda-renewal-2026
@@ -83,22 +100,6 @@
   todo_en: "Check your ingredients for Red 3, potassium bromate, propylparaben and brominated vegetable oil. If a food has any of them, it cannot be sold in California."
   source_en: "California Health and Safety Code 109025"
   checked: "2026-12-10"
-- id: nyc-allergy-notice
-  start: "2027-01-01"
-  status: set
-  date_ko: "2027년 1월부터 (며칠인지는 발표되지 않음)"
-  title_ko: "뉴욕시, 알레르기 안내문과 메뉴 문구가 없으면 벌금 통지서를 받을 수 있음"
-  who_ko: "뉴욕시의 식당과 케이터링 업체"
-  todo_ko: "직원이 보는 곳에 안내문을 붙이고 메뉴에 알레르기 문구를 넣으세요. 의무는 이미 시행 중이고, 벌금은 100달러입니다."
-  source_url: "https://www.nyc.gov/site/doh/business/food-operators/required-signs.page"
-  source_ko: "뉴욕시 보건국 안내 (영어)"
-  date_en: "From January 2027 (exact day not announced)"
-  title_en: "New York City: restaurants without the allergy poster and menu statement can get a fine notice"
-  who_en: "Restaurants and caterers in New York City"
-  todo_en: "Put up the allergy poster where staff can see it and add the allergy statement to your menu. The requirement is already in effect, and the fine is $100."
-  source_en: "NYC Department of Health guidance"
-  checked: "2026-12-10"
-  guide: "/guide/ny-allergen-label/"
 - id: fda-red-3
   start: "2027-01-15"
   status: set
