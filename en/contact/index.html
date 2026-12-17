@@ -36,54 +36,52 @@
 
       {% if site.data.site.forms_open %}
       <form id="consult-form" class="consult-form" novalidate
-            data-msg-wait="The spam check is still running. Press again in a moment."
+            data-msg-wait="The spam check is still running. If a check box appears just above the send button, tick it, then press send again in a moment."
             data-msg-sending="Sending…"
             data-msg-ok="Received. Our founder will contact you personally within two business days."
             data-msg-fail="Your request was not sent. Try again in a moment, or call or text {{ site.data.site.phone_display }}, or email {{ site.data.site.email }}."
+            data-msg-required="Please fill in this field."
+            data-msg-pick="Please choose one."
+            data-msg-email-format="Please check the email address, for example name@example.com."
+            data-msg-consent="To send this, please agree to the privacy notice."
+            data-msg-check="Please check the field marked in red."
+            data-msg-check-many="Please check the {n} fields marked in red."
             data-msg-need-contact="Please enter a phone number or an email address."
             data-msg-need-phone="To hear from us by call, text or KakaoTalk, enter a phone number."
             data-msg-need-email="To hear from us by email, enter an email address."
             data-msg-not-ready="Online requests are not open yet. For now, call or text {{ site.data.site.phone_display }}, or email {{ site.data.site.email }}.">
         <input type="hidden" name="form_type" value="consultation">
         <input type="hidden" name="lang" value="en">
+        <p class="form-lead">Fields with an asterisk (<span class="req">*</span>) are required.</p>
 
-        <fieldset>
-          <legend>What worries you<span class="req" aria-hidden="true">*</span></legend>
-          <div class="choices">
-            <label class="choice"><input type="radio" name="concern" value="inspection" required><span>Inspection prep<small>FDA (U.S. Food and Drug Administration) or state inspections</small></span></label>
-            <label class="choice"><input type="radio" name="concern" value="supplier_docs"><span>Buyer paperwork<small>What stores and distributors ask for</small></span></label>
-            <label class="choice"><input type="radio" name="concern" value="label"><span>Labels<small>Allergens, Nutrition Facts</small></span></label>
-            <label class="choice"><input type="radio" name="concern" value="training"><span>Staff training<small>Hygiene training and records</small></span></label>
-            <label class="choice"><input type="radio" name="concern" value="certification"><span>Certification<small>SQF (Safe Quality Food) and other food safety certifications</small></span></label>
-            <label class="choice"><input type="radio" name="concern" value="other"><span>Something else<small>Tell us below</small></span></label>
+        <div class="form-part" role="group" aria-labelledby="part-need">
+          <h2 class="part-title" id="part-need">What can we help with?</h2>
+          <fieldset>
+            <legend>What worries you<span class="req" aria-hidden="true">*</span></legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="concern" value="inspection" required><span>Inspection prep<small>FDA (U.S. Food and Drug Administration) or state inspections</small></span></label>
+              <label class="choice"><input type="radio" name="concern" value="supplier_docs"><span>Buyer paperwork<small>What stores and distributors ask for</small></span></label>
+              <label class="choice"><input type="radio" name="concern" value="label"><span>Labels<small>Allergens, Nutrition Facts</small></span></label>
+              <label class="choice"><input type="radio" name="concern" value="training"><span>Staff training<small>Hygiene training and records</small></span></label>
+              <label class="choice"><input type="radio" name="concern" value="certification"><span>Certification<small>SQF (Safe Quality Food) and other food safety certifications</small></span></label>
+              <label class="choice"><input type="radio" name="concern" value="other"><span>Something else<small>Tell us below</small></span></label>
+            </div>
+          </fieldset>
+          <div class="field">
+            <label for="message">Message<span class="opt"> (optional)</span></label>
+            <p class="hint" id="message-hint">Tell us the product and any inspection or delivery date already set, so we can come prepared.</p>
+            <textarea id="message" name="message" maxlength="4000" aria-describedby="message-hint"></textarea>
           </div>
-        </fieldset>
+        </div>
 
-        <div class="field-row">
+        <div class="form-part" role="group" aria-labelledby="part-business">
+          <h2 class="part-title" id="part-business">About your business</h2>
           <div class="field">
             <label for="business">Business name<span class="req" aria-hidden="true">*</span></label>
             <input type="text" id="business" name="business" autocomplete="organization" required>
           </div>
           <div class="field">
-            <label for="contact">Your name<span class="req" aria-hidden="true">*</span></label>
-            <input type="text" id="contact" name="contact" autocomplete="name" required>
-          </div>
-        </div>
-
-        <div class="field-row">
-          <div class="field">
-            <label for="phone">Phone<span class="hint">Leave a phone number, an email, or both</span></label>
-            <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel">
-          </div>
-          <div class="field">
-            <label for="email">Email</label>
-            <input type="email" id="email" name="email" autocomplete="email">
-          </div>
-        </div>
-
-        <div class="field-row">
-          <div class="field">
-            <label for="industry">Type of business</label>
+            <label for="industry">Type of business<span class="opt"> (optional)</span></label>
             <select id="industry" name="industry">
               <option value="">Prefer not to say</option>
               <option value="rte">Prepared foods (kimchi, banchan, rice cakes)</option>
@@ -96,7 +94,7 @@
             </select>
           </div>
           <div class="field">
-            <label for="region">Location</label>
+            <label for="region">Location<span class="opt"> (optional)</span></label>
             <select id="region" name="region">
               <option value="">Prefer not to say</option>
               <option value="nyc">New York City</option>
@@ -108,28 +106,38 @@
           </div>
         </div>
 
-        {% comment %}대표 확인: keep "KakaoTalk" as a contact choice while there is no company KakaoTalk channel? If removed, also drop "KakaoTalk" from data-msg-need-phone above{% endcomment %}
-        <fieldset>
-          <legend>Best way to reach you</legend>
-          <div class="choices small">
-            <label class="choice"><input type="radio" name="contact_by" value="phone" checked><span>Call</span></label>
-            <label class="choice"><input type="radio" name="contact_by" value="text"><span>Text</span></label>
-            <label class="choice"><input type="radio" name="contact_by" value="kakao"><span>KakaoTalk</span></label>
-            <label class="choice"><input type="radio" name="contact_by" value="email"><span>Email</span></label>
+        <div class="form-part" role="group" aria-labelledby="part-reach">
+          <h2 class="part-title" id="part-reach">How to reach you</h2>
+          <div class="field">
+            <label for="contact">Your name<span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="contact" name="contact" autocomplete="name" required>
           </div>
-        </fieldset>
-
-        <fieldset>
-          <legend>Consultation language</legend>
-          <div class="choices small">
-            <label class="choice"><input type="radio" name="consult_lang" value="en" checked><span>English</span></label>
-            <label class="choice"><input type="radio" name="consult_lang" value="ko"><span lang="ko">한국어</span></label>
+          {% comment %}대표 확인: keep "KakaoTalk" as a contact choice while there is no company KakaoTalk channel? If removed, also drop "KakaoTalk" from data-msg-need-phone above{% endcomment %}
+          <fieldset>
+            <legend>Best way to reach you</legend>
+            <div class="choices small">
+              <label class="choice"><input type="radio" name="contact_by" value="phone" checked><span>Call</span></label>
+              <label class="choice"><input type="radio" name="contact_by" value="text"><span>Text</span></label>
+              <label class="choice"><input type="radio" name="contact_by" value="kakao"><span>KakaoTalk</span></label>
+              <label class="choice"><input type="radio" name="contact_by" value="email"><span>Email</span></label>
+            </div>
+          </fieldset>
+          <p class="part-hint" id="reach-hint">Enter at least one: a phone number or an email.</p>
+          <div class="field">
+            <label for="phone">Phone</label>
+            <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" aria-describedby="reach-hint">
           </div>
-        </fieldset>
-
-        <div class="field">
-          <label for="message">Message<span class="hint">Tell us the product and any inspection or delivery date already set, so we can come prepared.</span></label>
-          <textarea id="message" name="message" maxlength="4000"></textarea>
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" autocomplete="email" aria-describedby="reach-hint">
+          </div>
+          <fieldset>
+            <legend>Consultation language</legend>
+            <div class="choices small">
+              <label class="choice"><input type="radio" name="consult_lang" value="en" checked><span>English</span></label>
+              <label class="choice"><input type="radio" name="consult_lang" value="ko"><span lang="ko">한국어</span></label>
+            </div>
+          </fieldset>
         </div>
 
         <div class="hp" aria-hidden="true">
@@ -137,7 +145,7 @@
           <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
         </div>
 
-        <div class="field">
+        <div class="consent-box">
           <p class="consent-note">We use what you send only to answer you and to contact you about a consultation. We do not sell it or pass it to other companies. <a href="../privacy/">Privacy notice</a></p>
           <label class="consent">
             <input type="checkbox" name="consent" value="yes" required>
@@ -145,8 +153,8 @@
           </label>
         </div>
 
-        <!-- Spam check (Cloudflare Turnstile): the site key comes from assets/form-config.js. -->
-        <div class="turnstile-slot"><div class="cf-turnstile" data-sitekey="" data-language="en"></div></div>
+        <!-- Spam check (Cloudflare Turnstile): the site key comes from assets/form-config.js. It shows only when a click is needed; bareunTurnstileError is in consult.js. -->
+        <div class="turnstile-slot"><div class="cf-turnstile" data-sitekey="" data-language="en" data-appearance="interaction-only" data-size="flexible" data-callback="bareunTurnstileOk" data-error-callback="bareunTurnstileError" data-before-interactive-callback="bareunTurnstileShown"></div></div>
 
         <div class="form-actions">
           <button type="submit" class="btn btn-primary">Send request</button>
@@ -154,6 +162,13 @@
         </div>
         <div class="form-status" role="status" aria-live="polite" tabindex="-1"></div>
       </form>
+      <div class="form-done" hidden>
+        <svg class="done-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect x="1" y="1" width="38" height="38" rx="6" fill="currentColor"/><path d="M11 20.5l6 6 12-13" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h2 tabindex="-1">We received your request</h2>
+        <p>Our founder will contact you personally within two business days. If it is urgent, call or text <a href="tel:{{ site.data.site.phone_tel }}">{{ site.data.site.phone_display }}</a>.</p>
+        <p class="done-more">While you wait, the <a href="../self-check/">5-minute self-check</a> shows you where your business stands today.</p>
+        <button type="button" class="btn" data-form-again>Send another request</button>
+      </div>
       {% else %}
       <p class="note-line" style="margin:0">In your email or text, tell us your business name, what you make and what worries you. If you have an inspection or delivery date, include it.</p>
       {% endif %}
