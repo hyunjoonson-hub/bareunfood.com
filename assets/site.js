@@ -54,11 +54,12 @@
     if (!isNaN(until) && Date.now() >= until) dls[i].hidden = true;
   }
 
-  // 2a. Calendar: a fixed date becomes "시행 중" on its first day.
+  // 2a. Calendar: a fixed date becomes "시행 중" ("In force" on English pages) on its first day.
   var starts = doc.querySelectorAll('.state[data-start]');
+  var inForce = doc.documentElement.lang === 'en' ? 'In force' : '시행 중';
   for (var v = 0; v < starts.length; v++) {
     if (Date.now() >= Date.parse(starts[v].getAttribute('data-start') + 'T00:00:00-05:00')) {
-      starts[v].textContent = '시행 중';
+      starts[v].textContent = inForce;
       starts[v].className = 'state state-now';
     }
   }

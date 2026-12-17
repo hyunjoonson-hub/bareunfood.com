@@ -1,7 +1,8 @@
 # 규정 달력. 자료실의 달력(_includes/calendar-list.html)이 이 파일을 쓴다. 날짜순으로 적는다.
 # status: now 이미 시행 중 / set 날짜 확정 / watch 바뀔 수 있음
 # until: 이 날부터 화면에서 숨는다. 시작한 뒤 계속되는 의무에는 쓰지 않는다. 시작일이 지나면 set은 저절로 "시행 중"으로 보인다.
-# guide: 자세한 안내 글이 있을 때만 적는다. 근거는 docs/facts-2026-12.md.
+# guide: 자세한 안내 글이 있을 때만 적는다. 영어 달력(/en/guide/calendar/)은 /en 을 앞에 붙인 영어판으로 걸므로, 영어판이 있는 글만 적는다. 근거는 docs/facts-2026-12.md.
+# _en 줄: 영어 달력이 쓰는 영어 문구. 한국어 줄을 고치면 영어 줄도 같이 고친다.
 - id: ny-allergen-label
   start: "2026-11-12"
   status: now
@@ -11,6 +12,11 @@
   todo_ko: "음식마다 알레르기 유발 성분 9가지가 들었는지 확인하고, 든 것을 포장이나 라벨에 적으세요. 가게가 작아도 지켜야 합니다."
   source_url: "https://agriculture.ny.gov/allergen-law-guidance"
   source_ko: "뉴욕주 농업시장부 안내 (영어)"
+  date_en: "Since November 12, 2026"
+  title_en: "New York State: allergen labels on food prepackaged and sold in the store"
+  who_en: "Banchan shops, delis, bakeries, food trucks and retail stores that make food, package it ahead of time and sell it on site"
+  todo_en: "Check each food for the 9 major allergens, and list the ones it contains on the package or label. Small shops must follow this too."
+  source_en: "New York State Department of Agriculture and Markets guidance"
   checked: "2026-12-10"
   guide: "/guide/ny-allergen-label/"
 - id: fda-renewal-2026
@@ -23,6 +29,11 @@
   todo_ko: "던스(DUNS) 번호가 있는지부터 확인하고 FDA 화면에서 갱신하세요. 수수료는 없습니다."
   source_url: "https://www.fda.gov/food/hfp-constituent-updates/fda-reminds-food-facilities-biennial-renewal-requirements"
   source_ko: "FDA 2년 갱신 안내 (영어)"
+  date_en: "By December 31, 2026"
+  title_en: "FDA (U.S. Food and Drug Administration) food facility registration renewal deadline"
+  who_en: "Food plants and warehouses registered with FDA"
+  todo_en: "First check whether you have a DUNS number, then renew on the FDA website. There is no fee."
+  source_en: "FDA notice on the two-year renewal"
   checked: "2026-12-10"
   guide: "/guide/fda-registration-renewal/"
 - id: fda-qualified-facility-attestation-2026
@@ -35,6 +46,11 @@
   todo_ko: "소규모 자격 업체(2023~2025년 매출 기준)라면 등록 갱신과 같은 기간에 FDA에 신고를 내세요."
   source_url: "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-117/subpart-D/section-117.201"
   source_ko: "연방 규정 117.201 (영어)"
+  date_en: "By December 31, 2026"
+  title_en: "FDA qualified facility attestation deadline"
+  who_en: "FDA-registered food plants with low sales that file an attestation instead of a food safety plan"
+  todo_en: "If you are a qualified facility (based on 2023 to 2025 sales), file the attestation with FDA in the same period as the registration renewal."
+  source_en: "Federal rule 21 CFR 117.201"
   checked: "2026-12-15"
   guide: "/guide/food-safety-plan-who-needs/"
 - id: sqf-edition-10
@@ -46,6 +62,11 @@
   todo_ko: "다음 심사 날짜를 확인하세요. 1월 1일 전에 받는 심사는 9판, 그날부터 받는 심사는 10판으로 합니다."
   source_url: "https://www.sqfi.com/news/blog/view/sqfi-blog/2026/12/02/sqf-edition-10-earns-gfsi-recognition.-audits-begin-january-1--2027"
   source_ko: "SQF 인증 운영 기관(SQFI) 발표 (영어)"
+  date_en: "From January 1, 2027"
+  title_en: "SQF (a food safety certification standard): audits move to Edition 10"
+  who_en: "Businesses that hold or are preparing for SQF certification. This is a private certification, not a law."
+  todo_en: "Check the date of your next audit. Audits before January 1 use Edition 9, and audits from that day on use Edition 10."
+  source_en: "Announcement from the SQF Institute (SQFI), which runs the certification"
   checked: "2026-12-10"
 - id: ca-ab418
   start: "2027-01-01"
@@ -56,6 +77,11 @@
   todo_ko: "원재료에 적색 3호(Red 3), 브롬산칼륨, 프로필파라벤, 브롬화 식물성 기름이 있는지 보세요. 하나라도 있으면 캘리포니아에서 팔 수 없습니다."
   source_url: "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=HSC&sectionNum=109025"
   source_ko: "캘리포니아 보건안전법 109025 (영어)"
+  date_en: "From January 1, 2027"
+  title_en: "California bans 4 food additives"
+  who_en: "Only businesses that sell food into California"
+  todo_en: "Check your ingredients for Red 3, potassium bromate, propylparaben and brominated vegetable oil. If a food has any of them, it cannot be sold in California."
+  source_en: "California Health and Safety Code 109025"
   checked: "2026-12-10"
 - id: nyc-allergy-notice
   start: "2027-01-01"
@@ -66,6 +92,11 @@
   todo_ko: "직원이 보는 곳에 안내문을 붙이고 메뉴에 알레르기 문구를 넣으세요. 의무는 이미 시행 중이고, 벌금은 100달러입니다."
   source_url: "https://www.nyc.gov/site/doh/business/food-operators/required-signs.page"
   source_ko: "뉴욕시 보건국 안내 (영어)"
+  date_en: "From January 2027 (exact day not announced)"
+  title_en: "New York City: restaurants without the allergy poster and menu statement can get a fine notice"
+  who_en: "Restaurants and caterers in New York City"
+  todo_en: "Put up the allergy poster where staff can see it and add the allergy statement to your menu. The requirement is already in effect, and the fine is $100."
+  source_en: "NYC Department of Health guidance"
   checked: "2026-12-10"
   guide: "/guide/ny-allergen-label/"
 - id: fda-red-3
@@ -77,6 +108,11 @@
   todo_ko: "사탕, 과자, 케이크 장식, 색소의 원재료에 Red 3가 있는지 보고, 있으면 공급업체에 Red 3를 뺀 제품으로 바뀌는지 물어보세요. 이날 전에 만든 제품은 그 뒤에도 시장에 남아 있을 수 있습니다."
   source_url: "https://www.fda.gov/industry/color-additives/fdc-red-no-3"
   source_ko: "FDA 적색 3호 안내 (영어)"
+  date_en: "January 15, 2027"
+  title_en: "Red 3 (FD&C Red No. 3) banned in food"
+  who_en: "Makers of food or dietary supplements, and importers"
+  todo_en: "Check the ingredients of candy, snacks, cake decorations and colorings for Red 3. If you find it, ask your supplier whether they will switch to a product without Red 3. Products made before this date may stay on the market after it."
+  source_en: "FDA guidance on Red No. 3"
   checked: "2026-12-10"
 - id: fda-healthy
   start: "2028-02-25"
@@ -87,6 +123,11 @@
   todo_ko: "이 말을 쓰는 제품이 있는지 보세요. 있으면 포장을 새로 인쇄하기 전에 새 기준에 맞는지 확인하세요."
   source_url: "https://www.federalregister.gov/documents/2024/12/27/2024-29957/food-labeling-nutrient-content-claims-definition-of-term-healthy"
   source_ko: "연방 관보 (영어)"
+  date_en: "February 25, 2028"
+  title_en: "Using \"healthy\" on a package requires meeting the new definition"
+  who_en: "Only products that use the word \"healthy\" on the package"
+  todo_en: "Check whether any of your products use this word. If one does, check that it meets the new definition before you print new packaging."
+  source_en: "Federal Register"
   checked: "2026-12-10"
 - id: fsma-204
   start: "2028-07-20"
@@ -97,6 +138,11 @@
   todo_ko: "의회가 이날 전에는 집행하지 말라고 했고, FDA는 따르겠다고 했습니다. 우리가 다루는 식품이 목록에 있는지만 먼저 확인해 두세요."
   source_url: "https://www.fda.gov/food/food-safety-modernization-act-fsma/fsma-final-rule-requirements-additional-traceability-records-certain-foods"
   source_ko: "FDA 추적 기록 규정 안내 (영어)"
+  date_en: "Not enforced before July 20, 2028"
+  title_en: "Food traceability records rule (FSMA 204)"
+  who_en: "Businesses that handle foods on FDA's list, such as fresh cucumbers, peppers and leafy greens, shell eggs, fresh or frozen fish and shrimp, and oysters. Some businesses are exempt."
+  todo_en: "Congress told FDA not to enforce it before this date, and FDA said it would follow that. For now, just check whether any food you handle is on the list."
+  source_en: "FDA guidance on the traceability rule"
   checked: "2026-12-10"
 - id: fda-renewal-2028
   start: "2028-10-01"
@@ -108,5 +154,10 @@
   todo_ko: "짝수 해마다 이 기간에 갱신합니다. 그 전에 주소나 담당자가 바뀌면 60일 안에 등록을 고치세요."
   source_url: "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-1/subpart-H"
   source_ko: "연방 규정 21편 1부 H절 (영어)"
+  date_en: "October 1 to December 31, 2028"
+  title_en: "FDA food facility registration: next renewal period"
+  who_en: "Food plants and warehouses registered with FDA"
+  todo_en: "You renew in this period every even-numbered year. If your address or contact person changes before then, update your registration within 60 days."
+  source_en: "21 CFR Part 1, Subpart H"
   checked: "2026-12-10"
   guide: "/guide/fda-registration-renewal/"

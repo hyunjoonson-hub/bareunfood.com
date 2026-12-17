@@ -1,0 +1,61 @@
+---
+updated: 2026-12-17
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Food Rule Calendar: Dates for New York Food Businesses | Bareun Food Compliance</title>
+<meta name="description" content="Rule dates for food plants and shops in New York, in one place. Each date says who it applies to and what to do.">
+<meta property="og:title" content="Food Rule Calendar: Dates for New York Food Businesses | Bareun Food Compliance">
+<meta property="og:description" content="Rule dates for food plants and shops in New York, in one place. Each date says who it applies to and what to do.">
+{% include head-common.html %}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+{% include header.html %}
+
+<main id="main">
+  <section class="page-head">
+    <div class="wrap">
+      <h1>Rule calendar</h1>
+      <p class="lede">Dates that food plants and shops need to keep track of, with who each one applies to and what to do.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="cal-title">
+    <div class="wrap">
+      <h2 class="vh" id="cal-title">Rule dates</h2>
+      {% include calendar-list.html %}
+    </div>
+  </section>
+
+  <section class="alt" aria-labelledby="not-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="not-title">Not law yet</h2>
+        <p>These were in the news, but you do not have to follow them now. If one becomes law, we move it to the calendar above.</p>
+      </div>
+      <ul class="cal">
+        {%- for n in site.data.not_law %}
+        <li>
+          <p class="day"><span class="state state-watch">Not law</span></p>
+          <div>
+            <h3>{{ n.title_en }}</h3>
+            <p>{{ n.text_en }}</p>
+            <p class="src"><a href="{{ n.source_url }}" rel="noopener">Original source</a></p>
+          </div>
+        </li>
+        {%- endfor %}
+      </ul>
+      <p class="note-line">This calendar is general information, not legal advice. Dates can change, so check the original source linked to each item before you decide.</p>
+      <p class="note-line"><a href="/guide/calendar/" hreflang="ko" lang="ko">이 달력의 한국어판</a></p>
+    </div>
+  </section>
+</main>
+
+{% include footer.html %}
+</body>
+</html>
