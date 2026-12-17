@@ -1,0 +1,39 @@
+---
+updated: 2026-12-17
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Food Safety Lessons from Real Cases | Bareun Food Compliance</title>
+<meta name="description" content="Real cases from FDA and CDC public records, explained in plain words: what happened, why it was a problem, and how it could have been prevented.">
+<meta property="og:title" content="Food safety lessons from real cases">
+<meta property="og:description" content="Real cases from FDA and CDC public records: what happened, why, and how it could have been prevented.">
+{% include head-common.html %}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+{% include header.html %}
+
+<main id="main">
+  <section class="page-head">
+    <div class="wrap">
+      <p class="eyebrow"><a href="/en/guide/">Guides</a></p>
+      <h1>Food safety lessons from real cases</h1>
+      <p class="lede">We pick real cases from the public records of FDA (the U.S. Food and Drug Administration) and CDC (the U.S. Centers for Disease Control and Prevention). For each one, we explain what happened, why it was a problem, and how it could have been prevented. We add about two new cases a month.</p>
+    </div>
+  </section>
+
+  <section aria-label="List of case studies">
+    <div class="wrap">
+      {% assign case_h = 'h2' %}{% include case-list.html %}
+      <p class="cases-note">Each article uses only what the public record says. Businesses are named as the record names them, and we do not judge them beyond the record. This is general information, not legal advice.</p>
+    </div>
+  </section>
+</main>
+
+{% include footer.html %}
+</body>
+</html>

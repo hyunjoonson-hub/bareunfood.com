@@ -1,0 +1,30 @@
+{%- comment -%} Case studies from _data/cases.yml. Set case_limit before including to show only the newest few. Headings are h3 unless case_h is set. {%- endcomment -%}
+{%- assign case_en = false -%}{%- assign head4 = page.url | slice: 0, 4 -%}{%- if head4 == '/en/' -%}{%- assign case_en = true -%}{%- endif -%}
+{%- assign case_h = case_h | default: 'h3' -%}
+<ul class="rlist">
+  {%- for c in site.data.cases %}
+  {%- if case_limit and forloop.index > case_limit %}{% break %}{% endif %}
+  <li>
+    {%- if case_en %}
+    <{{ case_h }}><a href="/en{{ c.url }}">{{ c.title_en }}</a></{{ case_h }}>
+    <p class="case-sum">{{ c.summary_en }}</p>
+    <dl class="facts">
+      <dt>Who it's for</dt>
+      <dd>{{ c.who_en }}</dd>
+      <dt>Record</dt>
+      <dd>{{ c.record_en }}</dd>
+    </dl>
+    {%- else %}
+    <{{ case_h }}><a href="{{ c.url }}">{{ c.title_ko }}</a></{{ case_h }}>
+    <p class="case-sum">{{ c.summary_ko }}</p>
+    <dl class="facts">
+      <dt>누구에게</dt>
+      <dd>{{ c.who_ko }}</dd>
+      <dt>근거 기록</dt>
+      <dd>{{ c.record_ko }}</dd>
+    </dl>
+    {%- endif %}
+  </li>
+  {%- endfor %}
+</ul>
+{%- assign case_limit = nil -%}{%- assign case_h = nil -%}
