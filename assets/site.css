@@ -107,9 +107,8 @@ header.site .wrap { display: flex; align-items: center; justify-content: space-b
 .brand-name { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 12px; }
 .brand small { font-weight: 400; font-size: var(--size-4); color: var(--gray); }
 .brand:hover { color: var(--ink); }
-/* Wide screens show the full menu in one row. Put the small line under the name (as the Korean header already shows it), and close up the menu gaps on the narrowest of these screens, so the English menu with News still fits on one row. */
+/* Wide screens (1121 px and up) show the full menu in one row, and the header is never wider than 1072 px there. Put the small line under the name, as the Korean header already shows it, so the English menu with News still fits. */
 @media (min-width: 1121px) { .brand-name { flex-direction: column; align-items: flex-start; } }
-@media (min-width: 1121px) and (max-width: 1279px) { nav.main { gap: var(--s2); } }
 nav.main { display: flex; align-items: center; gap: var(--s3); font-size: 15px; }
 nav.main a { color: var(--ink); text-decoration: none; white-space: nowrap; }
 nav.main a:hover { color: var(--green); }
@@ -118,6 +117,8 @@ nav.main .tel { font-weight: 700; white-space: nowrap; }
 nav.main .btn { min-height: 48px; padding: 12px 16px; font-size: var(--size-3); }
 nav.main .btn:hover { color: var(--on-orange); }
 nav.main .lang { display: none; }
+/* Kept after the nav.main rules above so it wins. The English menu has the longest row, so only it gets closer gaps on wide screens; the Korean menu keeps its spacing. */
+@media (min-width: 1121px) { html[lang="en"] nav.main { gap: var(--s2); } }
 .menu-btn, .menu-close { display: none; align-items: center; gap: var(--s1); font: inherit; font-size: 15px; font-weight: 700; color: var(--ink); background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 6px 12px; min-height: 40px; cursor: pointer; }
 .menu-btn .bars { display: inline-grid; gap: 4px; width: 16px; }
 .menu-btn .bars i { display: block; height: 2px; background: currentColor; border-radius: 1px; }
