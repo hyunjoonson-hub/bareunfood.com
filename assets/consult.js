@@ -27,8 +27,14 @@
 
   // Turnstile calls this (data-error-callback) when the check cannot run, e.g. blocked by the network.
   // The form then sends without a token, and the server's own check decides.
+  // A token (data-callback) means it works again, so the wait comes back.
+  // When it asks for a click (data-before-interactive-callback), the slot gets room above the button.
   var turnstileFailed = false;
   window.bareunTurnstileError = function () { turnstileFailed = true; };
+  window.bareunTurnstileOk = function () { turnstileFailed = false; };
+  window.bareunTurnstileShown = function () {
+    Array.prototype.forEach.call(document.querySelectorAll(".turnstile-slot"), function (slot) { slot.classList.add("shown"); });
+  };
 
   Array.prototype.forEach.call(document.querySelectorAll("form.consult-form"), setUp);
 
@@ -43,6 +49,7 @@
     var waits = 0;
     var errorCount = 0;
     var byTouched = false;
+    var autoEmail = false;
 
     function msg(key) { return form.getAttribute("data-msg-" + key) || ""; }
     function show(kind, text, focus) {
@@ -165,11 +172,10 @@
         var phone = phoneEl.value.trim(), email = emailEl.value.trim();
         var pickedBy = form.querySelector('input[name="contact_by"]:checked');
         var by = pickedBy ? pickedBy.value : "";
-        // Someone who leaves only an email and never changed "best way to reach you" means email.
-        if (!phone && email && !byTouched && by !== "email") {
-          var byEmail = form.querySelector('input[name="contact_by"][value="email"]');
-          if (byEmail) { byEmail.checked = true; by = "email"; }
-        }
+        // Someone who leaves only an email and never changed "best way to reach you" means email;
+        // the sheet gets "email" for this send only, and the choice on screen is left as it is.
+        autoEmail = !phone && !!email && !byTouched && by !== "email";
+        if (autoEmail) by = "email";
         var target = null, text = "";
         if (!phone && !email) { target = phoneEl; text = msg("need-contact"); }
         else if (by === "email" && !email) { target = emailEl; text = msg("need-email"); }
@@ -252,6 +258,7 @@
       data.consent = !!(form.elements.consent && form.elements.consent.checked);
       data.consentVersion = CONSENT_VERSION;
       if (form.elements.publish_ok) data.publish_ok = form.elements.publish_ok.checked;
+      if (autoEmail) data.contact_by = "email";
       data.token = tokenEl ? tokenEl.value : "";
       data.page = location.pathname;
 

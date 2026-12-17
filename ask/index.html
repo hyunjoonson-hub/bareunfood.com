@@ -36,7 +36,7 @@
 
       {% if site.data.site.forms_open %}
       <form id="ask-form" class="consult-form" novalidate
-            data-msg-wait="스팸 확인을 하는 중입니다. 아래에 확인 상자가 보이면 눌러 주시고, 잠시 뒤 다시 보내 주세요."
+            data-msg-wait="스팸 확인을 하는 중입니다. 보내기 단추 바로 위에 확인 상자가 보이면 눌러 주시고, 잠시 뒤 다시 보내 주세요."
             data-msg-sending="보내는 중…"
             data-msg-ok="잘 받았습니다. 대표가 읽고 이메일로 답해 드리겠습니다."
             data-msg-fail="보내지 못했습니다. 잠시 뒤 다시 보내 보시거나 이메일({{ site.data.site.email }})로 보내 주세요."
@@ -93,7 +93,7 @@
 
         <div class="form-part" role="group" aria-labelledby="part-business" aria-describedby="business-hint">
           <h2 class="part-title" id="part-business">업체 정보</h2>
-          <p class="part-hint" id="business-hint">모두 적지 않으셔도 됩니다. 알려 주시면 업종에 맞춰 답해 드릴 수 있습니다.</p>
+          <p class="part-hint" id="business-hint">모두 비워 두셔도 됩니다. 알려 주시면 업종에 맞춰 답해 드릴 수 있습니다.</p>
           <div class="field">
             <label for="business">업체 이름<span class="opt"> (선택)</span></label>
             <input type="text" id="business" name="business" autocomplete="organization">
@@ -142,7 +142,7 @@
         </div>
 
         <!-- Spam check (Cloudflare Turnstile): the site key comes from assets/form-config.js. It shows only when a click is needed; bareunTurnstileError is in consult.js. -->
-        <div class="turnstile-slot"><div class="cf-turnstile" data-sitekey="" data-language="ko" data-appearance="interaction-only" data-size="flexible" data-error-callback="bareunTurnstileError"></div></div>
+        <div class="turnstile-slot"><div class="cf-turnstile" data-sitekey="" data-language="ko" data-appearance="interaction-only" data-size="flexible" data-callback="bareunTurnstileOk" data-error-callback="bareunTurnstileError" data-before-interactive-callback="bareunTurnstileShown"></div></div>
 
         <div class="form-actions">
           <button type="submit" class="btn btn-primary">질문 보내기</button>

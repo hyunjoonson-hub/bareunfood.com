@@ -36,7 +36,7 @@
 
       {% if site.data.site.forms_open %}
       <form id="consult-form" class="consult-form" novalidate
-            data-msg-wait="The spam check is still running. If a check box appears below, tick it, then press send again in a moment."
+            data-msg-wait="The spam check is still running. If a check box appears just above the send button, tick it, then press send again in a moment."
             data-msg-sending="Sending…"
             data-msg-ok="Received. Our founder will contact you personally within two business days."
             data-msg-fail="Your request was not sent. Try again in a moment, or call or text {{ site.data.site.phone_display }}, or email {{ site.data.site.email }}."
@@ -122,7 +122,7 @@
               <label class="choice"><input type="radio" name="contact_by" value="email"><span>Email</span></label>
             </div>
           </fieldset>
-          <p class="part-hint" id="reach-hint">Enter at least one: a phone number or an email.<span class="req" aria-hidden="true">*</span></p>
+          <p class="part-hint" id="reach-hint">Enter at least one: a phone number or an email.</p>
           <div class="field">
             <label for="phone">Phone</label>
             <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" aria-describedby="reach-hint">
@@ -154,7 +154,7 @@
         </div>
 
         <!-- Spam check (Cloudflare Turnstile): the site key comes from assets/form-config.js. It shows only when a click is needed; bareunTurnstileError is in consult.js. -->
-        <div class="turnstile-slot"><div class="cf-turnstile" data-sitekey="" data-language="en" data-appearance="interaction-only" data-size="flexible" data-error-callback="bareunTurnstileError"></div></div>
+        <div class="turnstile-slot"><div class="cf-turnstile" data-sitekey="" data-language="en" data-appearance="interaction-only" data-size="flexible" data-callback="bareunTurnstileOk" data-error-callback="bareunTurnstileError" data-before-interactive-callback="bareunTurnstileShown"></div></div>
 
         <div class="form-actions">
           <button type="submit" class="btn btn-primary">Send request</button>

@@ -82,7 +82,7 @@
 
 /* Spam check: shown only when Cloudflare needs the visitor to click, so no empty gap otherwise */
 .turnstile-slot { margin: 0; }
-.turnstile-slot .cf-turnstile iframe { margin-bottom: var(--s2); }
+.turnstile-slot.shown { margin-bottom: var(--s2); }
 
 .form-actions { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s2); align-items: center; }
 .form-actions button { cursor: pointer; font-family: inherit; min-height: 52px; padding-left: var(--s4); padding-right: var(--s4); font-size: var(--size-3); }

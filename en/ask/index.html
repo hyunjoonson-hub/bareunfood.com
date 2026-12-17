@@ -36,7 +36,7 @@
 
       {% if site.data.site.forms_open %}
       <form id="ask-form" class="consult-form" novalidate
-            data-msg-wait="The spam check is still running. If a check box appears below, tick it, then press send again in a moment."
+            data-msg-wait="The spam check is still running. If a check box appears just above the send button, tick it, then press send again in a moment."
             data-msg-sending="Sending…"
             data-msg-ok="Received. Our founder will read it and answer by email."
             data-msg-fail="Your question was not sent. Try again in a moment, or email it to {{ site.data.site.email }}."
@@ -142,7 +142,7 @@
         </div>
 
         <!-- Spam check (Cloudflare Turnstile): the site key comes from assets/form-config.js. It shows only when a click is needed; bareunTurnstileError is in consult.js. -->
-        <div class="turnstile-slot"><div class="cf-turnstile" data-sitekey="" data-language="en" data-appearance="interaction-only" data-size="flexible" data-error-callback="bareunTurnstileError"></div></div>
+        <div class="turnstile-slot"><div class="cf-turnstile" data-sitekey="" data-language="en" data-appearance="interaction-only" data-size="flexible" data-callback="bareunTurnstileOk" data-error-callback="bareunTurnstileError" data-before-interactive-callback="bareunTurnstileShown"></div></div>
 
         <div class="form-actions">
           <button type="submit" class="btn btn-primary">Send question</button>
