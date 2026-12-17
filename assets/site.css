@@ -107,6 +107,9 @@ header.site .wrap { display: flex; align-items: center; justify-content: space-b
 .brand-name { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 12px; }
 .brand small { font-weight: 400; font-size: var(--size-4); color: var(--gray); }
 .brand:hover { color: var(--ink); }
+/* Wide screens show the full menu in one row. Put the small line under the name (as the Korean header already shows it), and close up the menu gaps on the narrowest of these screens, so the English menu with News still fits on one row. */
+@media (min-width: 1121px) { .brand-name { flex-direction: column; align-items: flex-start; } }
+@media (min-width: 1121px) and (max-width: 1279px) { nav.main { gap: var(--s2); } }
 nav.main { display: flex; align-items: center; gap: var(--s3); font-size: 15px; }
 nav.main a { color: var(--ink); text-decoration: none; white-space: nowrap; }
 nav.main a:hover { color: var(--green); }
