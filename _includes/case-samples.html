@@ -1,5 +1,5 @@
 {%- comment -%} Made-up sample documents shown with a case study or on /examples/.
-  {% include case-samples.html set="emp" %} or set="ivp". Add nonote=true to leave out the made-up note. Pictures in /assets/samples/ are made from
+  {% include case-samples.html set="emp" %} or set="ivp". Add nonote=true to leave out the made-up note, title="..." for a small heading above the set. Pictures in /assets/samples/ are made from
   scripts/samples/docs.py (run: python3 scripts/samples/docs.py assets/samples); each page carries a "SAMPLE" watermark and a made-up company name.
   Bases: emp = 21 CFR 117.165(a)(3), (a)(4), (b)(3); 117.150(a), (d); 117.315(a)(1).
          ivp = 21 CFR 123.12(a)(2), (c); 123.9(a), (b)(1); FDA CPG Sec. 540.650. {%- endcomment -%}
@@ -8,34 +8,37 @@
 {%- if head4 == '/en/' -%}{%- assign en = true -%}{%- endif -%}
 {%- if include.set == 'emp' -%}
   {%- assign files = "emp-listeria-p1,emp-listeria-p2" | split: "," -%}
-  {%- assign heights = "1809,1650" | split: "," -%}
+  {%- assign heights = "1840,1650" | split: "," -%}
   {%- if en -%}
     {%- assign alts = "Sample page 1, Environmental Monitoring Procedure: Listeria, for a made-up kimchi plant. It lists the products covered, the test organism, swab sites and how often for zones 1 to 4, what to do when a result is positive, and how records are reviewed and kept.|Sample page 2, Corrective Action Record for a Listeria positive on a floor drain at the same made-up plant. It shows the result, five steps taken with dates, retest results and the review signature, with names blurred." | split: "|" -%}
     {%- assign caps = "Procedure: where, how often and what to do|Record: one positive result, handled and closed" | split: "|" -%}
   {%- else -%}
     {%- assign alts = "견본 1쪽, 지어낸 김치 공장의 영어 서류 Environmental Monitoring Procedure: Listeria. 대상 제품, 검사하는 균, 구역 1부터 4까지 채취 위치와 횟수, 균이 나왔을 때 할 일, 기록 검토와 보관이 적혀 있습니다.|견본 2쪽, 같은 공장의 Corrective Action Record. 바닥 배수구에서 리스테리아가 나온 결과와, 날짜를 적은 조치 다섯 단계, 재검사 결과, 검토 서명이 있습니다. 사람 이름은 흐리게 가렸습니다." | split: "|" -%}
-    {%- assign caps = "절차서: 어디를, 얼마나 자주, 나오면 무엇을|기록지: 균이 한 번 나온 일을 처리하고 닫은 기록" | split: "|" -%}
+    {%- assign caps = "절차서: 어디를, 얼마나 자주 검사하고 균이 나오면 무엇을 하는지|기록지: 균이 한 번 나온 일을 처리하고 닫은 기록" | split: "|" -%}
   {%- endif -%}
 {%- else -%}
   {%- assign files = "ivp-pollock-p1,ivp-pollock-p2" | split: "," -%}
   {%- assign heights = "1650,1650" | split: "," -%}
   {%- if en -%}
-    {%- assign alts = "Sample page 1, Importer Verification Procedure: Dried Pollock, for a made-up kimchi plant that imports dried fish from Korea. It lists product specifications, the verification steps taken for every lot and every year, what to do when a lot fails, and records.|Sample page 2, Lot Verification Log for the same product. Four lots are listed: two released, one held until records arrived, and one rejected because ungutted fish were found, with a follow-up note and names blurred." | split: "|" -%}
+    {%- assign alts = "Sample page 1, Importer Verification Procedure: Dried Pollock, for a made-up kimchi plant that imports dried fish from Korea. It lists product specifications, the verification steps taken for every lot and every year, what to do when a lot fails, and records.|Sample page 2, Lot Verification Log for the same product. Four lots are listed: two released, one held until records arrived, and one rejected because ungutted fish were found, with the yearly file check, a follow-up note and names blurred." | split: "|" -%}
     {%- assign caps = "Procedure: what we check before a lot is used|Log: one line per lot, including a rejected lot" | split: "|" -%}
   {%- else -%}
-    {%- assign alts = "견본 1쪽, 한국에서 마른 명태를 들여오는 지어낸 김치 공장의 영어 서류 Importer Verification Procedure: Dried Pollock. 제품 기준, 입고 때마다와 해마다 하는 확인, 기준에 맞지 않는 물건이 왔을 때 할 일, 기록이 적혀 있습니다.|견본 2쪽, 같은 제품의 Lot Verification Log. 입고 네 건 가운데 두 건은 통과, 한 건은 서류가 올 때까지 보류, 한 건은 내장을 빼지 않은 생선이 나와 돌려보낸 기록과 후속 조치가 있습니다. 사람 이름은 흐리게 가렸습니다." | split: "|" -%}
+    {%- assign alts = "견본 1쪽, 한국에서 마른 명태를 들여오는 지어낸 김치 공장의 영어 서류 Importer Verification Procedure: Dried Pollock. 제품 기준, 입고 때마다와 해마다 하는 확인, 기준에 맞지 않는 물건이 왔을 때 할 일, 기록이 적혀 있습니다.|견본 2쪽, 같은 제품의 Lot Verification Log. 입고 네 건 가운데 두 건은 통과, 한 건은 서류가 올 때까지 보류, 한 건은 내장을 빼지 않은 생선이 나와 돌려보낸 기록, 해마다 하는 서류 확인과 후속 조치가 있습니다. 사람 이름은 흐리게 가렸습니다." | split: "|" -%}
     {%- assign caps = "절차서: 물건을 쓰기 전에 확인하는 것|기록지: 입고마다 한 줄, 돌려보낸 건까지" | split: "|" -%}
   {%- endif -%}
+{%- endif %}
+{%- if include.title %}
+<h3 class="samples-title">{{ include.title }}</h3>
 {%- endif %}
 <div class="samples">
   {%- for f in files %}
   {%- assign i = forloop.index0 %}
   <figure>
-    <a href="/assets/samples/{{ f }}.webp"><img src="/assets/samples/{{ f }}-640.webp" srcset="/assets/samples/{{ f }}-640.webp 640w, /assets/samples/{{ f }}.webp 1275w" sizes="(max-width: 700px) 92vw, 460px" width="1275" height="{{ heights[i] }}" loading="lazy" decoding="async" alt="{{ alts[i] }}"></a>
+    <a href="/assets/samples/{{ f }}.webp" tabindex="-1" aria-hidden="true"><img src="/assets/samples/{{ f }}-640.webp" srcset="/assets/samples/{{ f }}-640.webp 640w, /assets/samples/{{ f }}.webp 1275w" sizes="(max-width: 640px) calc(100vw - 48px), (max-width: 1120px) calc(50vw - 36px), 524px" width="1275" height="{{ heights[i] }}" loading="lazy" decoding="async" alt="{{ alts[i] }}"></a>
     <figcaption>{{ caps[i] }} <a href="/assets/samples/{{ f }}.webp">{% if en %}Open full size{% else %}크게 보기{% endif %}</a></figcaption>
   </figure>
   {%- endfor %}
   {%- unless include.nonote %}
-  <p class="made-up">{% if en %}These documents are made up to show the format. The plant, people, lot codes and results are not real, and every page is marked SAMPLE. Each business's own procedures are written from its own hazard analysis and its own site.{% else %}형식을 보여 드리려고 지어낸 서류입니다. 공장, 사람, 입고 번호, 검사 결과 모두 실제가 아니며, 모든 쪽에 SAMPLE 표시가 있습니다. 실제 절차서는 업체마다 자기 위해 분석과 작업장에 맞춰 씁니다.{% endif %}</p>
+  <p class="made-up">{% if en %}These documents are made up to show the format. The plant, people, lot codes and results are not real, and every page is marked SAMPLE. Each business's own procedures are written from its own hazard analysis and its own site.{% else %}형식을 보여 드리려고 지어낸 서류입니다. 공장, 사람, 입고 번호, 검사 결과 모두 실제가 아니며, 모든 쪽에 SAMPLE 표시가 있습니다. 실제 절차서는 업체마다 자기 위해요소 분석과 작업장에 맞춰 씁니다.{% endif %}</p>
   {%- endunless %}
 </div>

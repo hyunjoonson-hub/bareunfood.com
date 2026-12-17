@@ -21,7 +21,7 @@ p.table(["Zone","Area","Example sites (full list on site map, Appendix A)","Site
 p.p("Sites rotate so that every site on the map is swabbed at least once a month. Swabs are taken with sterile sponges pre-moistened with neutralizing buffer and reach the lab within 24 hours, kept cold.",sz=22)
 p.h("2. When a result is positive   117.150(a)(1)(ii); 117.165(b)(3)(vii)")
 p.bullets([
- "Zone 1: hold all product made on that line since the last negative Zone 1 round. Test the held product for Listeria monocytogenes. Release only after a negative result and PCQI review.",
+ "Zone 1: hold all product made on that line since the last negative Zone 1 round. Test the held product for Listeria monocytogenes. Release only after a negative result and PCQI review. If any has shipped, the PCQI decides whether to recall it under the recall plan (117.139).",
  "Zone 2 or 3: clean and sanitize the site and the area around it. Swab the site and 3 nearby sites. Repeat until 3 rounds in a row are negative.",
  "Zone 4: clean and swab again. Check foot traffic and door practices into the ready-to-eat room.",
  "Same site positive twice in a row: take the equipment apart, find where the germ is living, and repair or replace the part.",
@@ -45,13 +45,13 @@ p.h("Steps taken   21 CFR 117.150(a)(2)")
 p.table(["Step","What we did","Date","Initials"],[
  ["1. Find and fix the problem (a)(2)(i)","Cleaned and sanitized the drain, cover and the floor 3 feet around it. Found a cracked drain cover holding water. Replaced the cover.","10/08, 10/09","S.P."],
  ["2. Check the area","Swabbed 3-02 again and 3 nearby sites (3-01, 3-03, 2-04). All negative.","10/12","S.P."],
- ["3. Confirm","Two more rounds on the same 4 sites. All negative. Site 3-02 back on routine rotation from 10/19.","10/14, 10/16","S.P."],
+ ["3. Confirm","Two more rounds on the same 4 sites. All negative. Then weekly swabs at 3-02 for 4 weeks from 10/19, logged on EM-LOG, before routine rotation.","10/14, 10/16","S.P."],
  ["4. Evaluate food (a)(2)(iii), (iv)","Zone 3 site, no food contact. Zone 1 and 2 negative in the same round and in every follow-up. PCQI decided no product hold was needed.","10/16","PCQI"],
  ["5. Stop it happening again (a)(2)(ii)","Drain covers added to the weekly maintenance check. Site 3-02 swabbed every week for the next 4 weeks.","10/19","PCQI"],
 ],[0.24,0.50,0.14,0.12],blurcells={(i,3) for i in range(5)})
 p.h("Review")
 p.p("All corrective actions are recorded and reviewed by the PCQI within 7 working days. 21 CFR 117.150(d); 117.165(a)(4)(i)",sz=22)
-p.table(["Same site positive before?","Equipment taken apart?","Closed"],[["No (first positive at 3-02 this year)","Not needed (drain cover replaced)","Yes, 10/19/2026"]],[0.38,0.38,0.24],sz=21)
+p.table(["Same site positive before?","Equipment taken apart?","Closed"],[["No (first positive at 3-02 this year)","Not needed (drain cover replaced)","Yes, 10/19/2026. Follow-up swabs tracked on EM-LOG."]],[0.38,0.38,0.24],sz=21)
 p.sign([("Reviewed by (PCQI)","Name on file"),("Date reviewed","10/19/2026")])
 p.finish(f"{OUT}/emp-listeria-p2.webp",1,1)
 
@@ -64,7 +64,7 @@ p.fields([
 ],blurkeys=())
 p.h("1. Product specifications   123.12(a)(2)(i)")
 p.bullets([
- "Fish are gutted before drying. Any fish over 5 inches that is not gutted is rejected, and so is the lot. (FDA CPG Sec. 540.650)",
+ "Fish are gutted before drying. Any fish over 5 inches that is not gutted is rejected (FDA CPG Sec. 540.650). We also reject the whole lot (our own rule).",
  "Dried to the limit in the foreign processor's HACCP plan. Target value on file.",
  "Free of insects, larvae, filth and signs of decomposition.",
  "Packed in sealed food-grade bags. Each case labeled with the species, processor name, country of origin and lot code.",
@@ -72,7 +72,7 @@ p.bullets([
 ])
 p.h("2. Affirmative steps we take   123.12(a)(2)(ii)")
 p.table(["Step","How often","Rule"],[
- ["Get the foreign processor's HACCP and sanitation monitoring records for the lot, in English, and review them before the lot is used","Every lot","123.12(a)(2)(ii)(A)"],
+ ["Get the foreign processor's HACCP and sanitation monitoring records for the lot and review them before the lot is used. We ask for English copies (our own rule).","Every lot","123.12(a)(2)(ii)(A)"],
  ["Keep on file an English copy of the processor's HACCP plan and the processor's written guarantee that the product is processed under 21 CFR Part 123","Checked every year","123.12(a)(2)(ii)(D)"],
  ["Receiving check: open 3 cases at random. Check gutting, insects, labels and packaging","Every lot","Our own check"],
 ],[0.62,0.18,0.20])
@@ -85,12 +85,12 @@ p.finish(f"{OUT}/ivp-pollock-p1.webp",1,1)
 
 # 4. Lot log
 p=Page("Form IVP-01-F1  ·  2026","Lot Verification Log: Dried Pollock")
-p.p("One line per lot. Fill in on the day the lot arrives. A lot is not used until the Result column says Released.",sz=22,color=(85,99,93))
-p.table(["Lot code","Arrived","Processor HACCP and sanitation records","Receiving check (3 cases)","Result","Initials, date"],[
- ["KP-2609-114","09/14","Received 09/12. Reviewed, complete.","Gutted. No insects. Labels OK.","Released","J.L. 09/14"],
- ["KP-2610-031","10/05","Not received by arrival.","Gutted. No insects. Labels OK.","HELD. Records arrived and reviewed 10/07. Released 10/07.","J.L. 10/07"],
- ["KP-2611-207","11/16","Received 11/13. Reviewed, complete.","2 fish in one case not gutted, about 7 inches long.","REJECTED. Whole lot held. Supplier told 11/16. Returned 11/20.","J.L. 11/20"],
- ["KP-2612-052","12/07","Received 12/04. Reviewed, complete.","Gutted. No insects. Labels OK.","Released","J.L. 12/07"],
+p.p("Importer: Example Kimchi Plant (made-up name), address on file. One line per lot. Fill in on the day the lot arrives. A lot is not used until the Result column says Released.",sz=22,color=(85,99,93))
+p.table(["Lot code","Arrived","Processor HACCP and sanitation records","Receiving check","Result","Initials, date, time"],[
+ ["KP-2609-114","09/14 08:40","Received 09/12. Reviewed, complete.","3 cases opened. Gutted. No insects. Labels OK.","Released","J.L. 09/14 09:20"],
+ ["KP-2610-031","10/05 09:15","Not received by arrival.","3 cases opened. Gutted. No insects. Labels OK.","HELD. Records arrived and reviewed 10/07. Released 10/07.","J.L. 10/07 14:05"],
+ ["KP-2611-207","11/16 08:55","Received 11/13. Reviewed, complete.","3 cases opened. 2 fish in one case not gutted, about 7 inches long.","REJECTED. Whole lot held. Supplier told 11/16. Returned 11/20.","J.L. 11/20 10:30"],
+ ["KP-2612-052","12/07 09:05","Received 12/04. Reviewed, complete.","6 cases opened (follow-up to KP-2611-207). Gutted. No insects. Labels OK.","Released","J.L. 12/07 11:40"],
 ],[0.15,0.10,0.22,0.20,0.20,0.13],blurcells={(i,5) for i in range(4)})
 p.h("Yearly file check   123.12(a)(2)(ii)(D)")
 p.table(["Item","On file","Checked"],[
