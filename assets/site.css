@@ -140,23 +140,37 @@ nav.main .lang { display: none; }
 }
 
 /* Menu links answer the pointer and the keyboard, so they read as links.
-   Wide screens: a green line grows under the word; the page you are on keeps its line.
+   Wide screens: a green line grows under the word; the section you are in keeps its line.
    The orange button lifts a little. Phone and tablet menu panel: the row gets a tint and
-   a green bar on its left. The line and tint show for everyone; only the growing and
-   lifting are left out for people who turn on reduced motion. */
+   a green bar on its left. Hover looks are only for devices that can hover, so a tap on a
+   touch screen leaves nothing stuck. The line, tint and shadow show for everyone; the
+   growing and the lift are left out for people who turn on reduced motion. */
 @media (min-width: 1121px) {
   nav.main a:not(.btn) { padding: 8px 0 6px; background-image: linear-gradient(var(--green), var(--green)); background-repeat: no-repeat; background-position: 0 100%; background-size: 0 2px; }
-  nav.main a:not(.btn):hover, nav.main a:not(.btn):focus-visible, nav.main a:not(.btn)[aria-current] { color: var(--green); background-size: 100% 2px; }
-  nav.main .btn:hover, nav.main .btn:focus-visible { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(20, 33, 28, .18); }
-  nav.main .btn:active { transform: none; box-shadow: none; }
+  nav.main a:not(.btn):focus-visible { outline-offset: 4px; }
+  nav.main a:not(.btn):focus-visible, nav.main a:not(.btn)[aria-current] { color: var(--green); background-size: 100% 2px; }
+  nav.main .btn:focus-visible { box-shadow: 0 6px 14px rgba(20, 33, 28, .18); }
+}
+@media (min-width: 1121px) and (hover: hover) {
+  nav.main a:not(.btn):hover { color: var(--green); background-size: 100% 2px; }
+  nav.main .btn:hover { box-shadow: 0 6px 14px rgba(20, 33, 28, .18); }
 }
 @media (max-width: 1120px) {
   nav.main a:not(.btn) { padding-left: var(--s1); padding-right: var(--s1); border-radius: 0; }
   nav.main a:not(.btn):focus-visible, nav.main a:not(.btn)[aria-current] { color: var(--green); background: var(--steel); box-shadow: inset 3px 0 0 var(--green); }
-  .menu-close:hover, .menu-close:focus-visible, .menu-btn:hover, .menu-btn:focus-visible { border-color: var(--green); color: var(--green); }
+  .menu-close:focus-visible, .menu-btn:focus-visible { border-color: var(--green); color: var(--green); }
 }
 @media (max-width: 1120px) and (hover: hover) {
   nav.main a:not(.btn):hover { color: var(--green); background: var(--steel); box-shadow: inset 3px 0 0 var(--green); }
+  .menu-close:hover, .menu-btn:hover { border-color: var(--green); color: var(--green); }
+}
+@media (prefers-reduced-motion: no-preference) and (min-width: 1121px) {
+  nav.main .btn:focus-visible { transform: translateY(-2px); }
+  nav.main .btn:active { transform: none; box-shadow: none; }
+}
+@media (prefers-reduced-motion: no-preference) and (min-width: 1121px) and (hover: hover) {
+  nav.main .btn:hover { transform: translateY(-2px); }
+  nav.main .btn:hover:active { transform: none; box-shadow: none; }
 }
 @media (prefers-reduced-motion: no-preference) {
   nav.main a:not(.btn) { transition: color var(--motion-quick) var(--ease-out), background-size 240ms var(--ease-out), background-color var(--motion-quick) var(--ease-out), box-shadow var(--motion-quick) var(--ease-out); }
