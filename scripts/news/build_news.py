@@ -429,7 +429,7 @@ TEXT = {
         "rules": "규정 변경과 공고 (연방 관보, FDA 식품 관련)",
         "rules_empty": "최근 {d}일 동안 식품 관련 공고가 없습니다.",
         "manual": "뉴욕주 식품 경보와 FDA 수입 경보",
-        # 대표 확인: 예전 문구의 "매주 한 번" 약속을 남길지. 자동 게시를 켤 때 확인 주기를 정해 넣음 (docs/owner-check.md).
+        # 대표 확인: 두 곳을 정해진 주기로 확인해 옮겨 적기로 하면, 그때 주기를 문구에 넣을지 (docs/owner-check.md 14번).
         "manual_sub": "이 두 곳은 자동으로 받아 올 수 없습니다. 아래 링크에서 바로 확인하실 수 있습니다.",
         "manual_empty": "새 경보는 위 두 곳에서 바로 보실 수 있습니다.",
         "manual_in_related": "옮겨 적은 항목은 위쪽 \"한인 식품 관련 소식\"에 있습니다.",
@@ -477,7 +477,7 @@ TEXT = {
         "rules": "Rules and notices (Federal Register, FDA food)",
         "rules_empty": "No food-related notices in the last {d} days.",
         "manual": "New York State food alerts and FDA Import Alerts",
-        # Owner check: same as ko (whether to keep a "once a week" promise; see docs/owner-check.md).
+        # Owner check: same as ko (whether to add a checking schedule if the owner commits to one; docs/owner-check.md row 14).
         "manual_sub": "These two sources can't be gathered automatically. You can check them directly at the links below.",
         "manual_empty": "You can see new alerts at the two sources above.",
         "manual_in_related": "Items added by hand appear above, under \"Related to Korean foods.\"",
