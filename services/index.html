@@ -11,6 +11,218 @@
 <meta property="og:description" content="서비스마다 누구에게 맞는지, 받게 되는 것과 준비할 자료를 적었습니다. 상담은 한국어로 하고, 서류는 영어로 씁니다.">
 {% include head-common.html %}
 <link rel="stylesheet" href="../assets/consult.css?v={{ site.time | date: '%s' }}">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "서비스",
+  "inLanguage": "ko",
+  "url": "https://bareunfood.com/services/",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "item": {
+        "@type": "Service",
+        "@id": "https://bareunfood.com/services/#s-review",
+        "name": "자가진단 결과 해설",
+        "description": "30분 무료 상담에서 자가진단 점수를 같이 보고, 지금 가장 급한 일 세 가지를 정합니다.",
+        "url": "https://bareunfood.com/services/#s-review",
+        "provider": {
+          "@id": "https://bareunfood.com/#organization"
+        },
+        "areaServed": {
+          "@type": "State",
+          "name": "New York"
+        },
+        "offers": {
+          "@type": "Offer",
+          "priceCurrency": "USD",
+          "price": 0
+        }
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "item": {
+        "@type": "Service",
+        "@id": "https://bareunfood.com/services/#s-ask",
+        "name": "무료 고민 상담",
+        "description": "식품 안전 일로 막히는 것을 적어 보내 주시면 대표가 직접 읽고 이메일로 답합니다. 비용은 받지 않습니다.",
+        "url": "https://bareunfood.com/services/#s-ask",
+        "provider": {
+          "@id": "https://bareunfood.com/#organization"
+        },
+        "areaServed": {
+          "@type": "State",
+          "name": "New York"
+        },
+        "offers": {
+          "@type": "Offer",
+          "priceCurrency": "USD",
+          "price": 0
+        }
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "item": {
+        "@type": "Service",
+        "@id": "https://bareunfood.com/services/#s-gap",
+        "name": "갭 진단",
+        "description": "서류와 작업장을 규정과 견주어 보고, 빠진 것을 표 하나로 정리합니다.",
+        "url": "https://bareunfood.com/services/#s-gap",
+        "provider": {
+          "@id": "https://bareunfood.com/#organization"
+        },
+        "areaServed": {
+          "@type": "State",
+          "name": "New York"
+        },
+        "offers": {
+          "@type": "Offer",
+          "priceSpecification": {
+            "@type": "PriceSpecification",
+            "minPrice": 350,
+            "priceCurrency": "USD"
+          }
+        }
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "item": {
+        "@type": "Service",
+        "@id": "https://bareunfood.com/services/#s-plan",
+        "name": "식품안전계획 작성",
+        "description": "FDA가 요구하는 계획서를 영어로 쓰고, 사장님용 한국어 요약을 붙입니다.",
+        "url": "https://bareunfood.com/services/#s-plan",
+        "provider": {
+          "@id": "https://bareunfood.com/#organization"
+        },
+        "areaServed": {
+          "@type": "State",
+          "name": "New York"
+        },
+        "offers": {
+          "@type": "Offer",
+          "priceSpecification": {
+            "@type": "PriceSpecification",
+            "minPrice": 1800,
+            "priceCurrency": "USD"
+          }
+        }
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 5,
+      "item": {
+        "@type": "Service",
+        "@id": "https://bareunfood.com/services/#s-label",
+        "name": "라벨 점검",
+        "description": "알레르기 유발 성분 표시와 원재료 순서, 영양성분표가 미국 라벨 규정에 맞는지 봅니다.",
+        "url": "https://bareunfood.com/services/#s-label",
+        "provider": {
+          "@id": "https://bareunfood.com/#organization"
+        },
+        "areaServed": {
+          "@type": "State",
+          "name": "New York"
+        },
+        "offers": {
+          "@type": "Offer",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "minPrice": 150,
+            "priceCurrency": "USD",
+            "referenceQuantity": {
+              "@type": "QuantitativeValue",
+              "value": 1,
+              "unitText": "제품"
+            }
+          }
+        }
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 6,
+      "item": {
+        "@type": "Service",
+        "@id": "https://bareunfood.com/services/#s-mock",
+        "name": "모의 점검",
+        "description": "하루 동안 점검관처럼 작업장과 기록을 돌아보고, 고칠 것 목록을 드립니다.",
+        "url": "https://bareunfood.com/services/#s-mock",
+        "provider": {
+          "@id": "https://bareunfood.com/#organization"
+        },
+        "areaServed": {
+          "@type": "State",
+          "name": "New York"
+        }
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 7,
+      "item": {
+        "@type": "Service",
+        "@id": "https://bareunfood.com/services/#s-inspection",
+        "name": "점검 당일 대응",
+        "description": "점검관을 맞이하는 순서와 보여 줄 서류를 한국어 안내서로 미리 정리해 드립니다.",
+        "url": "https://bareunfood.com/services/#s-inspection",
+        "provider": {
+          "@id": "https://bareunfood.com/#organization"
+        },
+        "areaServed": {
+          "@type": "State",
+          "name": "New York"
+        }
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 8,
+      "item": {
+        "@type": "Service",
+        "@id": "https://bareunfood.com/services/#s-training",
+        "name": "직원 교육 자료와 영상",
+        "description": "작업장 사진으로 만든 교재와 짧은 영상에, 점검 때 보여 줄 교육 서명 기록 양식까지 드립니다.",
+        "url": "https://bareunfood.com/services/#s-training",
+        "provider": {
+          "@id": "https://bareunfood.com/#organization"
+        },
+        "areaServed": {
+          "@type": "State",
+          "name": "New York"
+        }
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 9,
+      "item": {
+        "@type": "Service",
+        "@id": "https://bareunfood.com/services/#s-monthly",
+        "name": "월간 관리",
+        "description": "매달 기록을 같이 보고, 규정이 바뀌면 알려 드립니다.",
+        "url": "https://bareunfood.com/services/#s-monthly",
+        "provider": {
+          "@id": "https://bareunfood.com/#organization"
+        },
+        "areaServed": {
+          "@type": "State",
+          "name": "New York"
+        }
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
