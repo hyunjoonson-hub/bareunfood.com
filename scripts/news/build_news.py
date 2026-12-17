@@ -430,8 +430,8 @@ TEXT = {
         "rules_empty": "최근 {d}일 동안 식품 관련 공고가 없습니다.",
         "manual": "뉴욕주 식품 경보와 FDA 수입 경보",
         # 대표 확인: 예전 문구의 "매주 한 번" 약속을 남길지. 자동 게시를 켤 때 확인 주기를 정해 넣음 (docs/owner-check.md).
-        "manual_sub": "이 두 곳은 자동으로 받아 올 수 없어서, 사람이 직접 확인하고 옮겨 적습니다.",
-        "manual_empty": "아직 옮겨 적은 항목이 없습니다. 위 두 곳에서 직접 보실 수도 있습니다.",
+        "manual_sub": "이 두 곳은 자동으로 받아 올 수 없습니다. 아래 링크에서 바로 확인하실 수 있습니다.",
+        "manual_empty": "새 경보는 위 두 곳에서 바로 보실 수 있습니다.",
         "manual_in_related": "옮겨 적은 항목은 위쪽 \"한인 식품 관련 소식\"에 있습니다.",
         "ny_link": "뉴욕주 농업시장부 식품 안전 경보",
         "ia_link": "FDA 수입 경보(Import Alert) 검색",
@@ -478,8 +478,8 @@ TEXT = {
         "rules_empty": "No food-related notices in the last {d} days.",
         "manual": "New York State food alerts and FDA Import Alerts",
         # Owner check: same as ko (whether to keep a "once a week" promise; see docs/owner-check.md).
-        "manual_sub": "These two sources cannot be gathered automatically, so a person checks them and adds items by hand.",
-        "manual_empty": "Nothing added yet. You can also check the two sources above yourself.",
+        "manual_sub": "These two sources can't be gathered automatically. You can check them directly at the links below.",
+        "manual_empty": "You can see new alerts at the two sources above.",
         "manual_in_related": "Items added by hand appear above, under \"Related to Korean foods.\"",
         "ny_link": "NYS Department of Agriculture and Markets food safety alerts",
         "ia_link": "Search FDA Import Alerts",
