@@ -47,7 +47,7 @@ p.table(["Step","What we did","Date","Initials"],[
  ["1. Find and fix the problem (a)(2)(i)","Cleaned and sanitized the drain, cover and the floor 3 feet around it. Found a cracked drain cover holding water. Replaced the cover.","10/08, 10/09","S.P."],
  ["2. Check the area","Swabbed 3-02 again and 3 nearby sites (3-01, 3-03, 2-04). All negative.","10/12","S.P."],
  ["3. Confirm","Two more rounds on the same 4 sites. All negative.","10/14, 10/16","S.P."],
- ["4. Evaluate food (a)(2)(iii), (iv)","Zone 3 site, no food contact. Zone 1 and 2 negative in the same round and in the next weekly rounds. PCQI decided no product hold was needed.","10/16","PCQI"],
+ ["4. Evaluate food (a)(2)(iii), (iv)","Zone 3 site, no food contact. Zone 1 and 2 negative in the same round and in the next weekly round. PCQI decided no product hold was needed.","10/16","PCQI"],
  ["5. Stop it happening again (a)(2)(ii)","Drain covers added to the weekly maintenance check. Site 3-02 swabbed every week for 4 weeks from 10/19, logged on EM-LOG, then back to routine rotation.","10/19","PCQI"],
 ],[0.24,0.50,0.14,0.12],blurcells={(i,3) for i in range(5)})
 p.h("Review")
@@ -89,10 +89,10 @@ p=Page("Form IVP-01-F1  ·  2026","Lot Verification Log: Dried Pollock")
 p.fields([("Importer","Example Kimchi Plant (made-up name)"),("Location","00-00 Example Avenue, New York, NY")],blurkeys=("Location",))
 p.p("One line per lot. Fill in each entry when it is done, with initials, date and time. A lot is not used until the Result column says Released.",sz=22,color=(85,99,93))
 p.table(["Lot code","Arrived","Processor HACCP and sanitation records","Receiving check","Result","Initials, date, time of each entry"],[
- ["KP-2609-114","09/14 08:40","Received 09/12. Reviewed, complete.","3 cases opened. Gutted. No insects. Labels OK.","Released","J.L. 09/14 09:20"],
- ["KP-2610-031","10/05 09:15","Not received by arrival.","3 cases opened. Gutted. No insects. Labels OK.","HELD. Records arrived and reviewed 10/07. Released 10/07.","J.L. 10/05 09:40 (check); J.L. 10/07 14:05 (release)"],
- ["KP-2611-207","11/16 08:55","Received 11/13. Reviewed, complete.","3 cases opened. 2 fish in one case not gutted, about 7 inches long.","REJECTED. Whole lot held. Supplier told 11/16. Returned 11/20.","J.L. 11/16 09:30 (check, hold); J.L. 11/20 10:30 (return)"],
- ["KP-2612-052","12/07 09:05","Received 12/04. Reviewed, complete.","6 cases opened (follow-up to KP-2611-207). Gutted. No insects. Labels OK.","Released","J.L. 12/07 11:40"],
+ ["KP-2609-114","09/14 08:40","Received 09/12. Reviewed, complete.","3 cases opened. Gutted. No insects. Labels OK.","Released","J.L. 09/12 15:10 (records review); J.L. 09/14 09:20 (check)"],
+ ["KP-2610-031","10/05 09:15","Not received by arrival.","3 cases opened. Gutted. No insects. Labels OK.","HELD. Records arrived and reviewed 10/07. Released 10/07.","J.L. 10/05 09:40 (check); J.L. 10/07 14:05 (records review, release)"],
+ ["KP-2611-207","11/16 08:55","Received 11/13. Reviewed, complete.","3 cases opened. 2 fish in one case not gutted, about 7 inches long.","REJECTED. Whole lot held. Supplier told 11/16. Returned 11/20.","J.L. 11/13 16:00 (records review); J.L. 11/16 09:30 (check, hold); J.L. 11/20 10:30 (return)"],
+ ["KP-2612-052","12/07 09:05","Received 12/04. Reviewed, complete.","6 cases opened (follow-up to KP-2611-207). Gutted. No insects. Labels OK.","Released","J.L. 12/04 15:30 (records review); J.L. 12/07 11:40 (check)"],
 ],[0.14,0.10,0.19,0.20,0.18,0.19],blurcells={(i,5) for i in range(4)})
 p.h("Yearly file check   123.12(a)(2)(ii)(D)")
 p.table(["Item","On file","Checked"],[

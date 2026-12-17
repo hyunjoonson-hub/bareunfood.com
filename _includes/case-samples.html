@@ -34,7 +34,7 @@
   {%- for f in files %}
   {%- assign i = forloop.index0 %}
   <figure>
-    <a href="/assets/samples/{{ f }}.webp" tabindex="-1"><img src="/assets/samples/{{ f }}-640.webp" srcset="/assets/samples/{{ f }}-640.webp 640w, /assets/samples/{{ f }}.webp 1275w" sizes="(max-width: 640px) calc(100vw - 48px), (max-width: 1120px) calc(50vw - 36px), 524px" width="1275" height="{{ heights[i] }}" loading="lazy" decoding="async" alt="{{ alts[i] }}"></a>
+    <a href="/assets/samples/{{ f }}.webp" tabindex="-1"><img src="/assets/samples/{{ f }}-640.webp" srcset="/assets/samples/{{ f }}-640.webp 640w, /assets/samples/{{ f }}.webp 1275w" sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 1120px) calc(50vw - 36px), 524px" width="1275" height="{{ heights[i] }}" loading="lazy" decoding="async" alt="{{ alts[i] }}"></a>
     <figcaption>{{ caps[i] }} <a href="/assets/samples/{{ f }}.webp">{% if en %}Open full size{% else %}크게 보기{% endif %}</a></figcaption>
   </figure>
   {%- endfor %}
