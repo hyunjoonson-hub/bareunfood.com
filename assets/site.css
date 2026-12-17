@@ -501,6 +501,9 @@ nav.main .has-new::after { content: ""; display: inline-block; width: 8px; heigh
 }
 .list-title { font-size: var(--size-2); line-height: 1.35; margin: 0 0 var(--s3); }
 .rlist h3 { margin: 0; font-size: var(--size-3); }
+/* Case studies list (_includes/case-list.html) */
+.rlist .case-sum { margin-top: var(--s1); max-width: var(--measure-wide); }
+.cases-note { font-size: var(--size-4); color: var(--gray); margin: var(--s3) 0 0; max-width: var(--measure-wide); }
 
 /* ==========================================================================
    15. Document specimen on the home page: the English record and what it means in Korean

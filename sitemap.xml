@@ -18,6 +18,7 @@ layout: null
     <loc>https://bareunfood.com{{ p.url | xml_escape }}</loc>
 {%- assign lm = p.updated -%}
 {%- unless lm -%}{%- assign g = site.data.guides | where: 'url', p.url | first -%}{%- if g -%}{%- assign lm = g.updated -%}{%- endif -%}{%- endunless -%}
+{%- unless lm -%}{%- assign g = site.data.cases | where: 'url', p.url | first -%}{%- if g -%}{%- assign lm = g.updated -%}{%- endif -%}{%- endunless -%}
 {%- if lm %}
     <lastmod>{{ lm }}</lastmod>
 {%- endif %}

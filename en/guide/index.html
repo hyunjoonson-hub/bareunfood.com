@@ -20,7 +20,7 @@
   <section class="page-head">
     <div class="wrap">
       <h1>Guides</h1>
-      <p class="lede">Step-by-step guides to compliance tasks you can do yourself, plus a calendar of upcoming dates. Each one says when we checked it and against which sources.</p>
+      <p class="lede">Step-by-step guides to compliance tasks you can do yourself, a calendar of upcoming dates, and lessons from real cases. Each one says when we checked it and against which sources.</p>
     </div>
   </section>
 
@@ -73,6 +73,16 @@
           </dl>
         </li>
       </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="cases-title">
+    <div class="wrap">
+      <div class="board-head">
+        <h2 id="cases-title">Lessons from real cases</h2>
+        <a class="link-strong" href="/en/guide/cases/">See all case studies</a>
+      </div>
+      {% assign case_limit = 2 %}{% include case-list.html %}
     </div>
   </section>
 </main>

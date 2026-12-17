@@ -35,6 +35,13 @@
     {%- if g.title_en and g.url == ko_url -%}{%- assign guide = g -%}{%- assign og_type = 'article' -%}{%- endif -%}
   {%- elsif g.url == page.url -%}{%- assign guide = g -%}{%- assign og_type = 'article' -%}{%- endif -%}
 {%- endfor -%}
+{%- assign is_case = false -%}
+{%- comment -%} Case studies (_data/cases.yml) get the same article data, listed under the case-study page. {%- endcomment -%}
+{%- for g in site.data.cases -%}
+  {%- if en -%}
+    {%- if g.title_en and g.url == ko_url -%}{%- assign guide = g -%}{%- assign is_case = true -%}{%- assign og_type = 'article' -%}{%- endif -%}
+  {%- elsif g.url == page.url -%}{%- assign guide = g -%}{%- assign is_case = true -%}{%- assign og_type = 'article' -%}{%- endif -%}
+{%- endfor -%}
 {%- if guide -%}
   {%- if en -%}
     {%- assign g_title = guide.title_en -%}{%- assign g_lang = 'en' -%}{%- assign g_pub = guide.published_en -%}{%- assign g_mod = guide.updated_en -%}
@@ -42,6 +49,10 @@
   {%- else -%}
     {%- assign g_title = guide.title_ko -%}{%- assign g_lang = 'ko' -%}{%- assign g_pub = guide.published -%}{%- assign g_mod = guide.updated -%}
     {%- assign g_home = '바른 푸드 컴플라이언스' -%}{%- assign g_list = '자료실' -%}{%- assign g_list_url = '/guide/' -%}{%- assign g_home_url = '/' -%}
+  {%- endif -%}
+  {%- if is_case -%}
+    {%- if en -%}{%- assign g_list = 'Case studies' -%}{%- assign g_list_url = '/en/guide/cases/' -%}
+    {%- else -%}{%- assign g_list = '사례로 배우는 식품 안전' -%}{%- assign g_list_url = '/guide/cases/' -%}{%- endif -%}
   {%- endif -%}
 {%- endif %}
 {%- if page.noindex %}
@@ -115,7 +126,7 @@
 }
 </script>
 {%- elsif guide %}
-{%- comment -%} Facts come from _data/guides.yml. {%- endcomment %}
+{%- comment -%} Facts come from _data/guides.yml or _data/cases.yml. {%- endcomment %}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",

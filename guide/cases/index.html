@@ -1,0 +1,37 @@
+---
+updated: 2026-12-17
+---
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>사례로 배우는 식품 안전 | 바른 푸드 컴플라이언스</title>
+<meta name="description" content="FDA(미국 식품의약국)와 CDC(미국 질병통제예방센터)가 공개한 기록에서 실제 사례를 골라, 무슨 일이 있었는지, 왜 문제였는지, 어떻게 막을 수 있었는지 한국어로 정리했습니다.">
+{% include head-common.html %}
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+{% include header.html %}
+
+<main id="main">
+  <section class="page-head">
+    <div class="wrap">
+      <p class="eyebrow"><a href="/guide/">자료실</a></p>
+      <h1>사례로 배우는 식품 안전</h1>
+      <p class="lede">FDA(미국 식품의약국)와 CDC(미국 질병통제예방센터)가 공개한 기록에서 실제 사례를 골랐습니다. 무슨 일이 있었는지, 왜 문제가 되었는지, 어떻게 막을 수 있었는지 정리했습니다. 새 사례는 한 달에 두 편 정도 올립니다.</p>
+    </div>
+  </section>
+
+  <section aria-label="사례 글 목록">
+    <div class="wrap">
+      {% assign case_h = 'h2' %}{% include case-list.html %}
+      <p class="cases-note">각 글은 공개 기록에 적힌 내용만 씁니다. 업체 이름도 기록에 적힌 그대로 쓰고, 기록을 넘어 업체를 평가하지 않습니다. 일반 정보이며 법률 자문이 아닙니다.</p>
+    </div>
+  </section>
+</main>
+
+{% include footer.html %}
+</body>
+</html>

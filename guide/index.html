@@ -20,7 +20,7 @@
   <section class="page-head">
     <div class="wrap">
       <h1>자료실</h1>
-      <p class="lede">다가오는 날짜는 규정 달력에서 보시고, 일하는 순서는 안내 글에서 보세요. 사장님이 직접 할 수 있는 일을 골라 적었고, 언제 어떤 자료로 확인했는지도 밝혀 두었습니다.</p>
+      <p class="lede">다가오는 날짜는 규정 달력에서, 일하는 순서는 안내 글에서, 실제로 문제가 된 일은 사례 글에서 보세요. 사장님이 직접 할 수 있는 일을 골라 적었고, 언제 어떤 자료로 확인했는지도 밝혀 두었습니다.</p>
     </div>
   </section>
 
@@ -52,6 +52,16 @@
         </li>
         {%- endfor %}
       </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="cases-title">
+    <div class="wrap">
+      <div class="board-head">
+        <h2 id="cases-title">사례로 배우는 식품 안전</h2>
+        <a class="link-strong" href="cases/">사례 모두 보기</a>
+      </div>
+      {% assign case_limit = 2 %}{% include case-list.html %}
     </div>
   </section>
 </main>
