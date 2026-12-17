@@ -544,3 +544,14 @@ nav.main .has-new::after { content: ""; display: inline-block; width: 8px; heigh
 .spec .sample-label p:last-child { margin: 0; }
 .spec .sample-label .name { font-size: var(--size-3); font-weight: 700; }
 
+/* Made-up sample documents on case pages and /examples/ */
+.samples { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 18px; }
+.samples figure { margin: 0; }
+.samples img { display: block; width: 100%; height: auto; border: 1px solid var(--line); box-shadow: 0 2px 8px rgba(20, 33, 28, .08); }
+.samples figcaption { margin-top: 10px; font-size: 15px; color: var(--gray); }
+.samples .made-up, .guide .prose .samples .made-up { grid-column: 1 / -1; margin: 0; font-size: 15px; color: var(--gray); }
+.samples + .samples-title { margin-top: 40px; }
+.samples-title { margin: 24px 0 0; font-size: var(--size-3); line-height: 1.45; }
+@media (max-width: 640px) {
+  .samples { grid-template-columns: 1fr; }
+}
