@@ -48,7 +48,8 @@
         {%- assign parts = it | split: '|' -%}
         {%- assign href = base | append: parts[0] -%}
         {%- unless parts[0] == 'news/' and site.data.site.news_open == false %}
-      <a href="{{ href }}"{% if page.url == href %} aria-current="page"{% endif %}>{{ parts[1] }}</a>
+      {%- assign hl = href | size -%}{%- assign head = page.url | slice: 0, hl %}
+      <a href="{{ href }}"{% if page.url == href %} aria-current="page"{% elsif head == href and href != base %} aria-current="true"{% endif %}>{{ parts[1] }}</a>
       {%- endunless -%}
       {%- endfor %}
       <a class="tel" href="tel:{{ site.data.site.phone_tel }}">{{ site.data.site.phone_display }}</a>
