@@ -112,7 +112,7 @@ header.site .wrap { display: flex; align-items: center; justify-content: space-b
 nav.main { display: flex; align-items: center; gap: var(--s3); font-size: 15px; }
 nav.main a { color: var(--ink); text-decoration: none; white-space: nowrap; }
 nav.main a:hover { color: var(--green); }
-nav.main a[aria-current="page"] { color: var(--green); font-weight: 700; }
+nav.main a[aria-current] { color: var(--green); font-weight: 700; }
 nav.main .tel { font-weight: 700; white-space: nowrap; }
 nav.main .btn { min-height: 48px; padding: 12px 16px; font-size: var(--size-3); }
 nav.main .btn:hover { color: var(--on-orange); }
@@ -137,6 +137,31 @@ nav.main .lang { display: none; }
 @media (prefers-reduced-motion: no-preference) and (max-width: 1120px) {
   nav.main { transition: transform 280ms var(--ease-out), visibility 0s linear 280ms; }
   nav.main.is-open { transition: transform 280ms var(--ease-out), visibility 0s; }
+}
+
+/* Menu links answer the pointer and the keyboard, so they read as links.
+   Wide screens: a green line grows under the word; the page you are on keeps its line.
+   The orange button lifts a little. Phone and tablet menu panel: the row gets a tint and
+   a green bar on its left. The line and tint show for everyone; only the growing and
+   lifting are left out for people who turn on reduced motion. */
+@media (min-width: 1121px) {
+  nav.main a:not(.btn) { padding: 8px 0 6px; background-image: linear-gradient(var(--green), var(--green)); background-repeat: no-repeat; background-position: 0 100%; background-size: 0 2px; }
+  nav.main a:not(.btn):hover, nav.main a:not(.btn):focus-visible, nav.main a:not(.btn)[aria-current] { color: var(--green); background-size: 100% 2px; }
+  nav.main .btn:hover, nav.main .btn:focus-visible { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(20, 33, 28, .18); }
+  nav.main .btn:active { transform: none; box-shadow: none; }
+}
+@media (max-width: 1120px) {
+  nav.main a:not(.btn) { padding-left: var(--s1); padding-right: var(--s1); border-radius: 0; }
+  nav.main a:not(.btn):focus-visible, nav.main a:not(.btn)[aria-current] { color: var(--green); background: var(--steel); box-shadow: inset 3px 0 0 var(--green); }
+  .menu-close:hover, .menu-close:focus-visible, .menu-btn:hover, .menu-btn:focus-visible { border-color: var(--green); color: var(--green); }
+}
+@media (max-width: 1120px) and (hover: hover) {
+  nav.main a:not(.btn):hover { color: var(--green); background: var(--steel); box-shadow: inset 3px 0 0 var(--green); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  nav.main a:not(.btn) { transition: color var(--motion-quick) var(--ease-out), background-size 240ms var(--ease-out), background-color var(--motion-quick) var(--ease-out), box-shadow var(--motion-quick) var(--ease-out); }
+  nav.main .btn { transition: background-color var(--motion-quick) var(--ease-out), transform var(--motion-quick) var(--ease-out), box-shadow var(--motion-quick) var(--ease-out); }
+  .menu-btn, .menu-close { transition: border-color var(--motion-quick) var(--ease-out), color var(--motion-quick) var(--ease-out); }
 }
 
 /* Fixed call bar on phones */
